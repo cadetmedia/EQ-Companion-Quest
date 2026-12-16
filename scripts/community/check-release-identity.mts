@@ -20,7 +20,7 @@ export const FROZEN_EXE = 'EQ Companion Quest Edition.exe'
 /** What resources/app-update.yml must say, exactly. */
 const UPDATE_CONFIG: Readonly<Record<string, string>> = {
   provider: 'generic',
-  url: 'https://github.com/cadetmedia/everquest-companion-AI/releases/download/quest-stable/',
+  url: 'https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/',
   channel: 'quest',
   updaterCacheDirName: 'eq-companion-quest-updater'
 }

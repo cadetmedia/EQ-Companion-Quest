@@ -65,7 +65,7 @@ function config(...parts: string[]): string {
 
 const builderYml = config('electron-builder.yml')
 const packageJson = config('package.json')
-const workflow = config('.github', 'workflows', 'build.yml')
+const workflow = config('.github', 'legacy-workflows', 'build.yml')
 
 /** The version `release/<version>/` is named after. Read rather than hardcoded: CI stamps it from
  *  the tag, so a literal here would only ever be right on a dev machine. */
@@ -229,7 +229,7 @@ test('THE HOOK DOES NOTHING without the AZURE_* values, so a local build stays u
 })
 
 test('THE RELEASE WORKFLOW hands the secrets to the build alone, then checks what it signed', () => {
-  const release = config('.github', 'workflows', 'community-release.yml')
+  const release = config('.github', 'legacy-workflows', 'community-release.yml')
   const steps = release.split(/^ {6}- name: /m).slice(1)
   const stepNamed = (prefix: string): string => {
     const found = steps.filter((step) => step.startsWith(prefix))

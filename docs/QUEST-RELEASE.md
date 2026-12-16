@@ -1,6 +1,6 @@
 # Quest Edition releases
 
-Use the `epic-quest-items` branch in `cadetmedia/everquest-companion-AI`. The original Community Edition scripts and tags belong to a different product. Do not use the AI edition's Latest slot for Quest Edition.
+Use the `main_community` branch in `cadetmedia/EQ-Companion-Quest`. The original Community Edition scripts and tags belong to a different product. Only the three Quest workflows run here. The original workflows are preserved in `.github/legacy-workflows` for reference and packaging tests.
 
 ## Build and test
 
@@ -12,6 +12,6 @@ Use the `epic-quest-items` branch in `cadetmedia/everquest-companion-AI`. The or
 
 Use a separate commit to update the direct download link in the branch README and `.github/quest-release.json`. Set `version` to the package version, `commit` to the 40-character Git SHA of the tested source and `run` to that Windows installer run's numeric ID. The run ID is the last number in its Actions URL. The artifact expires after 14 days.
 
-Pushing this file to `epic-quest-items` starts **Publish Quest Edition**. Publishing requires successful Windows installer and Quest Edition checks runs on the same source commit. If tests, type checking or lint fail, fix the source and use the new build. The publisher also verifies the branch, version and checksums. The first publication creates [quest-stable](https://github.com/cadetmedia/everquest-companion-AI/releases/tag/quest-stable). Future publications put each version's installer and blockmap there before replacing `quest.yml`. Existing installations check that file. Use the **Source for this build** link in the release notes for the active build's source. The channel tag stays on its first commit.
+Pushing this file to `main_community` starts **Publish Quest Edition**. Publishing requires successful Windows installer and Quest Edition checks runs on the same source commit. If tests, type checking or lint fail, fix the source and use the new build. The publisher also verifies the branch, version and checksums. The first publication creates [quest-stable](https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable). Future publications put each version's installer and blockmap there before replacing `quest.yml`. Existing installations check that file. Use the **Source for this build** link in the release notes for the active build's source. The channel tag stays on its first commit.
 
 Keep the app ID, package name, settings folder, executable name, and feed stable. Use a higher version for a correction. Never replace an installer at an existing version. The release is unsigned. Code signing requires separate credentials.

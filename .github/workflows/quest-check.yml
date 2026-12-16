@@ -1,0 +1,45 @@
+name: Quest Edition checks
+on:
+  push:
+    branches: [main_community]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'engine/**'
+      - 'build/**'
+      - 'scripts/quest/**'
+      - 'scripts/community/check-release-identity.mts'
+      - 'electron-builder.yml'
+      - '.github/workflows/quest-windows.yml'
+      - '.github/workflows/quest-check.yml'
+      - 'package*.json'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run deps:electron
+      - name: Test quest progress, items, navigation and install identity
+        run: >-
+          node --import tsx --test
+          tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts
+          tests/communityIdentity.test.mts tests/appUserModelId.test.mts
+          tests/itemLookup.test.mts tests/itemMarks.test.mts tests/itemTradeskills.test.mts
+          tests/useNotablePickups.test.mts tests/questPackPlugin.test.mts
+          tests/enginePackaging.test.mts tests/speechRuntimePack.test.mts tests/symbolicate.test.mts
+          tests/security.test.mts tests/navHidden.test.mts tests/startupBundle.test.mts tests/prefsHydration.test.mts
+          tests/bossDefeatAudio.test.mts tests/overlayIndependent.test.mts
+          tests/overlayReset.test.mts tests/overlaysPage.test.mts
+      - run: npm run typecheck
+      - run: npm run lint
+        if: success() || failure()

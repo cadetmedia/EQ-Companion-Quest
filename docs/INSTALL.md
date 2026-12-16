@@ -2,7 +2,7 @@
 
 You need 64-bit Windows 10 or Windows 11. Quest Edition installs for your Windows account. You can keep Community Edition and EQ Companion AI installed.
 
-1. Open the [Quest Edition download page](https://github.com/cadetmedia/everquest-companion-AI/releases/tag/quest-stable). Use the download link at the top for the current installer. Save **SHA256SUMS.txt** from the same release.
+1. Open the [Quest Edition download page](https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable). Use the download link at the top for the current installer. Save **SHA256SUMS.txt** from the same release.
 2. This release is unsigned. Windows may show an unknown publisher warning. In PowerShell, open the folder containing the downloads and check the file against the published hash.
 
    ```powershell
@@ -15,6 +15,8 @@ You need 64-bit Windows 10 or Windows 11. Quest Edition installs for your Window
 4. In EverQuest Legends, type `/log on`. Select your game folder under **Preferences** if it was not detected.
 
 ## Updates and removal
+
+If you installed Quest Edition 1.0.0, close the app and install the current version once using the instructions above. Version 1.0.0 checks the previous repository for updates. You can keep your Quest Edition settings.
 
 New versions use the **quest-stable** feed. Select **Restart to update** when prompted. You can disable automatic updates in **Preferences**.
 

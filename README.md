@@ -2,9 +2,9 @@
 
 Track **all 16 Epic 1.0 quests** and find out what the items in your bags and bank are used for in EverQuest Legends.
 
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-64--bit-207346?style=for-the-badge&logo=windows)](https://github.com/cadetmedia/everquest-companion-AI/releases/download/quest-stable/EQ-Companion-Quest-Setup-1.0.0.exe)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-64--bit-207346?style=for-the-badge&logo=windows)](https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/EQ-Companion-Quest-Setup-1.0.1.exe)
 
-[Release notes and SHA-256 checksum](https://github.com/cadetmedia/everquest-companion-AI/releases/tag/quest-stable) · [Installation guide](docs/INSTALL.md) · [License](licenses/LICENSING.md)
+[Release notes and SHA-256 checksum](https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable) · [Installation guide](docs/INSTALL.md) · [License](licenses/LICENSING.md)
 
 For Windows 10 or 11, 64-bit. This unsigned installer creates a separate app. Existing AI and Community Edition installations keep their settings and update channels.
 
@@ -16,7 +16,7 @@ For Windows 10 or 11, 64-bit. This unsigned installer creates a separate app. Ex
 
 Older storage snapshots can be incomplete. Check other uses before discarding items.
 
-This is Cadet Media's Quest Edition, based on [Kaltinril's Community Edition](https://github.com/kaltinril/everquest-companion) and Josh Moyers' original EQ Legends Companion. The separate AI edition is on [main_community](https://github.com/cadetmedia/everquest-companion-AI/tree/main_community).
+This is Cadet Media's Quest Edition, based on [Kaltinril's Community Edition](https://github.com/kaltinril/everquest-companion) and Josh Moyers' original EQ Legends Companion. The [AI edition](https://github.com/cadetmedia/everquest-companion-AI) has its own repository.
 
 ![The Combat tab: a Nagafen's Lair fight with the group's damage meter, procs per minute and the combat log](docs/screenshots/combat.png)
 
@@ -133,7 +133,7 @@ you play.
 **Requires 64-bit Windows 10 or 11.** Windows 8.1 and older cannot run it: the installer checks
 and stops with a message.
 
-1. Download the **Quest Edition** installer from [quest-stable](https://github.com/cadetmedia/everquest-companion-AI/releases/tag/quest-stable).
+1. Download the **Quest Edition** installer from [quest-stable](https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable).
 2. Check the SHA-256 checksum using the [installation guide](docs/INSTALL.md), then run the Setup file.
 3. In EverQuest, type `/log on`.
 
@@ -157,7 +157,9 @@ the original app and its folder are never changed.
 
 ## Updates
 
-Quest Edition checks the dedicated [quest-stable feed](https://github.com/cadetmedia/everquest-companion-AI/releases/tag/quest-stable) for updates.
+**Upgrading from Quest Edition 1.0.0?** Close the app and run the new installer once to switch to this repository. Your settings stay in the same folder.
+
+Quest Edition checks the dedicated [quest-stable feed](https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable) for updates.
 When a new version has downloaded, a **Restart to update** button appears at the bottom of the left
 menu. Click it to update now, or the update installs the next time you quit the app (if the app
 closes to the tray, use **Quit** on the tray icon). To stay on the version you have, turn off
@@ -202,12 +204,12 @@ project. What it does ask the network for:
 
 ## Reporting a problem
 
-Open an issue on [**this repo's Issues page**](https://github.com/cadetmedia/everquest-companion-AI/issues).
+Open an issue on [**this repo's Issues page**](https://github.com/cadetmedia/EQ-Companion-Quest/issues).
 The **Open GitHub issue** row in the app's menu opens the page for a new one.
 
 ## Development
 
-Work on `epic-quest-items`. See [Windows builds and releases](docs/QUEST-RELEASE.md) for this edition. The inherited Community Edition release scripts target a different project.
+Work on `main_community`. See [Windows builds and releases](docs/QUEST-RELEASE.md) for this edition. The inherited Community Edition release scripts target a different project.
 
 Building from source: `npm run dev` and `npm start` first check that the data engine
 (`engine/target/release/engined.exe`) was built from the current engine sources and rebuild it

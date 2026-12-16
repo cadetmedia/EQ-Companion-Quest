@@ -171,7 +171,7 @@ test('THE MAPS ARE EMITTED, AND THE MAPS DO NOT SHIP — both halves, read off t
     'electron-builder must keep excluding *.map — it is what keeps the maps out of the installer'
   )
   // …and CI keeps them, privately, keyed by version. A release asset would publish them.
-  const ci = readFileSync(join(ROOT, '.github', 'workflows', 'build.yml'), 'utf8')
+  const ci = readFileSync(join(ROOT, '.github', 'legacy-workflows', 'build.yml'), 'utf8')
   assert.equal(
     (ci.match(/name: sourcemaps-/g) ?? []).length,
     2,

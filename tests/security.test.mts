@@ -416,7 +416,8 @@ test('isSafeSourcePath accepts `.`/relative subpaths and rejects escape shapes',
 })
 
 test('Quest Edition release links stay inside the Cadet Media repository', () => {
-  const page = 'https://github.com/cadetmedia/everquest-companion-AI/releases/tag/quest-stable'
+  const page = 'https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable'
   assert.equal(allowedExternalUrl(page), page)
-  assert.ok(!allowedExternalUrl(page.replace('-AI/', '-AI-copy/')))
+  assert.ok(!allowedExternalUrl(page.replace('-Quest/', '-Quest-copy/')))
+  assert.ok(!allowedExternalUrl(page.replace('EQ-Companion-Quest', 'everquest-companion-AI')))
 })

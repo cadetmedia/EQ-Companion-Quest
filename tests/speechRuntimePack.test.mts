@@ -397,7 +397,7 @@ test('the installer leaves the engine out, and nothing unpacks it from the asar'
 
 test('the voice tags never start the creator release job (they begin with a v)', () => {
   // build.yml runs its publish job on `v*` tags; `voice-model-v1.0` and the runtime tag match it.
-  const yml = readFileSync(join(ROOT, '.github', 'workflows', 'build.yml'), 'utf8')
+  const yml = readFileSync(join(ROOT, '.github', 'legacy-workflows', 'build.yml'), 'utf8')
   assert.ok(yml.includes("tags: ['v*', '!voice-*']"))
   assert.ok(VOICE_RUNTIME_TAG.startsWith('voice-'))
 })

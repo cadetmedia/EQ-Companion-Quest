@@ -51,7 +51,7 @@ test('the ids existing installs depend on have not moved', () => {
   assert.equal(builder.nsis.guid, undefined, 'a set guid replaces the one made from appId')
   assert.deepEqual(builder.publish, [
     '- provider: generic',
-    'url: https://github.com/cadetmedia/everquest-companion-AI/releases/download/quest-stable/',
+    'url: https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/',
     'channel: quest'
   ])
   assert.equal(pkg.name, 'eq-companion-quest')
@@ -82,7 +82,7 @@ const VERSION = '0.1.55'
 const EXE = `EQ-Companion-Quest-Setup-${VERSION}.exe`
 const GOOD_UPDATE_CONFIG = [
   'provider: generic',
-  'url: https://github.com/cadetmedia/everquest-companion-AI/releases/download/quest-stable/',
+  'url: https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/',
   'channel: quest',
   'updaterCacheDirName: eq-companion-quest-updater',
   ''

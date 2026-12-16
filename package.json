@@ -1,8 +1,8 @@
 {
   "name": "eq-companion-quest",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "(MIT AND FSL-1.1-MIT)",
-  "description": "EverQuest Legends companion â€” real-time log analysis and Plane of Sky quest tracking",
+  "description": "EQ Companion Quest Edition for EverQuest Legends, with Epic 1.0 tracking, quest items and real-time log analysis",
   "main": "./out/main/index.js",
   "author": "Cadet Media",
   "private": true,

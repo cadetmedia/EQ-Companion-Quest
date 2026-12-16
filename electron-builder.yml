@@ -176,7 +176,7 @@ npmRebuild: false
 # The dedicated release keeps other editions out of this feed.
 publish:
   - provider: generic
-    url: https://github.com/cadetmedia/everquest-companion-AI/releases/download/quest-stable/
+    url: https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/
     channel: quest
 
 win:
