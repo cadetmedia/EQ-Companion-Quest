@@ -10,15 +10,27 @@ For Windows 10 or 11, 64-bit. This unsigned installer creates a separate app. Ex
 
 ## Start tracking quests
 
-1. Open **Research → Epic 1.0**. Select **My classes** or star a quest. Use **Targets** for missing drops and **Ready** for the next hand-ins.
-2. Open your bank, Dragon's Hoard and Tradeskill Depot in game. Run `/outputfile inventory` while the storage you want to check is open.
-3. Open **Research → Quests → Quest items**. Search an item or filter by location and priority. Select a quest to see its steps. Run the command again to refresh the export.
+Open **Research → Epic 1.0** in the left sidebar, directly below **Plane of Sky** and above **Quests**. Choose **My classes** to narrow the list, or click a star to keep a favorite at the top.
 
-Older storage snapshots can be incomplete. Check other uses before discarding items.
+[![Quest Edition with Epic 1.0 selected between Plane of Sky and Quests. Each class shows its reward, progress and next step.](docs/screenshots/epic-1.0.png)](docs/screenshots/epic-1.0.png)
+
+*Click any screenshot to enlarge it. These Windows captures use Quest Edition 1.0.1 with sample data. The test sessions show “updates off (dev)” because automatic updates are disabled during capture.*
+
+### Follow your next step
+
+Select a class to open its checklist. Here, the Monk has finished 18 of 34 steps toward Celestial Fists. **Steps** shows what to do next, **Targets** lists missing drops, and **Ready** shows the hand-ins you can make now.
+
+[![Monk epic checklist for Celestial Fists with the next objective and individual steps.](docs/screenshots/monk-epic.png)](docs/screenshots/monk-epic.png)
+
+### Find quest items in storage
+
+Open your bank, Dragon's Hoard and Tradeskill Depot in game and run `/outputfile inventory`. In **Research → Quests → Quest items**, search by item or filter by priority or location. Select a quest to see its steps.
+
+[![Quest items listed by priority, inventory location and quest use.](docs/screenshots/quest-items.png)](docs/screenshots/quest-items.png)
+
+Run the command again after moving or turning in items. Older storage snapshots can be incomplete. Check other uses before discarding items.
 
 This is Cadet Media's Quest Edition, based on [Kaltinril's Community Edition](https://github.com/kaltinril/everquest-companion) and Josh Moyers' original EQ Legends Companion. The [AI edition](https://github.com/cadetmedia/everquest-companion-AI) has its own repository.
-
-![The Combat tab: a Nagafen's Lair fight with the group's damage meter, procs per minute and the combat log](docs/screenshots/combat.png)
 
 **It only reads files the game writes.** Your log, and a few files in your EverQuest folder, such
 as the `/outputfile` lists, your UI settings, your macros and the spell data. Nothing is injected
@@ -115,18 +127,25 @@ you play.
 
 ## A look around
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><a href="docs/screenshots/bazaar.png"><img src="docs/screenshots/bazaar.png" alt="The Bazaar tab: Mithril Champion Arrows with the asking price, a predicted price, price by day and by time of day, and who has been buying"></a><br><b>Bazaar.</b> Trade-chat prices per item, by day and by time of day, a predicted price, and who is buying or selling.</td>
-    <td width="50%" valign="top"><a href="docs/screenshots/leveling.png"><img src="docs/screenshots/leveling.png" alt="The Leveling tab: AA points earned, spent and unspent, AA pace, level over time, the best spells at level 50, and the AA abilities held"></a><br><b>Leveling.</b> Level and AA pace, the AA ranks you hold, and your best spells at your level.</td>
-  </tr>
-  <tr>
-    <td colspan="2"><a href="docs/screenshots/best-in-slot.png"><img src="docs/screenshots/best-in-slot.png" alt="The Gear tab's Best in slot board: stats ranked from S to F on the left, and the best item for each of 23 slots on the right, marked worn or owned"></a><br><b>Gear, Best in slot.</b> Rank the stats you care about from S to F; it picks the best item for every slot and marks what you already wear or own.</td>
-  </tr>
-  <tr>
-    <td colspan="2"><a href="docs/screenshots/tradeskills.png"><img src="docs/screenshots/tradeskills.png" alt="The Tradeskills tab: where you left off, a search over every craftable item, and one card per tradeskill with its level and next recipe"></a><br><b>Tradeskills.</b> Pick up where you left off: your level in each tradeskill, the next recipe to raise it, and what foraging has found.</td>
-  </tr>
-</table>
+**Combat** shows your damage, DPS over time and procs. This example shows a fight against Lord Nagafen.
+
+[![Lord Nagafen fight with the DPS timeline, damage totals and procs.](docs/screenshots/combat.png)](docs/screenshots/combat.png)
+
+**Bazaar** tracks asking prices and buying offers from trade chat. Prices here are examples.
+
+[![Bazaar showing trade chat listings and price history.](docs/screenshots/bazaar.png)](docs/screenshots/bazaar.png)
+
+**Leveling** tracks experience, AA points and progress over time.
+
+[![Leveling statistics and experience history.](docs/screenshots/leveling.png)](docs/screenshots/leveling.png)
+
+**Gear → Best in slot** lets you rank stats and compare gear for each slot.
+
+[![Best in slot with stat rankings and recommended equipment.](docs/screenshots/best-in-slot.png)](docs/screenshots/best-in-slot.png)
+
+**Tradeskills** shows your current skill levels and helps you find the next recipe to try.
+
+[![Tradeskill cards with skill levels and suggested recipes.](docs/screenshots/tradeskills.png)](docs/screenshots/tradeskills.png)
 
 ## Download and first run
 
