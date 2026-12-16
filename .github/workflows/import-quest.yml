@@ -1,0 +1,33 @@
+name: Import verified Quest Edition source
+on:
+  push:
+    branches: [main_community]
+    paths: ['.github/workflows/import-quest.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'cadetmedia/EQ-Companion-Quest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Import a fixed snapshot without activating previous workflows
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e package.json
+          src=c8324e12970a52213e37937ebf087b1b3475eea2
+          git fetch --no-tags --depth=1 https://github.com/cadetmedia/everquest-companion-AI.git "$src"
+          test "$(git rev-parse FETCH_HEAD)" = "$src"
+          git read-tree "$src"
+          git restore --staged --source=HEAD -- .github/workflows
+          git diff --quiet --cached -- .github/workflows
+          for file in build.yml pages.yml community-release.yml; do
+            blob=$(git rev-parse "$src:.github/workflows/$file")
+            git update-index --add --cacheinfo "100644,$blob,.github/legacy-workflows/$file"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Import Quest Edition from cadetmedia/everquest-companion-AI@$src" -m "Preserve upstream source, notices and licenses. Archive legacy workflows for reference."
+          git push origin HEAD:refs/heads/main_community
