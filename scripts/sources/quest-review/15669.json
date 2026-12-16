@@ -1,0 +1,134 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "The page lists the revenant drops, the Kly Imprecator as Rod Segment 'II' source in a parenthesis, the blacksmith hammer drop, and a combine whose result is blank ('you will get the .').",
+  "override": {
+    "steps": [
+      {
+        "id": "f0e5dbab",
+        "kind": "kill",
+        "npc": "A coerced revenant",
+        "order": 0,
+        "receives": [
+          "Tattered Memo",
+          "Rod Segment 'I'"
+        ],
+        "text": "Kill A coerced revenant and loot Tattered Memo, Rod Segment 'I'",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "ab768c06",
+        "kind": "loot",
+        "npc": "A Kly Imprecator",
+        "order": 1,
+        "part": "Walkthrough",
+        "receives": [
+          "Rod Segment 'II'"
+        ],
+        "text": "Get Rod Segment 'II' from A Kly Imprecator"
+      },
+      {
+        "id": "33b496bb",
+        "kind": "kill",
+        "note": "Room with 3 decapitated Iksar statues, same floor as the chapel",
+        "npc": "an undead blacksmith",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Forge Hammer of Dalnir"
+        ],
+        "text": "Kill an undead blacksmith for the Forge Hammer of Dalnir"
+      },
+      {
+        "id": "5ed7d0ef",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Rod Segment 'I'"
+          },
+          {
+            "item": "Rod Segment 'II'"
+          },
+          {
+            "item": "Forge Hammer of Dalnir"
+          }
+        ],
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Combine Rod Segment 'I' and Rod Segment 'II' with the Forge Hammer of Dalnir in the Always Works forge"
+      }
+    ]
+  },
+  "page": "Long Iron Rod Quest",
+  "pageRev": 31387,
+  "pageid": 15669,
+  "reading": {
+    "factionGates": [],
+    "handIns": [],
+    "page": "Long Iron Rod Quest",
+    "pageRev": 31387,
+    "prereqQuests": [],
+    "problems": [
+      "The forge sentence ends 'you will get the .' with no item named, so the result of the combine is unknown.",
+      "Rod Segment 'II' is given only as '(A Kly Imprecator)' inside the combine sentence; the page does not say how it is obtained.",
+      "The blacksmith's zone is not named; the room is described only as on the same floor as the chapel.",
+      "The page gives no quest giver; Crypt of Dalnir as the start zone comes from the infobox only.",
+      "The Long Iron Rod's use is unknown, and the page lists missing dialogues, faction hits, /loc, and rewards.",
+      "The page carries {{Unsolved}}."
+    ],
+    "steps": [
+      {
+        "kind": "loot",
+        "npc": "A coerced revenant",
+        "part": "Walkthrough",
+        "receives": [
+          "Tattered Memo",
+          "Rod Segment 'I'"
+        ],
+        "text": "Kill A coerced revenant and loot the Tattered Memo and Rod Segment 'I'",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "loot",
+        "npc": "A Kly Imprecator",
+        "part": "Walkthrough",
+        "receives": [
+          "Rod Segment 'II'"
+        ],
+        "text": "Get Rod Segment 'II' from A Kly Imprecator"
+      },
+      {
+        "kind": "kill",
+        "npc": "an undead blacksmith",
+        "part": "Walkthrough",
+        "receives": [
+          "Forge Hammer of Dalnir"
+        ],
+        "text": "Kill an undead blacksmith (room with 3 decapitated Iksar statues, same floor as the chapel) for the Forge Hammer of Dalnir"
+      },
+      {
+        "kind": "craft",
+        "part": "Walkthrough",
+        "text": "Combine Rod Segment 'I' and Rod Segment 'II' with the Forge Hammer of Dalnir in the Always Works forge"
+      }
+    ],
+    "wikiFix": "Name the forge's result item and split the rods, memo and hammer into Checklist lines."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "df84a3ec531b",
+  "signals": [
+    "unaccountedItems",
+    "unsolved"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Name the combine's result after 'you will get the' (presumably [[Long Iron Rod]]), and state how Rod Segment 'II' is obtained from [[A Kly Imprecator]] as its own Checklist line."
+}

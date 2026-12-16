@@ -1,0 +1,226 @@
+# Publish a COMMUNITY build to this fork's Releases page, on a `community-*` tag.
+#
+# The fork's own workflow, beside the creator's build.yml, which it never touches: build.yml runs on
+# pushes to `main` and on `v*` tags, and this one only on `community-*` tags, so neither can start
+# the other. The procedure it automates is docs/community/RELEASING.md; the human act is pushing the
+# tag (`git tag community-<version> <main_community commit> && git push origin community-<version>`).
+#
+# WHAT IT DOES, in order, and any step failing stops the release:
+#   1. the tag must be exactly `community-<package.json version>` (a tag never ships another version);
+#   2. typecheck, lint, and the unit suite, where only the known reds may fail, by name
+#      (scripts/community/known-reds.sh);
+#   3. build the engine (release) and the installer, publishing nothing: signed with Azure Artifact
+#      Signing when the six AZURE_* secrets exist, unsigned until the owner adds them (RELEASING.md,
+#      "Code signing"); with the secrets, every signature in the installer is then checked;
+#   4. scripts/community/publish-release.sh --publish, which re-checks the installer, the update
+#      file, the blockmap and the identity every install depends on, that the tagged commit is on
+#      main_community and contains the version's notes commit, then creates the release with the
+#      installer, test.yml, the blockmap, the previous release's blockmap and SHA256SUMS.txt, NOT
+#      marked Latest. No install takes it until the owner promotes it (RELEASING.md).
+#
+# Least privilege: the only token with write is this job's, and it is used only by `gh` in step 4.
+# The signing secrets reach one step, the installer build. Actions are pinned to the same commit SHAs
+# build.yml uses. The tag reaches scripts as the env var GITHUB_REF_NAME, never pasted into a `run:`
+# body.
+
+name: community-release
+
+on:
+  push:
+    tags: ['community-*']
+
+permissions: {}
+
+concurrency:
+  group: community-release
+  cancel-in-progress: false
+
+jobs:
+  # THE CHECKS RUN BESIDE THE BUILD, NOT BEFORE IT (2026-12-14, owner: "figure out how to be faster
+  # without sacrificing things"). Run 49392581885 spent 7 of its 12 minutes on typecheck, lint and the
+  # unit suite before the engine build started. Each check is now its own job on its own runner, and
+  # the release job builds meanwhile; its "Wait for the checks" step stops the release, before
+  # anything is published, unless both check jobs completed with success.
+  lint:
+    name: Lint
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (v7.0.1)
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7 (v7.1.0)
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  unit:
+    name: Typecheck and unit tests
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (v7.0.1)
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: LF for the release scripts
+        shell: bash
+        run: sed -i 's/\r$//' scripts/community/*.sh
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7 (v7.1.0)
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run deps:electron
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests (only the known reds may fail)
+        shell: bash
+        run: bash scripts/community/known-reds.sh
+
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Checkout (full history, for the notes and branch checks)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (v7.0.1)
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The runner checks text out as CRLF (git's Windows default), which the suite expects: some
+      # fixtures are real game files that ARE CRLF, and turning autocrlf off failed five tests. Only
+      # our bash scripts need LF, because bash cannot run a CRLF script; convert just those.
+      - name: LF for the release scripts
+        shell: bash
+        run: sed -i 's/\r$//' scripts/community/*.sh
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7 (v7.1.0)
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: The tag names this version
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "community-$version" ]; then
+            echo "STOP: tag $GITHUB_REF_NAME does not match package.json version $version (expected community-$version)" >&2
+            exit 1
+          fi
+          echo "releasing $version"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Electron binary
+        run: npm run deps:electron
+
+      - name: Cache cargo
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6 (v6.1.0)
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            engine/target
+          key: cargo-release-${{ runner.os }}-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}
+          restore-keys: cargo-release-${{ runner.os }}-
+
+      - name: Build the engine (release)
+        run: |
+          rustup show active-toolchain
+          npm run build:engine
+
+      # SIGNING IS SWITCHED BY THE SECRETS. With none of the six AZURE_* repository secrets this step
+      # builds exactly what it always did: GitHub passes an empty string for a secret that does not
+      # exist, scripts/azure-sign.cjs returns without touching a file, and the installer is unsigned.
+      # With all six it installs Microsoft's ArtifactSigning module at a pinned version, refuses it
+      # unless every one of its .psm1/.psd1 files carries a valid Microsoft signature, and the hook
+      # signs each file electron-builder hands it (electron-builder.yml `win`). Some but not all six
+      # is a mistake in the secrets and stops the release, naming the missing ones; a value is never
+      # printed (GitHub masks them in the log as well).
+      - name: Build the installer (signed once the AZURE_* secrets exist; publishes nothing)
+        shell: pwsh
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ secrets.AZURE_SIGNING_PROFILE }}
+        run: |
+          $names = 'AZURE_TENANT_ID', 'AZURE_CLIENT_ID', 'AZURE_CLIENT_SECRET', 'AZURE_SIGNING_ENDPOINT', 'AZURE_SIGNING_ACCOUNT', 'AZURE_SIGNING_PROFILE'
+          $missing = @($names | Where-Object { [string]::IsNullOrEmpty([Environment]::GetEnvironmentVariable($_)) })
+          if ($missing.Count -eq $names.Count) {
+            Write-Host 'Code signing: off (no AZURE_* secrets). Unsigned build.'
+          } elseif ($missing.Count -gt 0) {
+            throw "Code signing: $($names.Count - $missing.Count) of $($names.Count) AZURE_* secrets are set; missing: $($missing -join ', '). Add all six, or remove them all."
+          } else {
+            Install-Module -Name ArtifactSigning -RequiredVersion 0.1.24 -Repository PSGallery -Scope CurrentUser -Force
+            $module = Get-Module -ListAvailable -Name ArtifactSigning | Where-Object Version -eq '0.1.24' | Select-Object -First 1
+            if (-not $module) { throw 'Code signing: ArtifactSigning 0.1.24 did not install.' }
+            foreach ($file in Get-ChildItem -LiteralPath $module.ModuleBase -Recurse -File -Include *.psm1, *.psd1) {
+              $sig = Get-AuthenticodeSignature -LiteralPath $file.FullName
+              if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notlike 'CN=Microsoft Corporation,*') {
+                throw "Code signing: $($file.Name) in the ArtifactSigning module is $($sig.Status), signer '$($sig.SignerCertificate.Subject)'; not using it."
+              }
+            }
+            Write-Host "Code signing: on (Azure Artifact Signing, module ArtifactSigning $($module.Version))."
+          }
+          npm run build
+          npx electron-builder --win --publish never
+
+      # THE SIGNATURE CHECK. app-builder-lib counts every file the custom hook returns from as signed,
+      # so a release could come out unsigned and nothing would say so. With the secrets this opens the
+      # installer as shipped and requires the installer, the uninstaller, the app exe, engined.exe and
+      # elevate.exe to be Valid, timestamped and signed by one subject (printed here), and every other
+      # exe, DLL and .node in the app to be Valid; any miss stops the release before anything is
+      # published (scripts/community/verify-signatures.ps1). Without the secrets it says so and
+      # passes. It is told only WHETHER the endpoint secret exists, the same switch the hook uses
+      # (the build step has already refused a partial set), never a value.
+      - name: Check the signatures
+        shell: pwsh
+        env:
+          SIGNING_EXPECTED: ${{ secrets.AZURE_SIGNING_ENDPOINT != '' }}
+        run: |
+          if ($env:SIGNING_EXPECTED -ne 'true') {
+            Write-Host 'Code signing: unsigned build (no AZURE_* secrets); nothing to check.'
+            exit 0
+          }
+          $version = node -p "require('./package.json').version"
+          pwsh -NoProfile -File scripts/community/verify-signatures.ps1 -Installer "release/$version/everquest-companion-ce-Setup-$version.exe"
+          if ($LASTEXITCODE -ne 0) { throw 'Code signing: the signature check failed; nothing was published.' }
+
+      # Both check jobs must have COMPLETED with SUCCESS; failure, cancelled, skipped, or not
+      # finished in 40 minutes stops here, before anything is published.
+      - name: Wait for the checks
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in $(seq 1 120); do
+            states=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" \
+              --jq '.jobs[] | select(.name == "Lint" or .name == "Typecheck and unit tests") | "\(.name)=\(.status)/\(.conclusion)"' | tr -d '\r')
+            echo "$states"
+            finished=$(printf '%s\n' "$states" | grep -c '=completed/' || true)
+            ok=$(printf '%s\n' "$states" | grep -c '=completed/success$' || true)
+            if [ "$finished" -gt "$ok" ]; then echo "STOP: a check job did not succeed; nothing was published" >&2; exit 1; fi
+            if [ "$ok" -eq 2 ]; then echo "checks: both green"; exit 0; fi
+            sleep 20
+          done
+          echo "STOP: the checks did not finish in 40 minutes; nothing was published" >&2
+          exit 1
+
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/community/publish-release.sh --publish --target "$GITHUB_SHA"

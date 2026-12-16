@@ -1,0 +1,153 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The rules miss 3 thing(s) the page states: a step the rules lack: loot a pixie trickster [Pixie Dust] (\"Loot Pixie Dust from a pixie trickster\"); a step the rules lack: craft [Pouch of Pixie Dust] (\"Combine the Empty Pouch with the Pixie Dust\"); a step the rules lack: give Expin [Pouch of Pixie Dust] (\"Return the Pouch of Pixie Dust to Expin\")",
+  "override": {
+    "steps": [
+      {
+        "id": "d0ddad94",
+        "kind": "talk",
+        "note": "in the Scouts of Tunare (Rogue) Guild Hall",
+        "npc": "Expin",
+        "order": 0,
+        "receives": [
+          "Empty Pouch"
+        ],
+        "say": "I am a new scout of Kelethin",
+        "text": "Say \"I am a new scout of Kelethin\" to Expin",
+        "zone": "Greater Faydark"
+      },
+      {
+        "id": "2981834e",
+        "kind": "loot",
+        "needs": [
+          {
+            "count": 6,
+            "item": "Pixie Dust"
+          }
+        ],
+        "note": "Fill it with 6 unstacked Pixie Dusts",
+        "npc": "a pixie trickster",
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Loot Pixie Dust from a pixie trickster"
+      },
+      {
+        "id": "12077244",
+        "kind": "craft",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Pouch of Pixie Dust"
+        ],
+        "text": "Combine the Empty Pouch with the Pixie Dust"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Tunare's Scouts",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Pouch of Pixie Dust"
+          }
+        ],
+        "id": "234858e1",
+        "kind": "give",
+        "npc": "Expin",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Return the Pouch of Pixie Dust to Expin"
+      }
+    ]
+  },
+  "page": "Pixie Dust (Kelethin Rogue)",
+  "pageRev": 31457,
+  "pageid": 15704,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -157,
+      "y": -553
+    },
+    "handIns": [
+      {
+        "item": "Pouch of Pixie Dust"
+      }
+    ],
+    "page": "Pixie Dust (Kelethin Rogue)",
+    "pageRev": 31457,
+    "prereqQuests": [],
+    "problems": [],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "in the Scouts of Tunare (Rogue) Guild Hall",
+        "npc": "Expin",
+        "part": "Walkthrough",
+        "receives": [
+          "Empty Pouch"
+        ],
+        "say": "I am a new scout of Kelethin",
+        "text": "Say 'I am a new scout of Kelethin' to Expin",
+        "zone": "Greater Faydark"
+      },
+      {
+        "kind": "loot",
+        "needs": [
+          {
+            "count": 6,
+            "item": "Pixie Dust"
+          }
+        ],
+        "note": "Fill it with 6 unstacked Pixie Dusts",
+        "npc": "a pixie trickster",
+        "part": "Walkthrough",
+        "text": "Loot Pixie Dust from a pixie trickster"
+      },
+      {
+        "kind": "craft",
+        "part": "Walkthrough",
+        "receives": [
+          "Pouch of Pixie Dust"
+        ],
+        "text": "Combine the Empty Pouch with the Pixie Dust"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Tunare's Scouts",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Pouch of Pixie Dust"
+          }
+        ],
+        "kind": "give",
+        "npc": "Expin",
+        "part": "Walkthrough",
+        "text": "Return the Pouch of Pixie Dust to Expin"
+      }
+    ]
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "ed0f102a9429",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section ({{CheckboxList}}): one line per step, each naming its NPC and the items handed over (\"Give [[Item]] to [[NPC]]\")."
+}

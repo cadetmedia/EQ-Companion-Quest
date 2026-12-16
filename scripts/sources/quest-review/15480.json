@@ -1,0 +1,337 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The Tattered Parchment drop is credited to nobles in general; the page names no noble as its source. The large bronze weapon received at the first turn-in is not named on the page. Guntrik's dialogue says to give found meat to Clurg's cook for coins; no step or link covers it. The eight nobles listed under Walkthrough have no kill or loot line; they read as the hunt, so the hunt is one step.",
+  "override": {
+    "handIns": [
+      {
+        "item": "A Noble's Crest"
+      },
+      {
+        "item": "Tattered Parchment"
+      },
+      {
+        "count": 2,
+        "item": "Human Scalp"
+      }
+    ],
+    "steps": [
+      {
+        "id": "b5f2ec19",
+        "kind": "talk",
+        "npc": "Guntrik",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "Me wanna help Crakneks",
+        "text": "Say Hail, Guntrik, then say Me wanna help Crakneks",
+        "zone": "Oggok"
+      },
+      {
+        "id": "ef87f5c8",
+        "kind": "kill",
+        "order": 1,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Seek out the noble hunters in Innothule Swamp, in front of Upper Guk (levels 14 to 17)",
+        "warn": "You receive negative faction hits with various good races for killing the nobles",
+        "zone": "Innothule Swamp"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craknek Warriors",
+            "up": true
+          },
+          {
+            "faction": "Clurg",
+            "up": true
+          },
+          {
+            "faction": "Green Blood Knights",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "A Noble's Crest"
+          }
+        ],
+        "id": "481e2368",
+        "kind": "give",
+        "npc": "Guntrik",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Turn in A Noble's Crest to Guntrik",
+        "zone": "Oggok"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craknek Warriors",
+            "up": true
+          },
+          {
+            "faction": "Clurg",
+            "up": true
+          },
+          {
+            "faction": "Green Blood Knights",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Tattered Parchment"
+          }
+        ],
+        "id": "253161a7",
+        "kind": "give",
+        "npc": "Guntrik",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Turn in Tattered Parchment (a noble can sometimes drop it) to Guntrik",
+        "zone": "Oggok"
+      },
+      {
+        "id": "d6eeb34e",
+        "kind": "travel",
+        "order": 4,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Travel to Rathe Mountains and look for the Drinns' Inn (#13 on the map)",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "id": "70c65034",
+        "kind": "kill",
+        "npc": "Sven Drinn",
+        "order": 5,
+        "receives": [
+          "Human Scalp"
+        ],
+        "text": "Kill Sven Drinn and loot Human Scalp",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "id": "78fb0748",
+        "kind": "kill",
+        "npc": "Philicia Drinn",
+        "order": 6,
+        "part": "Walkthrough",
+        "receives": [
+          "Human Scalp"
+        ],
+        "text": "Kill Philicia Drinn and loot a Human Scalp",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craknek Warriors",
+            "up": true
+          },
+          {
+            "faction": "Clurg",
+            "up": true
+          },
+          {
+            "faction": "Green Blood Knights",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "count": 2,
+            "item": "Human Scalp"
+          }
+        ],
+        "id": "7d51413f",
+        "kind": "give",
+        "npc": "Guntrik",
+        "order": 7,
+        "part": "Walkthrough",
+        "receives": [
+          "Ogre War Maul"
+        ],
+        "text": "Return both Human Scalps to Guntrik in Oggok",
+        "zone": "Oggok"
+      }
+    ]
+  },
+  "page": "Noble Hunters",
+  "pageRev": 178149,
+  "pageid": 15480,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Amiable or better"
+      }
+    ],
+    "handIns": [
+      {
+        "item": "A Noble's Crest"
+      },
+      {
+        "item": "Tattered Parchment"
+      },
+      {
+        "count": 2,
+        "item": "Human Scalp"
+      }
+    ],
+    "page": "Noble Hunters",
+    "pageRev": 178149,
+    "prereqQuests": [],
+    "problems": [
+      "The Tattered Parchment drop is credited to nobles in general; the page names no noble as its source.",
+      "The large bronze weapon received at the first turn-in is not named on the page.",
+      "Guntrik's dialogue says to give found meat to Clurg's cook for coins; no step or link covers it.",
+      "The eight nobles listed under Walkthrough have no kill or loot line; they read as the hunt, so the hunt is one step."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Guntrik",
+        "part": "Walkthrough",
+        "say": "Me wanna help Crakneks",
+        "text": "Say Hail, Guntrik, then say Me wanna help Crakneks",
+        "zone": "Oggok"
+      },
+      {
+        "kind": "kill",
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Seek out the noble hunters in Innothule Swamp, in front of Upper Guk (levels 14 to 17)",
+        "warn": "You receive negative faction hits with various good races for killing the nobles",
+        "zone": "Innothule Swamp"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craknek Warriors",
+            "up": true
+          },
+          {
+            "faction": "Clurg",
+            "up": true
+          },
+          {
+            "faction": "Green Blood Knights",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "A Noble's Crest"
+          }
+        ],
+        "kind": "give",
+        "npc": "Guntrik",
+        "part": "Walkthrough",
+        "text": "Turn in A Noble's Crest to Guntrik",
+        "zone": "Oggok"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craknek Warriors",
+            "up": true
+          },
+          {
+            "faction": "Clurg",
+            "up": true
+          },
+          {
+            "faction": "Green Blood Knights",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Tattered Parchment"
+          }
+        ],
+        "kind": "give",
+        "npc": "Guntrik",
+        "part": "Walkthrough",
+        "text": "Turn in Tattered Parchment (a noble can sometimes drop it) to Guntrik",
+        "zone": "Oggok"
+      },
+      {
+        "kind": "travel",
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Travel to Rathe Mountains and look for the Drinns' Inn (#13 on the map)",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "kind": "kill",
+        "npc": "Sven Drinn",
+        "part": "Walkthrough",
+        "receives": [
+          "Human Scalp"
+        ],
+        "text": "Kill Sven Drinn and loot a Human Scalp",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "kind": "kill",
+        "npc": "Philicia Drinn",
+        "part": "Walkthrough",
+        "receives": [
+          "Human Scalp"
+        ],
+        "text": "Kill Philicia Drinn and loot a Human Scalp",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craknek Warriors",
+            "up": true
+          },
+          {
+            "faction": "Clurg",
+            "up": true
+          },
+          {
+            "faction": "Green Blood Knights",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "count": 2,
+            "item": "Human Scalp"
+          }
+        ],
+        "kind": "give",
+        "npc": "Guntrik",
+        "part": "Walkthrough",
+        "receives": [
+          "Ogre War Maul"
+        ],
+        "text": "Return both Human Scalps to Guntrik in Oggok",
+        "zone": "Oggok"
+      }
+    ],
+    "wikiFix": "Add a Checklist section with one line per noble hunt and name the bronze weapon the first turn-in gives."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "6dbd88e3c947",
+  "signals": [
+    "unaccountedItems",
+    "stepsPartial"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section with one line per noble hunt and name the bronze weapon the first turn-in gives."
+}

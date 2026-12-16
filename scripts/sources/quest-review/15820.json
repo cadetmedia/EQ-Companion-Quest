@@ -1,0 +1,214 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The letter Tascar hands over is not named on the page ('the letter'). The 'Nektulos Forest to North Freeport' section is a writer's tale of another quest in the Bard Mail group; no steps are read from it.",
+  "override": {
+    "giverLoc": {
+      "x": -322,
+      "y": -89
+    },
+    "handIns": [
+      {
+        "item": "letter"
+      }
+    ],
+    "steps": [
+      {
+        "id": "3b2d8636",
+        "kind": "travel",
+        "note": "in the South East corner of Greater Faydark. This quest is doable by any of the good races, starting at level 1.",
+        "order": 0,
+        "part": "Felwithe to Kelethin",
+        "role": "action",
+        "text": "Head to Felwithe",
+        "zone": "Felwithe"
+      },
+      {
+        "id": "2aab3b20",
+        "kind": "talk",
+        "note": "Just through this tunnel, you will see Tascar Tissleplay standing to the left of the Entrance to Faydark's Bane.",
+        "npc": "Tascar Tissleplay",
+        "order": 1,
+        "part": "Felwithe to Kelethin",
+        "receives": [
+          "letter"
+        ],
+        "say": "what mail, then I am interested, then I will deliver to Kelethin",
+        "text": "Hail Tascar Tissleplay and get a letter",
+        "zone": "Felwithe"
+      },
+      {
+        "id": "15e2a4c7",
+        "kind": "travel",
+        "order": 2,
+        "part": "Felwithe to Kelethin",
+        "text": "Head to Kelethin with the letter",
+        "zone": "Kelethin"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "amount": 1,
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "amount": 1,
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Mayong Mistmoore",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "letter"
+          }
+        ],
+        "id": "08acc7c0",
+        "kind": "give",
+        "note": "to receive XP and a random amount of gold, 1-16 pieces",
+        "npc": "Jakum Webdancer",
+        "order": 3,
+        "part": "Felwithe to Kelethin",
+        "text": "Hand the letter to Jakum Webdancer",
+        "zone": "Kelethin"
+      },
+      {
+        "id": "5ea6fc56",
+        "kind": "travel",
+        "order": 4,
+        "part": "Felwithe to Kelethin",
+        "role": "action",
+        "text": "Take the lift back down and return to Felwithe",
+        "zone": "Felwithe"
+      }
+    ]
+  },
+  "page": "Bard Mail",
+  "pageRev": 31689,
+  "pageid": 15820,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -322,
+      "y": -89
+    },
+    "handIns": [
+      {
+        "item": "letter"
+      }
+    ],
+    "page": "Bard Mail",
+    "pageRev": 31689,
+    "prereqQuests": [],
+    "problems": [
+      "The letter Tascar hands over is not named on the page ('the letter').",
+      "The 'Nektulos Forest to North Freeport' section is a writer's tale of another quest in the Bard Mail group; no steps are read from it."
+    ],
+    "steps": [
+      {
+        "kind": "travel",
+        "note": "in the South East corner of Greater Faydark. This quest is doable by any of the good races, starting at level 1.",
+        "part": "Felwithe to Kelethin",
+        "role": "action",
+        "text": "Head to Felwithe",
+        "zone": "Felwithe"
+      },
+      {
+        "kind": "talk",
+        "note": "Just through this tunnel, you will see Tascar Tissleplay standing to the left of the Entrance to Faydark's Bane.",
+        "npc": "Tascar Tissleplay",
+        "part": "Felwithe to Kelethin",
+        "receives": [
+          "letter"
+        ],
+        "say": "what mail, then I am interested, then I will deliver to Kelethin",
+        "text": "Hail Tascar Tissleplay and get a letter",
+        "zone": "Felwithe"
+      },
+      {
+        "kind": "travel",
+        "part": "Felwithe to Kelethin",
+        "text": "Head to Kelethin with the letter",
+        "zone": "Kelethin"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "amount": 1,
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "amount": 1,
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Mayong Mistmoore",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "letter"
+          }
+        ],
+        "kind": "give",
+        "note": "to receive XP and a random amount of gold, 1-16 pieces",
+        "npc": "Jakum Webdancer",
+        "part": "Felwithe to Kelethin",
+        "text": "Hand the letter to Jakum Webdancer",
+        "zone": "Kelethin"
+      },
+      {
+        "kind": "travel",
+        "part": "Felwithe to Kelethin",
+        "role": "action",
+        "text": "Take the lift back down and return to Felwithe",
+        "zone": "Felwithe"
+      }
+    ],
+    "wikiFix": "Name the letter Tascar hands over."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "bf21a9e8fbc5",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"letter\": not in our data",
+      "zone \"Kelethin\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Name the letter Tascar hands over."
+}

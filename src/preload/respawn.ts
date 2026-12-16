@@ -1,0 +1,79 @@
+// preload/respawn.ts — the RESPAWN WATCH LIST half of the app bridge (JOS-194).
+//
+// Its own module, spread into `api` in index.ts, for the same reason `./buffTrust.ts` and
+// `./graphics.ts` are: that file is at the repo's 400-code-line factoring ceiling and the answer
+// to that is a split, not a widened threshold. On `window.eq` these two methods are
+// indistinguishable from the ones written out there.
+//
+// THE CLOCKS THEMSELVES ARE NOT HERE. They are module state and ride the generic
+// `getModuleSnapshot`/`onModuleDelta` transport under the id `respawn`, like every other fold in
+// this app. What this bridge carries is the one input the log cannot supply.
+
+import { ipcRenderer } from 'electron'
+import { IPC } from '../shared/ipc'
+import type { RespawnPrefs } from '../shared/respawn'
+import type { RespawnAlertSetting } from '../shared/respawnAlert'
+
+export const respawnBridge = {
+  /** The persisted watch list. Auto-watch on, no explicit watches, by default. */
+  getRespawn: (): Promise<RespawnPrefs> => ipcRenderer.invoke(IPC.respawnGet),
+  /**
+   * Replace the watch list; resolves to what was ACTUALLY stored (the handler re-normalizes).
+   *
+   * Takes effect on the call: the handler applies it to the running module and forces a push, so
+   * a mob you start watching gets a row from its next death — and, if it already died during this
+   * fold, from the death already in the model.
+   */
+  setRespawn: (prefs: RespawnPrefs): Promise<RespawnPrefs> => ipcRenderer.invoke(IPC.respawnSet, prefs),
+  /**
+   * "That sighting was the spawn — start this row's clock from it" (owner ruling, round 3).
+   *
+   * The ONE thing on this feature that changes a clock without a log line behind it, which is
+   * exactly why it is a call and not a rule. Resolves to whether it took effect: false means the
+   * row is gone or is no longer seen, i.e. the click lost a race with a death message.
+   */
+  confirmRespawnSighting: (rowId: string): Promise<boolean> =>
+    ipcRenderer.invoke(IPC.respawnConfirmSighting, rowId),
+  /**
+   * "Stop watching this mob" (owner ruling, round 4) — the other half of Watch, offered on the mob
+   * itself wherever a surface names it rather than only in the global list.
+   *
+   * It takes a KEY and not a list on purpose: the callers are a clock row and a Recently-killed
+   * entry, each of which knows one mob, and the handler is the only thing that rewrites the list.
+   * Resolves to whether anything was watching that name; false is a no-op, not an error.
+   */
+  unwatchRespawn: (key: string): Promise<boolean> => ipcRenderer.invoke(IPC.respawnUnwatch, key),
+  /**
+   * The Timers tab's Clear all (2026-10-17): `unwatchRespawn` for every key the tab's scope shows,
+   * in one store write. Resolves to how many watches went; a respawn typed on any of them is kept.
+   */
+  unwatchRespawnMany: (keys: string[]): Promise<number> => ipcRenderer.invoke(IPC.respawnUnwatchMany, keys),
+  /**
+   * Watch one mob (the Recently-killed Watch). KEY-shaped for the reason unwatch is, and main brings
+   * back a respawn typed before an earlier unwatch. Resolves to whether a watch was added.
+   */
+  watchRespawn: (key: string, display: string): Promise<boolean> =>
+    ipcRenderer.invoke(IPC.respawnWatch, key, display),
+  /**
+   * Type a mob's respawn in seconds, or pass null to go back to the calculated number (the edit
+   * modal, round 9). Clearing also forgets any kept copy of an older typed number.
+   */
+  setRespawnCustom: (key: string, display: string, sec: number | null): Promise<boolean> =>
+    ipcRenderer.invoke(IPC.respawnSetCustom, key, display, sec),
+  /**
+   * "Several mobs share this name" on or off for one watch (owner, 2026-11-09): the estimate then
+   * ignores gaps under ten minutes and takes the lowest above. Resolves to whether anything changed.
+   */
+  setRespawnSharedName: (key: string, display: string, shared: boolean): Promise<boolean> =>
+    ipcRenderer.invoke(IPC.respawnSetSharedName, key, display, shared),
+  /** The alert before a respawn (shared/respawnAlert.ts); the set returns what was stored. */
+  getRespawnAlert: (): Promise<RespawnAlertSetting> => ipcRenderer.invoke(IPC.respawnAlertGet),
+  setRespawnAlert: (next: RespawnAlertSetting): Promise<RespawnAlertSetting> =>
+    ipcRenderer.invoke(IPC.respawnAlertSet, next),
+  /** Main's 1 s tick (its Date.now()), sent only while the alert is on. */
+  onRespawnAlertTick: (cb: (nowMs: number) => void): (() => void) => {
+    const listener = (_e: unknown, nowMs: number): void => cb(nowMs)
+    ipcRenderer.on(IPC.respawnAlertTick, listener)
+    return () => ipcRenderer.removeListener(IPC.respawnAlertTick, listener)
+  }
+}

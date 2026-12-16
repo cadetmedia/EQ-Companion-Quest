@@ -1,0 +1,508 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The walkthrough has two combine lines (Staff of the Wheel and Star of Eyes) and does not say which rods make which, so one combine producing both is read. Tome of the Wheel and Glowing Chest are received from Sulgar, not handed in; they are not hand-ins.",
+  "override": {
+    "handIns": [
+      {
+        "count": 1,
+        "item": "Staff of the Wheel"
+      },
+      {
+        "count": 1,
+        "item": "Star of Eyes"
+      }
+    ],
+    "steps": [
+      {
+        "id": "b44316d6",
+        "kind": "talk",
+        "note": "He's on the north wall, a bit west from the western fork of the frozen river.",
+        "npc": "Sulgar",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "Hail, Sulgar",
+        "text": "Find Sulgar and say hail",
+        "zone": "Everfrost"
+      },
+      {
+        "id": "5eb9b5de",
+        "kind": "talk",
+        "npc": "Sulgar",
+        "order": 1,
+        "part": "Walkthrough",
+        "say": "interested",
+        "text": "Say interested to Sulgar",
+        "zone": "Everfrost"
+      },
+      {
+        "id": "3f1c0042",
+        "kind": "talk",
+        "npc": "Sulgar",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Tome of the Wheel"
+        ],
+        "say": "a tome",
+        "text": "Say a tome to Sulgar",
+        "zone": "Everfrost"
+      },
+      {
+        "id": "68df390c",
+        "kind": "talk",
+        "npc": "Sulgar",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "Glowing Chest"
+        ],
+        "say": "wheel case",
+        "text": "Say wheel case to Sulgar",
+        "warn": "The chest is a TEMPORARY container. Any stored items will be LOST after camping.",
+        "zone": "Everfrost"
+      },
+      {
+        "id": "96f7ab26",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the ocean floor past the shipwreck with the zombie sailors, just after the ledge.",
+        "order": 4,
+        "part": "Odus",
+        "text": "Get the Azia rod",
+        "warn": "BEWARE! Lvl 40 \"a killer shark\"s see invis and dispel!",
+        "zone": "Erud's Crossing"
+      },
+      {
+        "id": "38b9f89d",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the tile floor of the shark pit. 14 on map.",
+        "order": 5,
+        "part": "Antonica",
+        "text": "Get the Heda rod",
+        "zone": "Qeynos Aqueducts"
+      },
+      {
+        "id": "82250345",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Floor of the house in the back of the hidden cave entered through the frozen river.",
+        "order": 6,
+        "part": "Antonica",
+        "text": "Get the Beza rod",
+        "zone": "Everfrost Peaks"
+      },
+      {
+        "id": "1f5a34e3",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the top floor of the stone tower in the hidden cave underneath the first island",
+        "order": 7,
+        "part": "Antonica",
+        "text": "Get the Caza rod",
+        "zone": "Lake Rathetear"
+      },
+      {
+        "id": "0f8fd6ff",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Beneath the waterfall near The Tiger's Roar patio.",
+        "order": 8,
+        "part": "Antonica",
+        "text": "Get the Geza rod",
+        "zone": "Highpass Hold"
+      },
+      {
+        "id": "184e8200",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "On the floor of the a reanimated hand (Lower Guk) room.",
+        "order": 9,
+        "part": "Antonica",
+        "text": "Get the Ena rod",
+        "zone": "Lower Guk"
+      },
+      {
+        "id": "d15f2cea",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the top floor of the stone tower in the lake.",
+        "order": 10,
+        "part": "Antonica",
+        "text": "Get the Fana rod",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "id": "63add68d",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the river floor immediately outside The Blind Fish windows.",
+        "order": 11,
+        "part": "Antonica",
+        "text": "Get the Izah rod",
+        "zone": "Neriak Commons"
+      },
+      {
+        "id": "4cb9f7fb",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater in a small gully on the lake floor out and to the west of Kedge Keep (near the island)",
+        "order": 12,
+        "part": "Faydwer",
+        "text": "Get the Dena rod",
+        "zone": "Dagnor's Cauldron"
+      },
+      {
+        "id": "f2ce30d5",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the hidden cavern floor to the right of the manor.",
+        "order": 13,
+        "part": "Faydwer",
+        "text": "Get the Jaka rod",
+        "zone": "Unrest"
+      },
+      {
+        "id": "e2895e10",
+        "kind": "other",
+        "note": "All rods can be picked up while Invisibility is active and it does not break invis.",
+        "order": 14,
+        "part": "Odus",
+        "role": "advice",
+        "text": "Azia from Erud's Crossing"
+      },
+      {
+        "id": "94c7edbc",
+        "kind": "craft",
+        "needs": [
+          {
+            "count": 10,
+            "item": "Rod"
+          },
+          {
+            "item": "Glowing Chest"
+          }
+        ],
+        "note": "Despite what Sulgar said, the wheel case is destroyed when this combine is made",
+        "order": 15,
+        "part": "Walkthrough",
+        "receives": [
+          "Staff of the Wheel",
+          "Star of Eyes"
+        ],
+        "text": "Combine the ten Rods in the Glowing Chest"
+      },
+      {
+        "gives": [
+          {
+            "item": "Staff of the Wheel"
+          },
+          {
+            "item": "Star of Eyes"
+          }
+        ],
+        "id": "589bc4c9",
+        "kind": "give",
+        "npc": "Sulgar",
+        "order": 16,
+        "part": "Walkthrough",
+        "receives": [
+          "Spell: Ice Comet"
+        ],
+        "text": "Hand the Staff of the Wheel and the Star of Eyes to Sulgar",
+        "warn": "He will NOT return the staff or star. The trade is PERMANENT.",
+        "zone": "Everfrost"
+      }
+    ]
+  },
+  "page": "Tarton's Wheel",
+  "pageRev": 204391,
+  "pageid": 15322,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "count": 1,
+        "item": "Staff of the Wheel"
+      },
+      {
+        "count": 1,
+        "item": "Star of Eyes"
+      }
+    ],
+    "page": "Tarton's Wheel",
+    "pageRev": 204391,
+    "prereqQuests": [],
+    "problems": [
+      "The walkthrough has two combine lines (Staff of the Wheel and Star of Eyes) and does not say which rods make which, so one combine producing both is read.",
+      "Tome of the Wheel and Glowing Chest are received from Sulgar, not handed in; they are not hand-ins."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "He's on the north wall, a bit west from the western fork of the frozen river.",
+        "npc": "Sulgar",
+        "part": "Walkthrough",
+        "say": "Hail, Sulgar",
+        "text": "Find Sulgar and say hail",
+        "zone": "Everfrost"
+      },
+      {
+        "kind": "talk",
+        "npc": "Sulgar",
+        "part": "Walkthrough",
+        "say": "interested",
+        "text": "Say interested to Sulgar",
+        "zone": "Everfrost"
+      },
+      {
+        "kind": "talk",
+        "npc": "Sulgar",
+        "part": "Walkthrough",
+        "receives": [
+          "Tome of the Wheel"
+        ],
+        "say": "a tome",
+        "text": "Say a tome to Sulgar",
+        "zone": "Everfrost"
+      },
+      {
+        "kind": "talk",
+        "npc": "Sulgar",
+        "part": "Walkthrough",
+        "receives": [
+          "Glowing Chest"
+        ],
+        "say": "wheel case",
+        "text": "Say wheel case to Sulgar",
+        "warn": "The chest is a TEMPORARY container. Any stored items will be LOST after camping.",
+        "zone": "Everfrost"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the ocean floor past the shipwreck with the zombie sailors, just after the ledge.",
+        "part": "Odus",
+        "text": "Get the Azia rod",
+        "warn": "BEWARE! Lvl 40 \"a killer shark\"s see invis and dispel!",
+        "zone": "Erud's Crossing"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the tile floor of the shark pit. 14 on map.",
+        "part": "Antonica",
+        "text": "Get the Heda rod",
+        "zone": "Qeynos Aqueducts"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Floor of the house in the back of the hidden cave entered through the frozen river.",
+        "part": "Antonica",
+        "text": "Get the Beza rod",
+        "zone": "Everfrost Peaks"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the top floor of the stone tower in the hidden cave underneath the first island",
+        "part": "Antonica",
+        "text": "Get the Caza rod",
+        "zone": "Lake Rathetear"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Beneath the waterfall near The Tiger's Roar patio.",
+        "part": "Antonica",
+        "text": "Get the Geza rod",
+        "zone": "Highpass Hold"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "On the floor of the a reanimated hand (Lower Guk) room.",
+        "part": "Antonica",
+        "text": "Get the Ena rod",
+        "zone": "Lower Guk"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the top floor of the stone tower in the lake.",
+        "part": "Antonica",
+        "text": "Get the Fana rod",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the river floor immediately outside The Blind Fish windows.",
+        "part": "Antonica",
+        "text": "Get the Izah rod",
+        "zone": "Neriak Commons"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater in a small gully on the lake floor out and to the west of Kedge Keep (near the island)",
+        "part": "Faydwer",
+        "text": "Get the Dena rod",
+        "zone": "Dagnor's Cauldron"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Rod"
+          }
+        ],
+        "note": "Underwater on the hidden cavern floor to the right of the manor.",
+        "part": "Faydwer",
+        "text": "Get the Jaka rod",
+        "zone": "Unrest"
+      },
+      {
+        "kind": "other",
+        "note": "All rods can be picked up while Invisibility is active and it does not break invis.",
+        "part": "Locations",
+        "role": "advice",
+        "text": "Pick up rods under Invisibility"
+      },
+      {
+        "kind": "craft",
+        "needs": [
+          {
+            "count": 10,
+            "item": "Rod"
+          },
+          {
+            "item": "Glowing Chest"
+          }
+        ],
+        "note": "Despite what Sulgar said, the wheel case is destroyed when this combine is made",
+        "part": "Walkthrough",
+        "receives": [
+          "Staff of the Wheel",
+          "Star of Eyes"
+        ],
+        "text": "Combine the ten Rods in the Glowing Chest"
+      },
+      {
+        "gives": [
+          {
+            "item": "Staff of the Wheel"
+          },
+          {
+            "item": "Star of Eyes"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sulgar",
+        "part": "Walkthrough",
+        "receives": [
+          "Spell: Ice Comet"
+        ],
+        "text": "Hand the Staff of the Wheel and the Star of Eyes to Sulgar",
+        "warn": "He will NOT return the staff or star. The trade is PERMANENT.",
+        "zone": "Everfrost"
+      }
+    ]
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-13",
+  "rulesHash": "ba1431337745",
+  "signals": [
+    "proseSteps",
+    "uncoveredHandIn",
+    "unaccountedItems",
+    "pageChanged"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section ({{CheckboxList}}): one line per step, each naming its NPC and the items handed over (\"Give [[Item]] to [[NPC]]\")."
+}

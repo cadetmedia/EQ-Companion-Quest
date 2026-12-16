@@ -1,0 +1,206 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "Rebby's turn-in returns Rebby's Rat Whiskers, which go back to Nestral TGaza; the parser stopped at the Rebby hand-in. The Dubious standing is only 'reportedly' on the page.",
+  "override": {
+    "giverLoc": {
+      "x": -835,
+      "y": -193
+    },
+    "handIns": [
+      {
+        "item": "Message to Rebby"
+      },
+      {
+        "item": "Rebby's Rat Whiskers"
+      }
+    ],
+    "steps": [
+      {
+        "id": "10223f05",
+        "kind": "talk",
+        "npc": "Nestral TGaza",
+        "order": 0,
+        "receives": [
+          "Message to Rebby"
+        ],
+        "say": "I can run to Janam and Rebby's",
+        "text": "Say \"I can run to Janam and Rebby's\" to Nestral TGaza",
+        "zone": "East Freeport"
+      },
+      {
+        "factions": [
+          {
+            "amount": 10,
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "amount": 10,
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Carson McCabe",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "The Freeport Militia",
+            "up": true
+          }
+        ],
+        "gate": {
+          "standing": "Dubious",
+          "text": "This turn-in requires a certain faction level. (Reportedly completable with dubious faction)"
+        },
+        "gives": [
+          {
+            "item": "Message to Rebby"
+          }
+        ],
+        "id": "077b2cb3",
+        "kind": "give",
+        "npc": "Rebby Willend",
+        "order": 1,
+        "receives": [
+          "Rebby's Rat Whiskers"
+        ],
+        "text": "Give Message to Rebby to Rebby Willend",
+        "zone": "West Freeport"
+      },
+      {
+        "gives": [
+          {
+            "item": "Rebby's Rat Whiskers"
+          }
+        ],
+        "id": "227915a0",
+        "kind": "give",
+        "npc": "Nestral TGaza",
+        "order": 2,
+        "text": "Hand Rebby's Rat Whiskers to Nestral TGaza",
+        "zone": "East Freeport"
+      }
+    ]
+  },
+  "page": "Note for Rebby",
+  "pageRev": 167432,
+  "pageid": 15210,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -835,
+      "y": -193
+    },
+    "handIns": [
+      {
+        "item": "Message to Rebby"
+      },
+      {
+        "item": "Rebby's Rat Whiskers"
+      }
+    ],
+    "page": "Note for Rebby",
+    "pageRev": 167432,
+    "prereqQuests": [],
+    "problems": [
+      "The faction level for the Rebby hand-in is not named; the page says it is reportedly completable at Dubious."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Nestral TGaza",
+        "part": "Walkthrough",
+        "receives": [
+          "Message to Rebby"
+        ],
+        "text": "Agree to run the note to Rebby",
+        "zone": "East Freeport"
+      },
+      {
+        "factions": [
+          {
+            "amount": 10,
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "amount": 10,
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Carson McCabe",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "The Freeport Militia",
+            "up": true
+          }
+        ],
+        "gate": {
+          "standing": "Dubious",
+          "text": "This turn-in requires a certain faction level. (Reportedly completable with dubious faction)"
+        },
+        "gives": [
+          {
+            "item": "Message to Rebby"
+          }
+        ],
+        "kind": "give",
+        "npc": "Rebby Willend",
+        "part": "Walkthrough",
+        "receives": [
+          "Rebby's Rat Whiskers"
+        ],
+        "text": "Hand Message to Rebby to Rebby Willend in West Freeport",
+        "zone": "West Freeport"
+      },
+      {
+        "gives": [
+          {
+            "item": "Rebby's Rat Whiskers"
+          }
+        ],
+        "kind": "give",
+        "npc": "Nestral TGaza",
+        "part": "Walkthrough",
+        "text": "Hand Rebby's Rat Whiskers to Nestral TGaza",
+        "zone": "East Freeport"
+      }
+    ],
+    "wikiFix": "Name the faction level the Rebby hand-in needs in that turn-in's own line, in place of the 'reportedly' note."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "7992b296d503",
+  "signals": [
+    "uncoveredHandIn",
+    "unaccountedItems",
+    "stepsPartial"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist: Say \"I can run to Janam and Rebby's\" to [[Nestral TGaza]] (to receive [[Message to Rebby]]); Give [[Message to Rebby]] to [[Rebby Willend]] (to receive [[Rebby's Rat Whiskers]]); Give [[Rebby's Rat Whiskers]] to [[Nestral TGaza]]. Name the standing for the Rebby turn-in instead of 'reportedly'."
+}

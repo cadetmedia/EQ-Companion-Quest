@@ -1,0 +1,70 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Dill Fireshine (\"Ask Dill Fireshine for the orc pawn hunt\")",
+    "where a handed item comes from: a step the rules lack: loot [Orc Hatchet] (\"Loot Orc Hatchets from orc hatchetmen and orc pawns in Great\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Orc Hatchets",
+  "pageRev": 31023,
+  "pageid": 15487,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "You must have Amiable faction to complete this quest."
+      }
+    ],
+    "handIns": [
+      {
+        "count": 2,
+        "item": "Orc Hatchet"
+      }
+    ],
+    "page": "Orc Hatchets",
+    "pageRev": 31023,
+    "prereqQuests": [],
+    "problems": [
+      "Dill says he may offer a weapon 'should we have any to spare'; no weapon is named on the page.",
+      "The page says Dill rewards every two hatchets but does not say how many hand-ins finish the quest."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Dill Fireshine",
+        "part": "Walkthrough",
+        "say": "I will hunt the orc pawns",
+        "text": "Ask Dill Fireshine for the orc pawn hunt",
+        "zone": "Kelethin"
+      },
+      {
+        "kind": "loot",
+        "part": "Walkthrough",
+        "receives": [
+          "Orc Hatchet"
+        ],
+        "text": "Loot Orc Hatchets from orc hatchetmen and orc pawns in Greater Faydark",
+        "zone": "Greater Faydark"
+      },
+      {
+        "gives": [
+          {
+            "count": 2,
+            "item": "Orc Hatchet"
+          }
+        ],
+        "kind": "give",
+        "npc": "Dill Fireshine",
+        "part": "Walkthrough",
+        "text": "Hand Dill Fireshine 2 Orc Hatchets",
+        "zone": "Kelethin"
+      }
+    ],
+    "wikiFix": "Name the weapon reward, and say whether the hand-in repeats for every two hatchets or ends the quest."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "dcfe215fb54b",
+  "verdict": "agrees"
+}

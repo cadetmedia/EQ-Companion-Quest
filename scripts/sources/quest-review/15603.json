@@ -1,0 +1,83 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Sylia Windlehands (\"Hail Sylia Windlehands and offer to fetch spiderling silk\")",
+    "where a handed item comes from: a step the rules lack: get [Spiderling Silk] (\"Gather four Spiderling Silk\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Spiderling Silks",
+  "pageRev": 164802,
+  "pageid": 15603,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Amiable or better"
+      }
+    ],
+    "giverLoc": {
+      "x": 242,
+      "y": -253
+    },
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Spiderling Silk"
+      }
+    ],
+    "page": "Spiderling Silks",
+    "pageRev": 164802,
+    "prereqQuests": [],
+    "problems": [
+      "The page does not say where the spiderling silk comes from; 'a widow hatchling' appears only under Related NPCs.",
+      "The infobox names Hand Drum as a reward, but the walkthrough text does not name it."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Sylia Windlehands",
+        "part": "Walkthrough",
+        "say": "I will fetch spiderling silk",
+        "text": "Hail Sylia Windlehands and offer to fetch spiderling silk",
+        "zone": "Kelethin"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "count": 4,
+            "item": "Spiderling Silk"
+          }
+        ],
+        "part": "Walkthrough",
+        "text": "Gather four Spiderling Silk"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Songweavers",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "count": 4,
+            "item": "Spiderling Silk"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sylia Windlehands",
+        "part": "Walkthrough",
+        "text": "Hand 4 Spiderling Silk, unstacked, to Sylia Windlehands",
+        "zone": "Kelethin"
+      }
+    ],
+    "wikiFix": "Add a line naming the NPC and zone where Spiderling Silk is gathered."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "8703470589c6",
+  "verdict": "agrees"
+}

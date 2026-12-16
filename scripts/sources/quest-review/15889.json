@@ -1,0 +1,188 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "Description says the Corrupt guards faction hit is 1 'and most likely for the others too', but the receipt lines show +5 for Corrupt Qeynos Guards Description's 'Apprehensive' and 'Indifferent' range figures are an anecdote, not a standing requirement Step 1 and Step 2 are advice on bank and gear; the page states no required item for them Faction Tricks is linked but not identified as an NPC or a guide",
+  "override": {
+    "giverLoc": {
+      "x": -2764,
+      "y": 1380
+    },
+    "steps": [
+      {
+        "id": "771181d9",
+        "kind": "other",
+        "order": 0,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Exchange platinum at a bank for as much gold as you will spend, and clear your bags to reduce weight"
+      },
+      {
+        "id": "f4fb6065",
+        "kind": "other",
+        "order": 1,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Request SoW/Scale and STR, and an Illusion if KOS; consult Faction Tricks for help"
+      },
+      {
+        "id": "1266bb6d",
+        "kind": "travel",
+        "npc": "Guard Shilster",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Find Guard Shilster at loc 1380, -2764 in the NorthEast corner of the Northern Plains of Karana",
+        "zone": "Northern Plains of Karana"
+      },
+      {
+        "id": "077c727e",
+        "kind": "talk",
+        "npc": "Guard Shilster",
+        "order": 3,
+        "part": "Walkthrough",
+        "say": "Hail, Guard Shilster",
+        "text": "Say hail to Guard Shilster",
+        "zone": "Northern Plains of Karana"
+      },
+      {
+        "coin": "5 gold",
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Guards of Qeynos",
+            "up": false
+          },
+          {
+            "amount": 5,
+            "faction": "Kane Bayle",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Circle Of Unseen Hands",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Bloodsabers",
+            "up": true
+          }
+        ],
+        "id": "799465c4",
+        "kind": "give",
+        "npc": "Guard Shilster",
+        "order": 4,
+        "receives": [
+          "Black Burrow Stout"
+        ],
+        "text": "Give 5 gold to Guard Shilster"
+      }
+    ]
+  },
+  "page": "Guard Shilster's Stout",
+  "pageRev": 173223,
+  "pageid": 15889,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -2764,
+      "y": 1380
+    },
+    "handIns": [],
+    "page": "Guard Shilster's Stout",
+    "pageRev": 173223,
+    "prereqQuests": [],
+    "problems": [
+      "Description says the Corrupt guards faction hit is 1 'and most likely for the others too', but the receipt lines show +5 for Corrupt Qeynos Guards",
+      "Description's 'Apprehensive' and 'Indifferent' range figures are an anecdote, not a standing requirement",
+      "Step 1 and Step 2 are advice on bank and gear; the page states no required item for them",
+      "Faction Tricks is linked but not identified as an NPC or a guide"
+    ],
+    "steps": [
+      {
+        "kind": "other",
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Exchange platinum at a bank for as much gold as you will spend, and clear your bags to reduce weight"
+      },
+      {
+        "kind": "other",
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Request SoW/Scale and STR, and an Illusion if KOS; consult Faction Tricks for help"
+      },
+      {
+        "kind": "travel",
+        "npc": "Guard Shilster",
+        "part": "Walkthrough",
+        "text": "Find Guard Shilster at loc 1380, -2764 in the NorthEast corner of the Northern Plains of Karana",
+        "zone": "Northern Plains of Karana"
+      },
+      {
+        "kind": "talk",
+        "npc": "Guard Shilster",
+        "part": "Walkthrough",
+        "say": "Hail, Guard Shilster",
+        "text": "Say hail to Guard Shilster",
+        "zone": "Northern Plains of Karana"
+      },
+      {
+        "coin": "5 gold",
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Guards of Qeynos",
+            "up": false
+          },
+          {
+            "amount": 5,
+            "faction": "Kane Bayle",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Circle Of Unseen Hands",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Bloodsabers",
+            "up": true
+          }
+        ],
+        "kind": "give",
+        "npc": "Guard Shilster",
+        "part": "Walkthrough",
+        "receives": [
+          "Black Burrow Stout"
+        ],
+        "text": "Hand Guard Shilster 5 gold for a bottle of Black Burrow Stout"
+      }
+    ],
+    "wikiFix": "Correct the description's faction figure to match the receipt lines (+5 Corrupt Qeynos Guards) and make the 'Hand Guard Shilster 5gold' line a numbered step"
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "4f42db53aa50",
+  "signals": [
+    "unaccountedItems"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Correct the description's faction figure to match the receipt lines (+5 Corrupt Qeynos Guards) and make the 'Hand Guard Shilster 5gold' line a numbered step"
+}

@@ -1,0 +1,375 @@
+// ============================================================================
+// shared/outputs/kinds.ts — THE `/outputfile` KIND REGISTRY (the facts half).
+// ============================================================================
+//
+// EQ's `/outputfile <kind>` writes a tab-separated text file next to the client executable
+// (the install root — NOT `Logs\`), named `<Character>_<server>-<Kind>.txt`. This file is the
+// ONE place that knows, per kind: the command the player types, one clause of why it is worth
+// typing, what the file is called, and whether we are allowed to parse it.
+//
+// WHY IT LIVES IN `shared/` (JOS-44). These are facts about the GAME, not about `fs`: the
+// renderer needs the command string and the why-clause to render the freshness line, main needs
+// the filename pattern to find and watch the file, and both must agree. Before this they were
+// split — main knew the filenames, and each surface hand-typed its own copy of the command and
+// its own sentence about it. Pure types + pure functions, no fs and no Electron, so both
+// tsconfigs see it and the node test runner drives it directly.
+//
+// The RUNTIME half (does the file exist, when did the player last write it, watch it for
+// rewrites) is `src/main/outputs/registry.ts`, which is the only side that may touch a disk.
+//
+// ---------------------------------------------------------------------------
+// THE LAW OF THIS FILE: NO FILE FORMAT IS EVER GUESSED.
+// ---------------------------------------------------------------------------
+// A kind graduates from `awaiting-sample` to `supported` only when a REAL dump from the game has
+// been read by a human, its shape written down, and a fixture committed under `tests/fixtures/`
+// with parser tests against it. Until then the kind's entry exists — so the engine can name the
+// file, tell the user what it would take, and refuse in a typed way — and `parseOutput`
+// (src/main/outputs/kinds.ts) returns `{ ok: false, reason: 'unsupported' }`. It never returns a
+// half-parsed object, and it never falls back to "well, it's tab-separated, so…".
+//
+// `fileKindVerified` is a SECOND, separate honesty flag on the same idea: the filename suffix
+// itself is knowledge. `Inventory`, `Achievements` and `Factions` are MEASURED (the real dumps on
+// dev machines are `Primitive_freeport-Inventory.txt`, `Primitive_freeport-Achievements.txt` and
+// `Drywrought_oggok-WAR-Factions.txt`). Every other suffix below is the community/client spelling
+// as best we know it and has NOT been observed on disk — an unverified suffix simply never matches
+// a real file, which is a quiet miss rather than a wrong parse, and it gets corrected the moment
+// someone runs the command and looks.
+//
+// THREE KINDS HAVE GRADUATED, and the later two show the law working exactly as written: JOS-429's
+// brief was investigation-first, the owner exported the real file, its format was characterized and
+// written down (shared/outputs/achievements.ts's header) and the fixture committed BEFORE a line of
+// parser existed. `factions` repeated that ritual on 2026-09-05 (shared/outputs/factions.ts) — and
+// its sample corrected TWO guesses this registry had been holding: the command is `/outputfile
+// faction`, SINGULAR (the plural errors in game; the file suffix stays plural), and the file the
+// game writes carries a CLASS TOKEN no other kind's does — `Drywrought_oggok-WAR-Factions.txt`,
+// i.e. `<Character>_<server>-<CLASS>-Factions.txt`. The suffix match below was always token-
+// agnostic; `preferredOutputFile` grew a prefix rule so a multi-character machine still resolves
+// the right character's dump. The kinds still `awaiting-sample` are waiting for the same thing —
+// and the same sample's usage line says the server also knows `guildbank`, `guildhall`,
+// `missingspells`, `realestate` and `recipes`, and does NOT list `alternateadv`: the owner typed it on
+// 2026-11-25 and got the usage line, so that kind is gone. AAs print to the LOG with `/alt list`
+// (agent/MEASURED.md, "Alternate advancement"). `spellbook` graduated on 2026-12-04 the same way
+// (shared/outputs/spellbook.ts: one level-and-name row per spell in the book across loadouts, 255 for a
+// spell no class of the current loadout casts), for the World map route's ritual ports.
+
+/** Every `/outputfile` kind this app knows the name of. */
+export type OutputKindId =
+  | 'inventory'
+  | 'guild'
+  | 'raid'
+  | 'spellbook'
+  // Singular, matching the command it spells (`/outputfile faction` — measured; the plural
+  // errors in game). The FILE suffix stays `Factions`: id and command are one namespace, the
+  // filename is the client's own spelling and is a separate fact.
+  | 'faction'
+  | 'achievements'
+
+export interface OutputKindDef {
+  id: OutputKindId
+  /**
+   * The command EXACTLY as the player must type it in game. Surfaces render this verbatim
+   * (OutputFileLine) — nobody re-types it into a string literal of their own.
+   */
+  command: string
+  /**
+   * ONE clause saying why it is worth typing, addressed to the player. Deliberately
+   * surface-neutral: two tabs read the same dump and must not disagree about what it is for.
+   * No caveats, no methodology (the tooltip-and-caveat diet).
+   */
+  why: string
+  /** The `-<fileKind>.txt` filename suffix EQ writes (case-insensitively matched). */
+  fileKind: string
+  /** True only when a file with this suffix has actually been observed on disk. */
+  fileKindVerified: boolean
+  /** `supported` ⇒ a verified sample + fixture + tests exist and `parseOutput` works. */
+  status: 'supported' | 'awaiting-sample'
+  /** Human-readable note carried into the unsupported result. */
+  note: string
+  /**
+   * HOW TO TYPE THE COMMAND SO IT CAPTURES EVERYTHING (JOS-185). One short imperative per line,
+   * in the order the player does them; `[]` when a kind has no preconditions worth stating.
+   *
+   * These are GAME FACTS, not caveats about this app, which is why they live in the registry
+   * beside the command instead of in a surface's prose. `/outputfile inventory` is conditional in
+   * ways the file never admits to: it exports "Inventory items, items from all keyrings, Dragon's
+   * Hoard items if the Dragon's Hoard window is open, and Personal Tradeskill Depot items if the
+   * depot is loaded" (eqlwiki.com/Commands, verbatim), and both third-party EQ Legends trackers
+   * additionally instruct their users to stand at a banker with the Bank window up. A dump taken
+   * without those windows open is not an error and does not look like one — it is a complete,
+   * well-formed file that quietly omits whole storages, and this app's numbers then omit them too.
+   * That is the failure a reporter hit with his Plane of Sky weapons sitting in the hoard.
+   *
+   * The last step is the one that cannot be fixed by typing anything: currency-tab items (Wind
+   * Runes, Motes) are never in the dump at all, so it is stated rather than worked around.
+   */
+  steps: readonly string[]
+}
+
+export const OUTPUT_KINDS: readonly OutputKindDef[] = [
+  {
+    id: 'inventory',
+    command: '/outputfile inventory',
+    why: 'Re-type it in game whenever your gear or bags change - everything here reads that dump.',
+    fileKind: 'Inventory',
+    fileKindVerified: true,
+    status: 'supported',
+    note: 'Equipment, bag contents, bank, depot and the keyring, plus each item’s slots.',
+    steps: [
+      'Stand at a banker and open your Bank.',
+      'Open Dragon’s Hoard too - it only dumps while its window is open.',
+      'Open your Tradeskill Depot once if you keep anything in it.',
+      'Type /outputfile inventory.',
+      'Wind Runes and other currency-tab items are never in the dump - the game leaves them out.'
+    ]
+  },
+  {
+    id: 'guild',
+    command: '/outputfile guild',
+    why: 'Dumps your guild roster as the game currently sees it.',
+    fileKind: 'Guild',
+    fileKindVerified: false,
+    status: 'awaiting-sample',
+    note: 'Guild roster dump - no verified sample; run /outputfile guild and commit a fixture.',
+    steps: []
+  },
+  {
+    id: 'raid',
+    command: '/outputfile raid',
+    why: 'Dumps the raid roster as the game currently sees it.',
+    fileKind: 'Raid',
+    fileKindVerified: false,
+    status: 'awaiting-sample',
+    note: 'Raid roster dump - no verified sample; run /outputfile raid and commit a fixture.',
+    steps: []
+  },
+  {
+    id: 'spellbook',
+    command: '/outputfile spellbook',
+    why: 'So the World map route knows your ritual ports.',
+    fileKind: 'Spellbook',
+    // MEASURED 2026-12-04 (the owner's 2026-09-10 dump, `Drywrought_oggok-WAR-Spellbook.txt`): the class
+    // token rides the name as it does on the factions dump. Format: shared/outputs/spellbook.ts.
+    fileKindVerified: true,
+    status: 'supported',
+    note: 'The whole book across loadouts; 255 marks a spell the current loadout cannot cast.',
+    // No preconditions, the factions argument: the book is the server's, no window has to be open.
+    steps: []
+  },
+  {
+    id: 'faction',
+    // SINGULAR, measured 2026-09-05: the game's usage line lists `faction` and the plural errors
+    // out. The id spells the command (the registry-wide invariant outputsRegistry.test.mts pins);
+    // the SUFFIX stays plural because that is what the client actually wrote
+    // (`Drywrought_oggok-WAR-Factions.txt`).
+    command: '/outputfile faction',
+    why: 'Type it in game to see your real standing with every faction the server tracks.',
+    fileKind: 'Factions',
+    fileKindVerified: true,
+    status: 'supported',
+    note: 'Absolute standing per faction, ±2000 - the number the log’s better/worse lines never say.',
+    // No preconditions, and the empty list is a measured claim (the achievements entry's argument
+    // verbatim): the server already knows your standings, no window has to be open, and the
+    // command can be typed anywhere.
+    steps: []
+  },
+  {
+    id: 'achievements',
+    command: '/outputfile achievements',
+    why: 'Type it in game to import Sky quests you finished before this app ever saw your log.',
+    fileKind: 'Achievements',
+    fileKindVerified: true,
+    status: 'supported',
+    note: 'Achievement progress, including the class-unlock rows that name each Sky quest reward.',
+    // NO PRECONDITIONS, and the empty list is a measured claim rather than a gap. The inventory
+    // dump's steps exist because that command is conditional in ways the file never admits to
+    // (bank/hoard/depot windows). This one is not: the server already knows which achievements you
+    // have, no window has to be open, and it can be typed anywhere. Saying nothing is the honest
+    // answer; inventing a ritual would be a caveat with no fact under it.
+    steps: []
+  }
+]
+
+export function outputKind(id: OutputKindId): OutputKindDef {
+  const def = OUTPUT_KINDS.find((k) => k.id === id)
+  // The union above is closed, so this cannot miss; the throw states that rather than handing a
+  // caller `undefined` typed as a definition.
+  if (!def) throw new Error(`Unknown output kind: ${id}`)
+  return def
+}
+
+/**
+ * WHAT ONE SURFACE NEEDS TO SAY ABOUT A KIND — the registry's facts joined to the file on disk.
+ * This is the ONE IPC shape (`IPC.outputsStatus`), and the only thing a renderer ever learns
+ * about `/outputfile`.
+ *
+ * `updatedAt` is the FILE's mtime — when the PLAYER produced the dump, never when we read it —
+ * and `null` means the command has never been run on this machine. That null is a state, not an
+ * error: the surface says "not yet run" and keeps showing the command.
+ */
+export interface OutputFileStatus {
+  kind: OutputKindId
+  command: string
+  why: string
+  /** the `-<fileKind>.txt` suffix this kind's file carries */
+  fileKind: string
+  /** how to type the command so it captures everything — see `OutputKindDef.steps` */
+  steps: readonly string[]
+  /** true when this kind has a verified sample and can actually be parsed today */
+  supported: boolean
+  /** the dump found on disk, or null when the player has never run the command */
+  path: string | null
+  /** the dump's mtime, ISO; null when there is no dump */
+  updatedAt: string | null
+}
+
+/**
+ * Join a kind's facts to what the disk said. The ONE constructor of an `OutputFileStatus`, so
+ * every field a surface renders provably came from a def or from a stat — and so the never-run
+ * state is structurally atomic: `found: null` nulls the path AND the mtime together, and there is
+ * no way to produce a status that names a file it cannot date (or dates a file it cannot name).
+ *
+ * Pure, and here rather than in main, because "what does a surface get told" is a fact of the
+ * registry; only `found` needs a filesystem.
+ */
+export function outputFileStatus(
+  def: OutputKindDef,
+  found: { path: string; updatedAt: string } | null
+): OutputFileStatus {
+  return {
+    kind: def.id,
+    command: def.command,
+    why: def.why,
+    fileKind: def.fileKind,
+    steps: def.steps,
+    supported: def.status === 'supported',
+    path: found?.path ?? null,
+    updatedAt: found?.updatedAt ?? null
+  }
+}
+
+/**
+ * The filenames this kind's dump may carry for a character, MOST SPECIFIC FIRST.
+ *
+ * `<name>_<server>-<Kind>.txt` is what the client actually writes (measured); the bare
+ * `<name>-<Kind>.txt` is the form the app's first inventory resolver looked for and is kept so a
+ * machine that has one still resolves. A character we do not know the name of has no preferred
+ * name at all, and the caller falls back to "the newest matching file".
+ */
+export function outputFileNames(
+  def: OutputKindDef,
+  characterName?: string,
+  server?: string
+): string[] {
+  const names: string[] = []
+  if (characterName && server) names.push(`${characterName}_${server}-${def.fileKind}.txt`)
+  if (characterName) names.push(`${characterName}-${def.fileKind}.txt`)
+  return names
+}
+
+/**
+ * Whether a found dump is this character's own. Discovery falls back to ANYBODY's newest dump
+ * (`preferredOutputFile`), which suits a reader that only looks; a reader whose result is stored
+ * under this character refuses another's file. A character whose name is not known owns whatever
+ * was found: the one-character machine.
+ */
+export function ownsOutputFile(def: OutputKindDef, path: string, characterName?: string, server?: string): boolean {
+  const file = (path.split(/[\\/]/).pop() ?? '').toLowerCase()
+  return !characterName || outputFileNames(def, characterName, server).some((name) => name.toLowerCase() === file)
+}
+
+/** Does this filename belong to this kind? Case-insensitive, as the rest of the matching is. */
+export function isOutputFileName(def: OutputKindDef, file: string): boolean {
+  return file.toLowerCase().endsWith(`-${def.fileKind}.txt`.toLowerCase())
+}
+
+/**
+ * Pick a character's dump out of a kind's candidate files, `filesNewestFirst` ordered by mtime
+ * descending. The preferred names win in order; failing those, a file that is provably this
+ * character's under a longer name does; failing everything the newest file wins, which is what a
+ * one-character machine always lands on (verified on the dev machine, where only the `_server`
+ * form exists). On a machine with several characters the first two rules are what stop one
+ * character's dump from being read as another's.
+ *
+ * THE PREFIX RULE IS THE FACTIONS KIND'S (measured 2026-09-05): that dump is named
+ * `<Character>_<server>-<CLASS>-Factions.txt` — a class token between the server and the suffix —
+ * so no exact name this function could construct will ever match it (the class is not known here,
+ * and a character's class can change on Legends, so there may be several). A file that starts
+ * with `<Character>_<server>-` and ends with the kind's own suffix is that character's dump
+ * whatever sits between; newest wins among them because `filesNewestFirst` already ordered them.
+ *
+ * PURE, and separated from `discovery.ts` for exactly that reason: this is the whole preference
+ * rule, and it is testable without a filesystem.
+ */
+export function preferredOutputFile(
+  filesNewestFirst: readonly string[],
+  def: OutputKindDef,
+  characterName?: string,
+  server?: string
+): string | null {
+  if (filesNewestFirst.length === 0) return null
+  return ownOutputFile(filesNewestFirst, def, characterName, server) ?? filesNewestFirst[0]
+}
+
+/** `preferredOutputFile`'s two ownership rules alone: the character's own file, or null. */
+function ownOutputFile(
+  filesNewestFirst: readonly string[],
+  def: OutputKindDef,
+  characterName?: string,
+  server?: string
+): string | null {
+  for (const want of outputFileNames(def, characterName, server)) {
+    const match = filesNewestFirst.find((f) => f.toLowerCase() === want.toLowerCase())
+    if (match !== undefined) return match
+  }
+  if (characterName && server) {
+    const prefix = `${characterName}_${server}-`.toLowerCase()
+    const own = filesNewestFirst.find(
+      (f) => f.toLowerCase().startsWith(prefix) && isOutputFileName(def, f)
+    )
+    if (own !== undefined) return own
+  }
+  return null
+}
+
+/**
+ * `preferredOutputFile` for a character with several names (Rulers of Kunark aliases,
+ * shared/characterAliases.ts): every name's own file counts as the character's, and the NEWEST of
+ * them wins (an export under the alias in play is as much this character's as one under the
+ * original name). Each name keeps its own preference order; failing every name, the newest file, as
+ * for one name. One name (or none) is `preferredOutputFile` exactly.
+ */
+export function preferredOutputFileOf(
+  filesNewestFirst: readonly string[],
+  def: OutputKindDef,
+  characterNames: readonly string[],
+  server?: string
+): string | null {
+  if (characterNames.length <= 1) return preferredOutputFile(filesNewestFirst, def, characterNames[0], server)
+  if (filesNewestFirst.length === 0) return null
+  const own = characterNames
+    .map((name) => ownOutputFile(filesNewestFirst, def, name, server))
+    .filter((f): f is string => f !== null)
+    .sort((a, b) => filesNewestFirst.indexOf(a) - filesNewestFirst.indexOf(b))
+  return own[0] ?? filesNewestFirst[0]
+}
+
+/**
+ * Is this dump provably the character's OWN? `preferredOutputFile`'s two ownership rules (an
+ * exact preferred name, or the `<Character>_<server>-` prefix with the kind's suffix), without its
+ * newest-file fallback. A per-character load asks this before persisting, so a character with no
+ * dump of their own never takes on another character's. An unknown character accepts any file —
+ * the one-character machine's answer, unchanged.
+ */
+export function isOwnOutputFile(
+  path: string,
+  kind: OutputKindId,
+  characterName?: string,
+  server?: string
+): boolean {
+  if (!characterName) return true
+  const def = outputKind(kind)
+  const file = (path.split(/[\\/]/).pop() ?? '').toLowerCase()
+  if (outputFileNames(def, characterName, server).some((n) => n.toLowerCase() === file)) return true
+  if (!server) return false
+  return file.startsWith(`${characterName}_${server}-`.toLowerCase()) && isOutputFileName(def, file)
+}

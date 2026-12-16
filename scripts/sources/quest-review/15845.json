@@ -1,0 +1,70 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk An Erudite Prisoner (\"Speak with An Erudite Prisoner in The Warrens\")",
+    "the no-step fallback draws it: a step the rules lack: kill Jailer Mkrarrg [Bronze Shackle Key] (\"Kill Jailer Mkrarrg and loot the Bronze Shackle Key\")",
+    "the no-step fallback draws it: a step the rules lack: give An Erudite Prisoner [Bronze Shackle Key] (\"Give the Bronze Shackle Key to the erudite prisoner\")",
+    "the hand-ins the fallback draws: hand-in Bronze Shackle Key the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Erudite Prisoners",
+  "pageRev": 169088,
+  "pageid": 15845,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Bronze Shackle Key"
+      }
+    ],
+    "page": "Erudite Prisoners",
+    "pageRev": 169088,
+    "prereqQuests": [],
+    "problems": [
+      "Both faction lines are struck through with 'No faction given on Legends.'; no faction changes are written for any step.",
+      "The page gives no zone for Jailer Mkrarrg or the Bronze Shackle Key; Related Zones is empty."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "An Erudite Prisoner",
+        "part": "Walkthrough",
+        "say": "hail an erudite prisoner",
+        "text": "Speak with An Erudite Prisoner in The Warrens",
+        "zone": "The Warrens"
+      },
+      {
+        "kind": "kill",
+        "npc": "Jailer Mkrarrg",
+        "part": "Walkthrough",
+        "receives": [
+          "Bronze Shackle Key"
+        ],
+        "text": "Kill Jailer Mkrarrg and loot the Bronze Shackle Key"
+      },
+      {
+        "gives": [
+          {
+            "item": "Bronze Shackle Key"
+          }
+        ],
+        "kind": "give",
+        "npc": "An Erudite Prisoner",
+        "part": "Walkthrough",
+        "text": "Give the Bronze Shackle Key to the erudite prisoner",
+        "zone": "The Warrens"
+      }
+    ],
+    "wikiFix": "Name the zone of Jailer Mkrarrg and remove the struck faction lines or state that none are given."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "224fb5688b74",
+  "signals": [
+    "uncoveredHandIn",
+    "unaccountedItems",
+    "walkthroughNoSteps"
+  ],
+  "verdict": "agrees"
+}

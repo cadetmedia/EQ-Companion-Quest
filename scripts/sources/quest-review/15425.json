@@ -1,0 +1,97 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Manik Compolten (\"Hail Manik Compolten and say you are an experienced fighter\")",
+    "the no-step fallback draws it: a step the rules lack: kill rogue clockworks [Rusted Blackbox] (\"Go to the Steamfont Mountains and find rogue clockworks for \")",
+    "the no-step fallback draws it: a step the rules lack: give Manik Compolten [Rusted Blackbox] (\"Hand two rusted blackboxes to Manik Compolten\")",
+    "the giver position: giver at 902, -470 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Rusted Black Boxes",
+  "pageRev": 30899,
+  "pageid": 15425,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -470,
+      "y": 902
+    },
+    "handIns": [
+      {
+        "count": 2,
+        "item": "Rusted Blackbox"
+      }
+    ],
+    "page": "Rusted Black Boxes",
+    "pageRev": 30899,
+    "prereqQuests": [],
+    "problems": [
+      "A note says the quest can be done at apprehensive faction, but a later comment says apprehensive turn-ins gave no credit and indifferent is likely needed, and a 2025 note says indifferent did not get the quest. No gate is stated.",
+      "The related NPC is 'rogue clockwork' but the walkthrough says 'rogue clockworks'."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Manik Compolten",
+        "part": "Walkthrough",
+        "say": "I am an experienced fighter",
+        "text": "Hail Manik Compolten and say you are an experienced fighter",
+        "zone": "Ak'Anon"
+      },
+      {
+        "kind": "kill",
+        "npc": "rogue clockworks",
+        "part": "Walkthrough",
+        "receives": [
+          "Rusted Blackbox"
+        ],
+        "text": "Go to the Steamfont Mountains and find rogue clockworks for their rusted blackboxes",
+        "zone": "Steamfont Mountains"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Gem Choppers",
+            "up": true
+          },
+          {
+            "faction": "King Ak'Anon",
+            "up": true
+          },
+          {
+            "faction": "Merchants of Ak'Anon",
+            "up": true
+          },
+          {
+            "faction": "Clan Grikbar",
+            "up": false
+          },
+          {
+            "faction": "Dark Reflection",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "count": 2,
+            "item": "Rusted Blackbox"
+          }
+        ],
+        "kind": "give",
+        "npc": "Manik Compolten",
+        "part": "Walkthrough",
+        "text": "Hand two rusted blackboxes to Manik Compolten",
+        "zone": "Ak'Anon"
+      }
+    ],
+    "wikiFix": "State the standing the quest needs (Apprehensive or Indifferent) in one line and give it as a gate line."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "d05645666cde",
+  "signals": [
+    "factionWordNoGate"
+  ],
+  "verdict": "agrees"
+}

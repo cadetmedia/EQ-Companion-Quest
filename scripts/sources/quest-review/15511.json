@@ -1,0 +1,129 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Tiam Khonsir (\"Find and talk to Tiam Khonsir\")",
+    "the no-step fallback draws it: a step the rules lack: talk Tiam Khonsir (\"Say Hail to Tiam Khonsir\")",
+    "the no-step fallback draws it: a step the rules lack: talk Tiam Khonsir (\"Answer Yes to Tiam Khonsir\")",
+    "the no-step fallback draws it: a step the rules lack: talk Tiam Khonsir (\"Say you have come to serve the lord to Tiam Khonsir\")",
+    "the no-step fallback draws it: a step the rules lack: kill [Kobold Molar] (\"Kill kobolds in The Warrens\")",
+    "the no-step fallback draws it: a step the rules lack: give Tiam Khonsir [Kobold Molar] (\"Hand Kobold Molars to Tiam Khonsir\")",
+    "the hand-ins the fallback draws: hand-in Kobold Molar the rules lack",
+    "the giver position: giver at -1127, -419 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Kobold Molars (Good)",
+  "pageRev": 201860,
+  "pageid": 15511,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -419,
+      "y": -1127
+    },
+    "handIns": [
+      {
+        "item": "Kobold Molar"
+      }
+    ],
+    "page": "Kobold Molars (Good)",
+    "pageRev": 201860,
+    "prereqQuests": [],
+    "problems": [
+      "The Warrens kill line has unclosed bold markup and a stray br tag",
+      "Related NPCs is blank in the infobox",
+      "No total molar count is stated; the only limit is 'You may hand in 1, or up to 4 at a time'",
+      "The Ringmail Armor or minor weapon drop (about one in four) is on the page but tied to no step",
+      "Kobold Shaman Artifacts is named as a follow-on quest, not stated as a prerequisite"
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "located behind the Temple of Deepwater Knights",
+        "npc": "Tiam Khonsir",
+        "part": "Walkthrough",
+        "text": "Find and talk to Tiam Khonsir",
+        "zone": "Erudin"
+      },
+      {
+        "kind": "talk",
+        "npc": "Tiam Khonsir",
+        "part": "Walkthrough",
+        "say": "Hail, Tiam Khonsir",
+        "text": "Say Hail to Tiam Khonsir",
+        "zone": "Erudin"
+      },
+      {
+        "kind": "talk",
+        "npc": "Tiam Khonsir",
+        "part": "Walkthrough",
+        "say": "Yes",
+        "text": "Answer Yes to Tiam Khonsir",
+        "zone": "Erudin"
+      },
+      {
+        "kind": "talk",
+        "npc": "Tiam Khonsir",
+        "part": "Walkthrough",
+        "say": "I have come to serve our lord.",
+        "text": "Say you have come to serve the lord to Tiam Khonsir",
+        "zone": "Erudin"
+      },
+      {
+        "kind": "kill",
+        "note": "Any kobold in the zone has a chance to drop a Kobold Molar",
+        "part": "Walkthrough",
+        "receives": [
+          "Kobold Molar"
+        ],
+        "text": "Kill kobolds in The Warrens",
+        "zone": "The Warrens"
+      },
+      {
+        "factions": [
+          {
+            "amount": 7,
+            "faction": "Deepwater Knights",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "High Council of Erudin",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Heretics",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Kerra Isle",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Kobold Molar"
+          }
+        ],
+        "kind": "give",
+        "note": "You may hand in 1, or up to 4 at a time",
+        "npc": "Tiam Khonsir",
+        "part": "Walkthrough",
+        "text": "Hand Kobold Molars to Tiam Khonsir",
+        "zone": "Erudin"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: Kill kobolds in The Warrens (Kobold Molar drops); Hand Kobold Molars to Tiam Khonsir in Erudin (1 to 4 at a time)."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "be3960d5a22f",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "pageChanged"
+  ],
+  "verdict": "agrees"
+}

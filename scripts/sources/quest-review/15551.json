@@ -1,0 +1,164 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Unsar Koldhagon (\"Ask Unsar Koldhagon what Unsar's Glory is\")",
+    "the no-step fallback draws it: a step the rules lack: loot newbie mobs [Rat Whiskers, Snake Scales, Bat Wing] (\"Collect the common drops from the newbie mobs outside the No\")",
+    "the no-step fallback draws it: a step the rules lack: give Unsar Koldhagon [Rat Whiskers, Snake Scales, Bat Wing] (\"Hand in the items to Unsar Koldhagon\")",
+    "the no-step fallback draws it: a step the rules lack: buy Jeena Firechaser [Rat Whiskers] (\"Buy Rat Whiskers from Jeena Firechaser\")",
+    "the no-step fallback draws it: a step the rules lack: buy Jeena Firechaser [Bat Wing] (\"Buy Bat Wings from Jeena Firechaser\")",
+    "the no-step fallback draws it: a step the rules lack: buy Pardor the Blessed [Snake Scales] (\"Buy Snake Scales from Pardor the Blessed\")",
+    "the giver position: giver at 285, -655 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "note": "The Bat Wing location template is malformed (missing a closing parenthesis); the merchant reads as Jeena Firechaser in Kithicor Forest. The newbie mobs are named only as a group, and no zone is given for the mob drops or the hand-in.",
+  "override": {
+    "factionGates": [
+      {
+        "faction": "Order of Three",
+        "standing": "Dubious",
+        "text": "You may get this quest at dubious Order of Three faction."
+      }
+    ]
+  },
+  "page": "Unser's Call",
+  "pageRev": 31151,
+  "pageid": 15551,
+  "reading": {
+    "factionGates": [
+      {
+        "faction": "Order of Three",
+        "standing": "Dubious",
+        "text": "You may get this quest at dubious Order of Three faction."
+      }
+    ],
+    "giverLoc": {
+      "x": -655,
+      "y": 285
+    },
+    "handIns": [
+      {
+        "item": "Rat Whiskers"
+      },
+      {
+        "item": "Snake Scales"
+      },
+      {
+        "count": 2,
+        "item": "Bat Wing"
+      }
+    ],
+    "page": "Unser's Call",
+    "pageRev": 31151,
+    "prereqQuests": [],
+    "problems": [
+      "The Bat Wing location template is malformed (missing a closing parenthesis); the merchant reads as Jeena Firechaser in Kithicor Forest.",
+      "The newbie mobs are named only as a group, and no zone is given for the mob drops or the hand-in."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Unsar Koldhagon",
+        "part": "Walkthrough",
+        "say": "What is Unsar's Glory?",
+        "text": "Ask Unsar Koldhagon what Unsar's Glory is"
+      },
+      {
+        "kind": "loot",
+        "npc": "newbie mobs",
+        "part": "Walkthrough",
+        "receives": [
+          "Rat Whiskers",
+          "Snake Scales",
+          "Bat Wing"
+        ],
+        "text": "Collect the common drops from the newbie mobs outside the North Gate"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Order of Three",
+            "up": true
+          },
+          {
+            "faction": "Bloodsabers",
+            "up": false
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Opal Dark Briar",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Rat Whiskers"
+          },
+          {
+            "item": "Snake Scales"
+          },
+          {
+            "count": 2,
+            "item": "Bat Wing"
+          }
+        ],
+        "kind": "give",
+        "npc": "Unsar Koldhagon",
+        "part": "Walkthrough",
+        "text": "Hand in the items to Unsar Koldhagon"
+      },
+      {
+        "kind": "buy",
+        "npc": "Jeena Firechaser",
+        "optional": true,
+        "part": "Walkthrough",
+        "receives": [
+          "Rat Whiskers"
+        ],
+        "text": "Buy Rat Whiskers from Jeena Firechaser",
+        "zone": "Kithicor Forest"
+      },
+      {
+        "kind": "buy",
+        "npc": "Jeena Firechaser",
+        "optional": true,
+        "part": "Walkthrough",
+        "receives": [
+          "Bat Wing"
+        ],
+        "text": "Buy Bat Wings from Jeena Firechaser",
+        "zone": "Kithicor Forest"
+      },
+      {
+        "kind": "buy",
+        "npc": "Pardor the Blessed",
+        "optional": true,
+        "part": "Walkthrough",
+        "receives": [
+          "Snake Scales"
+        ],
+        "text": "Buy Snake Scales from Pardor the Blessed",
+        "zone": "East Commonlands"
+      }
+    ],
+    "wikiFix": "Put the three hand-in items in a Checklist under the walkthrough, name the newbie mobs as their source, and fix the Bat Wing location template."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "0a5b1eff3e60",
+  "signals": [
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Put the three hand-in items in a Checklist under the walkthrough, name the newbie mobs as their source, and fix the Bat Wing location template."
+}

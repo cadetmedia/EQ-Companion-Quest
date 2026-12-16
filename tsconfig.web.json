@@ -1,0 +1,112 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    // ES2022.Array/String bring `.at()`, which @types/node 22 used to declare for every project.
+    "lib": ["ES2020", "ES2022.Array", "ES2022.String", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "paths": {
+      "@renderer/*": ["./src/renderer/src/*"],
+      "@shared/*": ["./src/shared/*"]
+    },
+    // `vite/client` is here for ONE symbol: `import.meta.env.DEV`, the anchor of
+    // src/renderer/src/devFlags.ts. It is vite's own builtin (true on any dev server, a literal
+    // `false` in a build) and needs no `define`, which is exactly why the dev-tools flag leans on
+    // it instead of on a config value a stale server may never have seen. It also brings the
+    // asset-module declarations (`*.css`, `*.svg`, …) — harmless, and correct for this project.
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "src/renderer/src/**/*",
+    "src/renderer/src/**/*.tsx",
+    "src/shared/**/*",
+    "src/preload/index.d.ts",
+    "src/preload/overlay.d.ts",
+    // `index.d.ts` declares `window.eq` as `typeof api`, so this project already type-checks
+    // src/preload/index.ts as a dependency of it. With `composite: true` every file TypeScript
+    // reaches has to be LISTED, so a module index.ts imports must be named here too — that is
+    // what `perf.ts` (the HUD's slice of the bridge) is doing in this list.
+    "src/preload/perf.ts",
+    // …and `windows.ts` (the overlays + the celebration toast), for the same reason.
+    "src/preload/windows.ts",
+    // …and `roster.ts` (the group roster's user edits), likewise.
+    "src/preload/roster.ts",
+    // …and `maps.ts` (the map viewer's five calls, split out at the 400-line ceiling), likewise.
+    "src/preload/maps.ts",
+    // …and `graphics.ts` (the two graphics-compatibility switches), likewise.
+    "src/preload/graphics.ts",
+    // …and `dev.ts` (the dev-only restart button's one method, JOS-61), likewise.
+    "src/preload/dev.ts",
+    // …and `sounds.ts` (packs, the registry browser, the user's own imports — JOS-68), likewise.
+    "src/preload/sounds.ts",
+    // …and `releaseNotes.ts` (the one what's-new store key, JOS-73), likewise.
+    "src/preload/releaseNotes.ts",
+    // …and `uiScale.ts` (the main window's text size, JOS-123), likewise.
+    "src/preload/uiScale.ts",
+    // …and `overviewLayout.ts` (the Overview's card layout), likewise.
+    "src/preload/overviewLayout.ts",
+    // …and `raidNotes.ts` (the Raid Targets notepad), likewise.
+    "src/preload/raidNotes.ts",
+    // …and the Dungeon Crawl 100% marks (crawlMarks.ts), likewise.
+    "src/preload/crawlMarks.ts",
+    // …and `buffTrust.ts` (the buff externals allowlist, JOS-140), likewise.
+    "src/preload/buffTrust.ts",
+    // …and `buffConflictsSeen.ts` (the local buff conflict map, fork #13), likewise.
+    "src/preload/buffConflictsSeen.ts",
+    // …and `respawn.ts` (the respawn watch list, JOS-194), likewise.
+    "src/preload/respawn.ts",
+    // …and `alertFires.ts` (the app-signal alerts' recent fires), likewise.
+    "src/preload/alertFires.ts",
+    // …and `logArchive.ts` (Keep log history, docs/plans/log-archive), likewise.
+    "src/preload/logArchive.ts",
+    // …and `dropObs.ts` (Send loot to the wiki's drop database), likewise.
+    "src/preload/dropObs.ts",
+    // …and `wikiPublish.ts` (Publish to wiki from the Gaps tab), likewise.
+    "src/preload/wikiPublish.ts",
+    // …and `wikiDrops.ts` (the wiki drop database's numbers on a mob page), likewise.
+    "src/preload/wikiDrops.ts",
+    // …and `lootFrame.ts` (the loot ledger as what a window lacks), likewise.
+    "src/preload/lootFrame.ts",
+    // …and `moduleCursors.ts` (one beat's cursors as one message, and an overlay's watch list), likewise.
+    "src/preload/moduleCursors.ts",
+    // …and `questProgress.ts` (the Quests tab's stored progress), likewise.
+    "src/preload/questProgress.ts",
+    // …and `zoneLoot.ts` (the Zone & loot overlay's slice of the overlay bridge), likewise.
+    "src/preload/zoneLoot.ts",
+    // …and `gapsCharacters.ts` (the Gaps tab's All characters), likewise.
+    "src/preload/gapsCharacters.ts",
+    // …and `macros.ts` (the Macros tab's library and game-file reads, fork #11), likewise.
+    "src/preload/macros.ts",
+    // …and `presencePrefs.ts` (cursor ring + overlay auto-hide, moved for the line ceiling), likewise.
+    "src/preload/presencePrefs.ts",
+    // …and `planner.ts` (the exaltation planner + the Gear tab's reads, JOS-285), likewise.
+    "src/preload/planner.ts",
+    // …and `achievements.ts` (the Achievements tab's one read), likewise.
+    "src/preload/achievements.ts",
+    // …and `spellTableReport.ts` (the Spells tab's spell-file notice), likewise.
+    "src/preload/spellTableReport.ts",
+    // …and `classPools.ts` (a class's HP and mana from the install's basedata.txt), likewise.
+    "src/preload/classPools.ts",
+    // …and `knowledge.ts` (the spell/item/mob lookups, JOS-293), likewise.
+    "src/preload/knowledge.ts",
+    // …and `overlaySnap.ts` (the overlay-snapping switch, JOS-217), likewise.
+    "src/preload/overlaySnap.ts",
+    // …and `updates.ts` (auto-update + the "Update automatically" switch), likewise.
+    "src/preload/updates.ts",
+    // …and `logStream.ts` (line / character rebuild / quiet-switch offer, JOS-432), likewise.
+    "src/preload/logStream.ts",
+    // …and `engine.ts` (the data server's brokered byte channel, JOS-484), likewise.
+    "src/preload/engine.ts",
+    // …and `outputs.ts` (the /outputfile registry's status + the Factions tab's log evidence), likewise.
+    "src/preload/outputs.ts"
+  ]
+}

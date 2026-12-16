@@ -1,0 +1,65 @@
+{
+  "by": "ai",
+  "minor": [
+    "where a handed item comes from: a step the rules lack: loot a large skunk [Skunk Scent Gland] (\"Loot Skunk Scent Glands from a large skunk in Butcherblock M\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Skunk Hunting",
+  "pageRev": 175486,
+  "pageid": 15599,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "You must have Amiable faction to complete this quest."
+      }
+    ],
+    "giverLoc": {
+      "x": 158,
+      "y": 798
+    },
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Skunk Scent Gland"
+      }
+    ],
+    "page": "Skunk Hunting",
+    "pageRev": 175486,
+    "prereqQuests": [],
+    "problems": [
+      "Nultal gives 'one cleric scroll from our scribes' as the reward, but the scroll is not named on the page."
+    ],
+    "steps": [
+      {
+        "kind": "loot",
+        "npc": "a large skunk",
+        "part": "Walkthrough",
+        "receives": [
+          "Skunk Scent Gland"
+        ],
+        "text": "Loot Skunk Scent Glands from a large skunk in Butcherblock Mountains",
+        "zone": "Butcherblock Mountains"
+      },
+      {
+        "gives": [
+          {
+            "count": 4,
+            "item": "Skunk Scent Gland"
+          }
+        ],
+        "kind": "give",
+        "npc": "Nultal Malfoot",
+        "part": "Walkthrough",
+        "text": "Hand Nultal Malfoot 4 Skunk Scent Glands for a cleric scroll",
+        "zone": "North Kaladim"
+      }
+    ],
+    "wikiFix": "Name the cleric scroll Nultal gives."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "e7292954ebf6",
+  "verdict": "agrees"
+}

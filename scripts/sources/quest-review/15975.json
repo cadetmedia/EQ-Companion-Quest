@@ -1,0 +1,76 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Elisi Nasin (\"Hail Elisi Nasin\")",
+    "the giver position: giver at -336, -862 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Coalition of Tradefolk Underground",
+  "pageRev": 31999,
+  "pageid": 15975,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -862,
+      "y": -336
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Coalition of Tradefolk Underground",
+    "pageRev": 31999,
+    "prereqQuests": [],
+    "problems": [],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Elisi Nasin",
+        "part": "Walkthrough",
+        "say": "Hail, Elisi Nasin",
+        "text": "Hail Elisi Nasin",
+        "zone": "East Freeport"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Coalition of TradeFolk Ill",
+            "up": true
+          },
+          {
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          },
+          {
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "faction": "Freeport Militia",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Elisi Nasin",
+        "part": "Walkthrough",
+        "text": "Hand Elisi Nasin a tattered note",
+        "zone": "East Freeport"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "c6fcbd2e776a",
+  "verdict": "agrees"
+}

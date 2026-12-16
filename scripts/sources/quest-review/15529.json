@@ -1,0 +1,192 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "The box comes on the say line, 6 Bone Chips are combined in it, and it is handed in; the page names it both Box For Bones and A Box of Bones, and says it does not work at Indifferent faction without naming the faction, so no gate is written.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Box For Bones"
+      }
+    ],
+    "steps": [
+      {
+        "id": "85181e20",
+        "kind": "talk",
+        "npc": "Wolten Grafe",
+        "order": 0,
+        "receives": [
+          "Box For Bones"
+        ],
+        "say": "I will crush the undead.",
+        "text": "Say \"I will crush the undead.\" to Wolten Grafe",
+        "zone": "South Qeynos"
+      },
+      {
+        "id": "e003fd2f",
+        "kind": "craft",
+        "needs": [
+          {
+            "count": 6,
+            "item": "Bone Chips"
+          },
+          {
+            "item": "Box For Bones"
+          }
+        ],
+        "order": 1,
+        "receives": [
+          "A Box of Bones"
+        ],
+        "text": "Put 6 Bone Chips (normal only) in the Box For Bones and combine"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Knights of Thunder",
+            "up": true
+          },
+          {
+            "faction": "Bloodsabers",
+            "up": false
+          },
+          {
+            "faction": "Priests of Life",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Box For Bones"
+          }
+        ],
+        "id": "7d3a42a3",
+        "kind": "give",
+        "npc": "Wolten Grafe",
+        "order": 2,
+        "receives": [
+          "Water Flask",
+          "Loaf of Bread"
+        ],
+        "text": "Give the box to Wolten Grafe",
+        "zone": "South Qeynos"
+      }
+    ]
+  },
+  "page": "Crush the Undead",
+  "pageRev": 133448,
+  "pageid": 15529,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Indifferent",
+        "text": "Please note that this does not work at Indifferent faction."
+      }
+    ],
+    "giverLoc": {
+      "x": -553.37,
+      "y": -189.5
+    },
+    "handIns": [
+      {
+        "item": "Box For Bones"
+      }
+    ],
+    "page": "Crush the Undead",
+    "pageRev": 133448,
+    "prereqQuests": [],
+    "problems": [
+      "The page names the box Box For Bones and also A Box of Bones; the craft step receives A Box of Bones and the turn-in gives Box For Bones.",
+      "The indifferent line gives no higher standing, so the standing the quest needs is not clear."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Wolten Grafe",
+        "part": "Walkthrough",
+        "say": "I will crush the undead",
+        "text": "Ask Wolten Grafe to crush the undead",
+        "zone": "South Qeynos"
+      },
+      {
+        "kind": "get",
+        "npc": "Wolten Grafe",
+        "part": "Walkthrough",
+        "receives": [
+          "Box For Bones"
+        ],
+        "text": "Receive a Box For Bones from Wolten Grafe",
+        "zone": "South Qeynos"
+      },
+      {
+        "kind": "craft",
+        "needs": [
+          {
+            "count": 6,
+            "item": "Bone Chips"
+          }
+        ],
+        "part": "Walkthrough",
+        "receives": [
+          "A Box of Bones"
+        ],
+        "text": "Put 6 Bone Chips (normal only) in the Box For Bones and combine"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Knights of Thunder",
+            "up": true
+          },
+          {
+            "faction": "Bloodsabers",
+            "up": false
+          },
+          {
+            "faction": "Priests of Life",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Box For Bones"
+          }
+        ],
+        "kind": "give",
+        "npc": "Wolten Grafe",
+        "part": "Walkthrough",
+        "receives": [
+          "Water Flask",
+          "Loaf of Bread"
+        ],
+        "text": "Give the box to Wolten Grafe",
+        "zone": "South Qeynos"
+      }
+    ],
+    "wikiFix": "Add a Checklist section (talk to Wolten Grafe, craft the box with 6 Bone Chips, hand it in) and use one name for the box."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "020f6bd2cd04",
+  "signals": [
+    "unaccountedItems",
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section (talk, combine 6 Bone Chips in the box, give the box to Wolten Grafe), use one name for the box, and say which faction must be above Indifferent."
+}

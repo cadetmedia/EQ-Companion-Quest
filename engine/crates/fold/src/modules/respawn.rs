@@ -1,0 +1,798 @@
+//! `src/main/modules/respawn.ts` plus the pure vocabulary it publishes through
+//! (`shared/respawn.ts`) and the committed wiki floor it numbers rows from
+//! (`shared/respawnWiki.ts` / `data/respawns.json`) — DEATH LINES IN, LIVE COUNTDOWNS OUT.
+//!
+//! The fold owns three things the pure code cannot:
+//!
+//!   1. The ZONE STAY. A respawn sample runs from a death to the FIRST SIGN OF LIFE after it — the
+//!      first line naming the mob alive (`respawn_seen.rs`), or the next death when nothing named
+//!      it between (owner ruling 2026-10-11: a death→death gap also counts the fight, 60–90 s on
+//!      the owner's Lower Guk nameds). It is a sample only if you never left the zone between the
+//!      two deaths. `zone_since` is the timestamp of the `You have entered` line that started the
+//!      current stay, and a gap qualifies when the EARLIER death also falls inside it.
+//!      A zone line ends the stay even when it names the same zone — you left and came back. That
+//!      same zone scopes the display, deliberately one piece of state serving both jobs, so no
+//!      second tracker can disagree with the one deciding whether a gap counts.
+//!   2. The LRU. A long replay walks past thousands of distinct mob names, so the history is capped
+//!      at `MAX_HISTORY` and evicted by last death. The map is re-inserted on every death, so
+//!      iteration order IS LRU order.
+//!   3. Its own revision number. Three inputs advance no log seq — the watch list edited over IPC,
+//!      a zone line and a confirmed sighting — so reporting the last event's `seq` would let a
+//!      reader's `d.seq <= knownSeq` dedupe swallow the push that carries them.
+//!
+//! The 60-second floor is measured, not chosen: across the 394 respawns the committed floor states
+//! a duration for, the shortest is 78 s and the median is 22 minutes. Two deaths of one name inside
+//! a minute are two mobs dying in one pull, and the sample is refused outright rather than recorded
+//! and left for a wiki floor to lift — most mobs in the dungeons this targets have no wiki floor.
+//! A mention inside that minute is the same pull, so it is not the first sign of life either.
+//!
+//! No wall clock is read here, ever: one is handed in by `on_tick`, the live tail's heartbeat,
+//! which a historical fold never calls. `construction_now_ms` is seeded at construction and again
+//! at `reset()`, where the TS reads `Date.now()`. Because nothing advances it during a historical
+//! fold it survives into `snapshot()`, so a recorder pins it to an instant derived from the log —
+//! the only way the pin means the same thing on both sides.
+
+use crate::event::{Event, Kind};
+use crate::jsmap::JsMap;
+use crate::modules::respawn_learned::{LearnedStore, WikiSays};
+use crate::modules::respawn_seen::seen_names_of;
+use crate::modules::respawn_wiki::wiki;
+use crate::EqModule;
+use eqlog::names::{id_key, id_key_ref};
+use serde::Serialize;
+use serde_json::{json, Value};
+
+/// The places of a zone (owner, 2026-11-03): a private instance's stay, the estimate pooled across
+/// the zone's tiers and instances. A child module, for the fields.
+#[path = "respawn_places.rs"]
+mod places;
+
+/// `respawn.history` and the row builder the watch list shares with it. A child module, for the fields.
+#[path = "respawn_history.rs"]
+mod history;
+
+/// `shared/respawn.ts RESPAWN_SHAPE_VERSION`.
+const RESPAWN_SHAPE_VERSION: i64 = 4;
+/// The shortest gap this module will read as a spawn cycle, and the earliest sign of life (header).
+const MIN_GAP_MS: i64 = 60_000;
+/// A watch marked "several mobs share this name" (owner, 2026-11-09: two spawns of one name make
+/// short gaps that ruin the clock): gaps under this are ignored and the lowest above it wins.
+const SHARED_NAME_FLOOR_MS: i64 = 10 * 60_000;
+/// Distinct (zone, mob) pairs the history keeps before evicting the least recently killed.
+const MAX_HISTORY: usize = 800;
+/// How often a continuing sighting re-publishes. A fight prints several lines a second and every
+/// one names the mob, so recording a sighting is free but pushing it is not.
+const SEEN_REFRESH_MS: i64 = 5_000;
+/// Most rows published for zones other than the one you stand in (`collect`).
+const RESPAWN_MAX_ROWS: usize = 60;
+const RESPAWN_MAX_RECENT: usize = 40;
+/// The working the Running entry prints — the last six qualifying gaps.
+const RESPAWN_MAX_GAPS: usize = 6;
+/// Beyond this a sighting has gone stale and a clock has stopped meaning anything.
+const RESPAWN_LINGER_MS: i64 = 30 * 60 * 1000;
+/// One live respawn clock. Every optional field is absent rather than null when the fold has
+/// nothing to say — the published shape came through `JSON.stringify`.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RespawnRow {
+    /// `<zone key>::<mob key>` — stable across ticks, and the same id the fold keys history by.
+    pub id: String,
+    /// Canonical mob key.
+    pub key: String,
+    /// The name the row draws.
+    pub display: String,
+    /// The zone the clock is for. A mob is watched per zone.
+    pub zone: String,
+    /// The instant the clock counts from — a death, or a sighting.
+    pub base_ts: i64,
+    /// Which of those two it was: `death` or `sighting`.
+    pub basis: &'static str,
+    /// Where the estimate came from: `custom`, `observed`, `wiki` or `none`.
+    pub source: &'static str,
+    /// How many gaps the estimate was learned from.
+    pub samples: i64,
+    /// Kills recorded for this mob in this zone.
+    pub kills: i64,
+    /// When it was last SEEN alive, if it has been.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seen_ts: Option<i64>,
+    /// How it was seen: `combat`, `consider`, `hold` or `spell`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seen_via: Option<&'static str>,
+    /// The respawn this row is counting toward.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub estimate_ms: Option<i64>,
+    /// What the log itself has measured.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub observed_ms: Option<i64>,
+    /// The recent gaps behind `observed_ms`, newest first.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gaps_ms: Option<Vec<i64>>,
+    /// The number the user typed, when they typed one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub custom_ms: Option<i64>,
+    /// The watch says several mobs share this name: gaps under `SHARED_NAME_FLOOR_MS` were ignored.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub shared_name: bool,
+    /// What the committed wiki data says, verbatim.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiki_text: Option<String>,
+    /// The same, in milliseconds, when it could be read as a duration.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiki_ms: Option<i64>,
+    /// The wiki page the text came from.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wiki_page: Option<String>,
+    /// The gap the kills agree on, when they do: under `wiki_ms` it is the floor in force.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agreed_ms: Option<i64>,
+}
+
+/// A mob you recently killed, offered in the view as a one-click watch.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct RespawnCandidate {
+    key: String,
+    display: String,
+    zone: String,
+    last_ts: i64,
+    kills: i64,
+    watched: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    wiki_text: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    wiki_ms: Option<i64>,
+}
+
+/// One mob the user has chosen to watch, and the number they chose for it.
+#[derive(Debug, Clone, Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RespawnWatchPref {
+    /// Canonical (lowercased) mob name — what a death line's name canonicalizes to.
+    pub key: String,
+    /// The name as the log printed it, for display.
+    pub display: String,
+    /// The user's own respawn, in SECONDS. Rung 1; absent means "use what you learn".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub custom_sec: Option<i64>,
+    /// Several mobs share this name (owner, 2026-11-09): the estimate ignores gaps under
+    /// `SHARED_NAME_FLOOR_MS` and takes the lowest above it. Absent on the wire when false.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub shared_name: bool,
+}
+
+/// `DEFAULT_RESPAWN_PREFS` is an empty list and that is the shipped default: tracking is opt-in per
+/// mob, so a caller that passes nothing gets a module that clocks nothing.
+#[derive(Debug, Clone, Default, Serialize, serde::Deserialize)]
+pub struct RespawnPrefs {
+    pub watches: Vec<RespawnWatchPref>,
+}
+
+impl RespawnPrefs {
+    /// Read a pushed `respawn.define` payload — `{ watches: [...] }`, as the store holds it.
+    ///
+    /// It normalizes as `shared/respawn.ts normalizeRespawnPrefs` does, because an engine that
+    /// trusted the wire would be a third place with its own idea of what a watch is. The key is
+    /// lowercased and capped, a watch with no key or a duplicate key is dropped, an out-of-range
+    /// `customSec` is dropped (reading as "use what you learn", never as zero), and the list is
+    /// capped.
+    ///
+    /// `None` for a payload that is not an object, which leaves the previous set standing — the
+    /// honest outcome for app knowledge that arrived malformed.
+    pub fn read(payload: &Value) -> Option<RespawnPrefs> {
+        /// `RESPAWN_MAX_WATCHES`.
+        const MAX_WATCHES: usize = 200;
+        /// `MAX` on a stored key or display, in chars.
+        const MAX_NAME: usize = 64;
+        /// `RESPAWN_CUSTOM_MIN_SEC` / `RESPAWN_CUSTOM_MAX_SEC`.
+        const MIN_SEC: i64 = 1;
+        const MAX_SEC: i64 = 7 * 24 * 3600;
+
+        let obj = payload.as_object()?;
+        let mut watches: Vec<RespawnWatchPref> = Vec::new();
+        let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+        for w in obj
+            .get("watches")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let key: String = w
+                .get("key")
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .trim()
+                .to_lowercase()
+                .chars()
+                .take(MAX_NAME)
+                .collect();
+            if key.is_empty() || !seen.insert(key.clone()) {
+                continue;
+            }
+            let display: String = w
+                .get("display")
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .trim()
+                .chars()
+                .take(MAX_NAME)
+                .collect();
+            let custom_sec = w
+                .get("customSec")
+                .and_then(Value::as_f64)
+                .map(f64::round)
+                .filter(|s| s.is_finite())
+                .map(|s| s as i64)
+                .filter(|s| (MIN_SEC..=MAX_SEC).contains(s));
+            let shared_name = w
+                .get("sharedName")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            watches.push(RespawnWatchPref {
+                display: if display.is_empty() {
+                    key.clone()
+                } else {
+                    display
+                },
+                key,
+                custom_sec,
+                shared_name,
+            });
+            if watches.len() >= MAX_WATCHES {
+                break;
+            }
+        }
+        Some(RespawnPrefs { watches })
+    }
+}
+
+/// What the fold knows about one mob in one zone.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+struct MobHistory {
+    key: String,
+    display: String,
+    zone: String,
+    /// The most recent death, ms.
+    last_ts: i64,
+    /// The smallest qualifying gap seen — an upper bound on the respawn, never the respawn.
+    min_gap_ms: Option<i64>,
+    /// The first sign of life after `last_ts`, where the next sample ends. Cleared by the death.
+    first_seen_ts: Option<i64>,
+    /// How many qualifying gaps back `min_gap_ms`.
+    samples: i64,
+    /// The gaps themselves, oldest first, capped at `RESPAWN_MAX_GAPS`. Kept beside `samples` and
+    /// `min_gap_ms` rather than replacing them: those two are computed over EVERY qualifying gap
+    /// and must not start describing only the last few.
+    gaps: Vec<i64>,
+    /// Deaths counted, qualifying or not.
+    kills: i64,
+    /// The last event that named this mob while the fold stood in this zone. Never a death.
+    seen_ts: Option<i64>,
+    #[serde(with = "crate::persist::static_str_opt", default)]
+    seen_via: Option<crate::persist::Static>,
+    /// The last `seen_ts` a delta actually carried — see `SEEN_REFRESH_MS`.
+    seen_pub_ts: Option<i64>,
+    /// A sighting the user confirmed as the spawn. Competes with `last_ts` for the clock's base and
+    /// the LATER one wins, which is why a death needs no code to undo it.
+    confirmed_ts: Option<i64>,
+}
+
+/// The clock's base for one history entry: the death, or a later confirmed sighting.
+fn base_of(h: &MobHistory) -> i64 {
+    match h.confirmed_ts {
+        Some(c) if c > h.last_ts => c,
+        _ => h.last_ts,
+    }
+}
+
+/// `main/log/reducers.ts isCountedKill` — self-slain always counts; slain-by counts only when the
+/// killer isn't you. `kills.rs` carries the same port privately.
+fn is_counted_kill(ev: &Event) -> bool {
+    if ev.bool("bySelf") {
+        return true;
+    }
+    match ev.str("killer") {
+        Some(killer) if !killer.is_empty() => !crate::jsfn::starts_with_you_word(killer),
+        _ => true,
+    }
+}
+
+#[derive(serde::Serialize, serde::Deserialize)]
+pub struct RespawnModule {
+    history: JsMap<MobHistory>,
+    zone: String,
+    /// When the current continuous stay in `zone` began. Zero before any zone line, and a zero
+    /// start qualifies nothing — a stay that never began is not a stay.
+    zone_since: i64,
+    prefs: RespawnPrefs,
+    /// The module's own revision — see the header. Never a LogEvent seq.
+    rev: i64,
+    /// The pinned construction instant (see the header). Re-read at `reset()` to the same value,
+    /// because the fold advances no clock.
+    #[serde(skip)]
+    construction_now_ms: i64,
+    #[serde(skip)]
+    now_ms: i64,
+    /// The watch list as a lookup. Not a micro-optimization: every damage and miss line asks this
+    /// two questions, and a linear scan of up to 200 entries per name would be tens of millions of
+    /// string comparisons before the app finished starting.
+    watch_index: std::collections::HashMap<String, RespawnWatchPref>,
+    /// Mob keys that died in this stay and have shown no sign of life since: the only names a line
+    /// is checked against for an unwatched mob, so the learned evidence costs one set lookup per
+    /// named line rather than a history walk. Cleared by a zone line, an epoch and a reset.
+    awaiting: std::collections::HashSet<String>,
+    /// The learned evidence (`respawn_learned.rs`): every mob's gaps, apart from the history.
+    learned: LearnedStore,
+    /// `Player X creating instance <Zone> <Id>.` not yet followed by a zone line: the base zone
+    /// (lowercase) and the id. A private instance's zone line is byte-identical to the open world's
+    /// (`Lake Nerius 4 (Refined)` both ways), so this notice is what keeps their clocks apart
+    /// (owner, 2026-11-03: "i'm in an INSTANCE +4 and the timer is showing the time from the
+    /// previous kill in the +4 OPEN WORLD non instance").
+    pending_instance: Option<(String, i64)>,
+}
+
+impl RespawnModule {
+    pub fn new(construction_now_ms: i64, prefs: RespawnPrefs) -> Self {
+        let mut m = RespawnModule {
+            history: JsMap::new(),
+            zone: String::new(),
+            zone_since: 0,
+            prefs,
+            rev: 0,
+            construction_now_ms,
+            now_ms: construction_now_ms,
+            watch_index: std::collections::HashMap::new(),
+            awaiting: std::collections::HashSet::new(),
+            pending_instance: None,
+            learned: LearnedStore::default(),
+        };
+        m.reindex_watches();
+        m
+    }
+
+    fn reindex_watches(&mut self) {
+        self.watch_index = self
+            .prefs
+            .watches
+            .iter()
+            .map(|w| (w.key.clone(), w.clone()))
+            .collect();
+    }
+
+    /// Is this mob watched? `None` for every mob, until the player says otherwise.
+    ///
+    /// The watch list is the only admission rule. EQ's names are duplicated across zones and spawn
+    /// points, so a clock nobody asked for is a clock about a mob the app cannot identify. The wiki
+    /// still numbers a watched row and still floors it; it does not decide that a row exists.
+    fn watch_of(&self, key: &str) -> Option<Option<i64>> {
+        let explicit = self.watch_index.get(key)?;
+        Some(explicit.custom_sec.map(|s| s * 1000))
+    }
+
+    /// The log named something. Mark it seen if — and only if — it is a mob the user watches AND
+    /// this fold has a clock for it in the zone it is standing in.
+    ///
+    /// Both guards matter: an unwatched name is dropped before it costs anything, which is what
+    /// makes running this over every combat line acceptable, and the entry is looked up under the
+    /// CURRENT zone's id, so a sighting can only light a row for where you are standing.
+    fn mark_seen(&mut self, name: Option<&str>, via: &'static str, ts: i64) {
+        let Some(name) = name else { return };
+        if name.is_empty() {
+            return;
+        }
+        // Borrowed: the name is already its own key on nearly every line, and both refusals below
+        // are lookups.
+        let key = id_key_ref(name);
+        if self.watch_of(&key).is_none() {
+            // Not watched: only the learned evidence wants this line, and only for a mob that died in
+            // this stay and has not shown life yet. Nothing is published for it (owner, 2026-10-25:
+            // every mob's gap ends at its first sign of life, watched or not).
+            if self.awaiting.contains(key.as_ref()) {
+                self.first_sign(&key, ts);
+            }
+            return;
+        }
+        let id = format!("{}::{}", id_key(&self.zone), key);
+        let Some(h) = self.history.get_mut(&id) else {
+            self.awaiting.remove(key.as_ref());
+            return;
+        };
+        let base = base_of(h);
+        // A mention from before the clock started is not a sighting of the spawn it is about, so
+        // the transition is judged against the BASE rather than the previous `seen_ts`.
+        let was_seen = h.seen_ts.is_some_and(|s| s > base);
+        if h.seen_ts.is_some_and(|s| ts < s) {
+            return;
+        }
+        if h.first_seen_ts.is_none() && ts - h.last_ts >= MIN_GAP_MS {
+            h.first_seen_ts = Some(ts);
+        }
+        // Still awaiting inside the first minute: unwatched later, its gap ends at a sighting.
+        if h.first_seen_ts.is_some() {
+            self.awaiting.remove(key.as_ref());
+        }
+        h.seen_ts = Some(ts);
+        h.seen_via = Some(via);
+        if was_seen && ts - h.seen_pub_ts.unwrap_or(0) < SEEN_REFRESH_MS {
+            return;
+        }
+        h.seen_pub_ts = Some(ts);
+        self.rev += 1;
+    }
+
+    /// "That sighting was the spawn — start the clock there", `respawn.ts confirmSighting` line
+    /// for line.
+    ///
+    /// The one thing a sighting may never do on its own. Everything else here records evidence; this
+    /// MOVES a clock, so only a person can ask for it, which is why it arrives as a pushed command
+    /// rather than out of an event and is the third input advancing `rev` with no log seq.
+    ///
+    /// `id` is the row's own id, which is how the surfaces name a row and how this fold keys its
+    /// history — one identifier, no second addressing scheme to keep in step.
+    ///
+    /// Two refusals, both about the row rather than about the world: `false` when the id names no
+    /// entry, and `false` when the entry is not CURRENTLY seen — the same test [`Self::row_for`]
+    /// uses to let a row open in the seen state, so a click can only confirm a sighting the screen
+    /// was drawing. Nothing needs to undo a confirmation either: the base is the later of
+    /// `confirmed_ts` and `last_ts` ([`base_of`]), so the next death wins by arithmetic.
+    pub fn confirm_sighting(&mut self, id: &str) -> bool {
+        let Some(h) = self.history.get_mut(id) else {
+            return false;
+        };
+        let base = base_of(h);
+        let Some(seen) = h.seen_ts.filter(|s| *s > base) else {
+            return false;
+        };
+        h.confirmed_ts = Some(seen);
+        // The revision moves: a confirmation advances no log seq, so a reader deduping on `seq`
+        // would swallow the very push that carries it.
+        self.rev += 1;
+        true
+    }
+
+    /// Whether a mob is awaiting its first sign of life: no gap or snapshot shows it, so tests ask.
+    #[cfg(test)]
+    pub fn is_awaiting(&self, key: &str) -> bool {
+        self.awaiting.contains(key)
+    }
+
+    /// An unwatched mob's first sign of life after its death, a minute or more on: where its next gap
+    /// ends. Earlier lines are the same pull and leave it awaiting.
+    fn first_sign(&mut self, key: &str, ts: i64) {
+        let id = format!("{}::{}", id_key(&self.zone), key);
+        let Some(h) = self.history.get_mut(&id) else {
+            self.awaiting.remove(key);
+            return;
+        };
+        if ts - h.last_ts < MIN_GAP_MS {
+            return;
+        }
+        if h.first_seen_ts.is_none() {
+            h.first_seen_ts = Some(ts);
+        }
+        self.awaiting.remove(key);
+    }
+
+    fn record_death(&mut self, key: &str, display: &str, ts: i64) {
+        let id = format!("{}::{}", id_key(&self.zone), key);
+        let mut learned_gap: Option<i64> = None;
+        let mut h = match self.history.take(&id) {
+            Some(mut h) => {
+                // Taken out and put back at the end below, so the map's iteration order is LRU
+                // order (oldest first).
+                let gap = h.first_seen_ts.unwrap_or(ts) - h.last_ts;
+                if self.zone_since > 0 && h.last_ts >= self.zone_since && gap >= MIN_GAP_MS {
+                    h.min_gap_ms = Some(match h.min_gap_ms {
+                        Some(m) => m.min(gap),
+                        None => gap,
+                    });
+                    h.samples += 1;
+                    // Oldest first here and reversed on the way out, so the cap drops the oldest
+                    // rather than the freshest evidence.
+                    h.gaps.push(gap);
+                    if h.gaps.len() > RESPAWN_MAX_GAPS {
+                        h.gaps.remove(0);
+                    }
+                    learned_gap = Some(gap);
+                }
+                h.first_seen_ts = None;
+                h
+            }
+            None => MobHistory {
+                key: key.to_string(),
+                display: display.to_string(),
+                zone: self.zone.clone(),
+                last_ts: 0,
+                min_gap_ms: None,
+                first_seen_ts: None,
+                samples: 0,
+                gaps: Vec::new(),
+                kills: 0,
+                seen_ts: None,
+                seen_via: None,
+                seen_pub_ts: None,
+                confirmed_ts: None,
+            },
+        };
+        h.last_ts = ts;
+        h.kills += 1;
+        h.display = display.to_string();
+        if let Some(gap) = learned_gap {
+            // Filed under the zone without its instance tag: one series across the zone's places.
+            let place = places::learned_place(&h.zone);
+            let learned_id = format!("{}::{}", id_key(place), key);
+            self.learned
+                .record(&learned_id, (&h.key, &h.display, place), h.last_ts, gap);
+        }
+        self.history.insert(id, h);
+        // Its next gap ends at its first sign of life, which only a line in this stay can give.
+        if self.zone_since > 0 {
+            self.awaiting.insert(key.to_string());
+        }
+        while self.history.len() > MAX_HISTORY {
+            if self.history.pop_front().is_none() {
+                break;
+            }
+        }
+        self.rev += 1;
+    }
+
+    /// One history entry as a row, or `None` when the mob is not watched — the only reason this
+    /// returns `None`. It never sweeps stale rows, and it takes no clock: nothing it computes
+    /// depends on `now`.
+    fn row_for(&self, h: &MobHistory) -> Option<RespawnRow> {
+        let watch = self.watch_index.get(&h.key)?;
+        Some(self.row_with(h, watch))
+    }
+
+    /// `orderRespawnRows` — SEEN first, then live clocks by soonest due, then the ones with no
+    /// estimate, and STALE last. Ties break on display name so the list never shuffles under a
+    /// re-render.
+    ///
+    /// Seen outranks every countdown because it is a different KIND of fact: every other row is an
+    /// estimate of when something might happen, and a seen row is the log saying it already has.
+    /// Stale sinks for the mirror reason — a row whose estimate elapsed hours ago still reads
+    /// `remainingMs: 0`, and would otherwise sit on top of the clock running in front of you.
+    fn order_rows(rows: &mut [RespawnRow], now_ms: i64) {
+        /// The fields of `respawnReading` the ordering asks about. `fraction`/`due`/`overdueMs` are
+        /// display-only and no caller of this function reads them.
+        fn reading(row: &RespawnRow, now_ms: i64) -> (bool, i64, bool, Option<i64>) {
+            let elapsed = (now_ms - row.base_ts).max(0);
+            let ago = match row.seen_ts {
+                Some(s) if s > row.base_ts => {
+                    let ago = (now_ms - s).max(0);
+                    if ago <= RESPAWN_LINGER_MS {
+                        Some(ago)
+                    } else {
+                        None
+                    }
+                }
+                _ => None,
+            };
+            let seen = ago.is_some();
+            match row.estimate_ms {
+                Some(est) if est > 0 => {
+                    let left = est - elapsed;
+                    (
+                        seen,
+                        ago.unwrap_or(0),
+                        !seen && -left > RESPAWN_LINGER_MS,
+                        Some(left.max(0)),
+                    )
+                }
+                // No estimate to elapse, so the elapsed time is what goes stale.
+                _ => (
+                    seen,
+                    ago.unwrap_or(0),
+                    !seen && elapsed > RESPAWN_LINGER_MS,
+                    None,
+                ),
+            }
+        }
+        rows.sort_by(|a, b| {
+            let (sa, agoa, stalea, lefta) = reading(a, now_ms);
+            let (sb, agob, staleb, leftb) = reading(b, now_ms);
+            sb.cmp(&sa)
+                .then_with(|| {
+                    if sa && sb {
+                        agoa.cmp(&agob)
+                    } else {
+                        std::cmp::Ordering::Equal
+                    }
+                })
+                .then_with(|| stalea.cmp(&staleb))
+                .then_with(|| lefta.unwrap_or(i64::MAX).cmp(&leftb.unwrap_or(i64::MAX)))
+                .then_with(|| a.display.cmp(&b.display))
+        });
+    }
+
+    fn build(&self, now_ms: i64) -> Value {
+        let (rows, recent) = self.collect(now_ms);
+        json!({
+            "v": RESPAWN_SHAPE_VERSION,
+            "zone": self.zone,
+            "rows": rows,
+            "recent": recent,
+            "prefs": self.prefs,
+            // Every mob's gaps, watched or not, with what its wiki page says (respawn_learned.rs).
+            "learned": self.learned.published(|key| wiki().get(key).map(|w| WikiSays {
+                text: w.text.clone(),
+                ms: w.seconds.map(|s| s * 1000),
+                page: w.page.clone(),
+            })),
+        })
+    }
+
+    /// The watch-row pull seam — the rows the Timers surface draws, in the order it draws them,
+    /// typed rather than serialized.
+    ///
+    /// It goes through [`Self::collect`] rather than re-walking the history, at the cost of a
+    /// candidate list this caller throws away, so there is no second opinion about which mobs are
+    /// on a clock.
+    #[must_use]
+    pub fn watch_rows(&self, now_ms: i64) -> Vec<RespawnRow> {
+        self.collect(now_ms).0
+    }
+
+    /// The ordering clock this module was last advanced to — the log's own `ts` while folding, and
+    /// the wall clock once a live tail is ticking it. The view layer needs it because respawn order
+    /// is a function of `now`, and a SECOND clock would order the rows against an instant the
+    /// module has never seen.
+    #[must_use]
+    pub fn now_ms(&self) -> i64 {
+        self.now_ms
+    }
+
+    /// The change signal — the private revision counter this module publishes as its `seq`, because
+    /// a watch advances no log seq.
+    #[must_use]
+    pub fn revision(&self) -> i64 {
+        self.rev
+    }
+
+    /// The rows and the candidates, walked once. Both halves of [`Self::build`].
+    fn collect(&self, now_ms: i64) -> (Vec<RespawnRow>, Vec<RespawnCandidate>) {
+        let mut rows: Vec<RespawnRow> = Vec::new();
+        let mut recent: Vec<RespawnCandidate> = Vec::new();
+        // The map iterates oldest-first (LRU order), so sort for "most recent". `sort_by` is stable
+        // and so is `Array.prototype.sort`, which keeps ties in LRU order on both sides.
+        let mut entries: Vec<&MobHistory> = self.history.values().collect();
+        entries.sort_by_key(|h| std::cmp::Reverse(h.last_ts));
+        // The cap is for the other zones. Every clock of the zone you stand in is published, each
+        // tier and instance of it: the overlay reads a missing row there as "none killed here yet".
+        let here = places::zone_base(&self.zone);
+        let mut elsewhere = 0;
+        for h in entries {
+            if let Some(row) = self.row_for(h) {
+                let standing = places::zone_base(&h.zone) == here;
+                if standing || elsewhere < RESPAWN_MAX_ROWS {
+                    elsewhere += usize::from(!standing);
+                    rows.push(row);
+                }
+            }
+            if recent.len() < RESPAWN_MAX_RECENT {
+                let wiki_row = wiki().get(&h.key);
+                recent.push(RespawnCandidate {
+                    key: h.key.clone(),
+                    display: h.display.clone(),
+                    zone: h.zone.clone(),
+                    last_ts: h.last_ts,
+                    kills: h.kills,
+                    watched: self.watch_of(&h.key).is_some(),
+                    wiki_text: wiki_row.map(|w| w.text.clone()),
+                    wiki_ms: wiki_row.and_then(|w| w.seconds).map(|s| s * 1000),
+                });
+            }
+        }
+        Self::order_rows(&mut rows, now_ms);
+        (rows, recent)
+    }
+}
+
+impl EqModule for RespawnModule {
+    crate::persist_state!(keep: [construction_now_ms, now_ms], shared: []);
+
+    fn id(&self) -> &'static str {
+        "respawn"
+    }
+
+    fn reset(&mut self) {
+        self.history.clear();
+        self.awaiting.clear();
+        self.learned.clear();
+        self.zone = String::new();
+        self.zone_since = 0;
+        self.pending_instance = None;
+        // Re-read the "wall clock", which here is the pinned construction instant — see the
+        // header. Over there this line is `Date.now()`.
+        self.now_ms = self.construction_now_ms;
+        self.rev += 1;
+    }
+
+    fn on_event(&mut self, ev: &Event, _live: bool) {
+        match ev.kind_of() {
+            Kind::Epoch => {
+                // A character rebirth invalidates the live clocks and takes the learned gaps with
+                // them, because the gaps are recomputed by the same fold replaying past this line:
+                // nothing is lost that the log still states. Only knowledge the log CANNOT restate
+                // persists across an epoch.
+                self.history.clear();
+                self.awaiting.clear();
+                self.learned.clear();
+                self.rev += 1;
+            }
+            Kind::InstanceCreate => self.instance_created(ev),
+            Kind::Zone => self.entered(ev),
+            Kind::Death if is_counted_kill(ev) => {
+                let name = ev.str("name").unwrap_or_default();
+                self.record_death(&id_key(name), name, ev.ts());
+            }
+            _ => {}
+        }
+        // Every line is possible evidence that a watched mob is up. A death names only its killer
+        // here (`respawn_seen.rs`), so a corpse can never mark its own row seen.
+        if let Some((names, via)) = seen_names_of(ev) {
+            let ts = ev.ts();
+            for name in names {
+                self.mark_seen(name, via, ts);
+            }
+        }
+    }
+
+    /// `respawn.ts onTick` — one assignment and, deliberately, nothing else.
+    ///
+    /// It publishes nothing and the revision does NOT move. The set of rows changes only when a
+    /// death, a watch edit, a zone line or a sighting changes it, and each already bumps `rev`; the
+    /// clock only buys the ORDER `build` publishes in. Bumping on a heartbeat would republish once
+    /// a second forever for a world nobody touched.
+    ///
+    /// Never called on a historical fold, so the clock stays the pinned construction instant (see
+    /// the header). A live world gets today's reading once a second.
+    fn on_tick(&mut self, now_ms: i64, _rows: &[crate::modules::buff_timer_rows::BuffTimerRow]) {
+        self.now_ms = now_ms;
+    }
+
+    /// The same cursor `snapshot` publishes, without building the state to read it.
+    fn published_seq(&self) -> Option<i64> {
+        Some(self.rev)
+    }
+
+    fn snapshot(&self) -> Value {
+        json!({ "seq": self.rev, "state": self.build(self.now_ms) })
+    }
+
+    fn as_defines(&mut self) -> Option<&mut dyn crate::Defines> {
+        Some(self)
+    }
+
+    /// The view pull seam. See `EqModule::as_respawn`.
+    fn as_respawn(&self) -> Option<&RespawnModule> {
+        Some(self)
+    }
+
+    /// The write seam — the one above, by `&mut`. See `EqModule::as_respawn_mut` for why they are
+    /// two methods.
+    fn as_respawn_mut(&mut self) -> Option<&mut RespawnModule> {
+        Some(self)
+    }
+}
+
+impl crate::Defines for RespawnModule {
+    fn family(&self) -> &'static str {
+        "respawn"
+    }
+
+    /// `respawnModule.setPrefs(next)` — the watch list, replaced whole.
+    ///
+    /// The revision must move: a watch advances no log seq, so a renderer deduping on `seq` would
+    /// drop the very push that carries it. Pushing it out promptly is the serve layer's job — a
+    /// revision that moved is what makes the next cadence tick re-cut the window.
+    fn define(&mut self, payload: &Value) {
+        let Some(prefs) = RespawnPrefs::read(payload) else {
+            return;
+        };
+        self.prefs = prefs;
+        self.reindex_watches();
+        self.rev += 1;
+    }
+}

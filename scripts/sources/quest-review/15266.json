@@ -1,0 +1,501 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The checklist gives no source for the Brain of the Ishva Mal, Griffon Eye or Ice Giant Toes; the walkthrough names none of them. The walkthrough says the powder comes from a gnome necromancer, but the step has it dropping from Khrix`s Abomination; the necromancer is not named. The Walkthrough says 'a Griffon' and 'An Ice Giant' are related NPCs but does not say where to find them. Minimum level is 40 (Group).",
+  "override": {
+    "giverLoc": {
+      "x": 518,
+      "y": 1116
+    },
+    "steps": [
+      {
+        "id": "3e9af395",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Brain of the Ishva Mal"
+          }
+        ],
+        "order": 0,
+        "text": "Brain of the Ishva Mal"
+      },
+      {
+        "id": "baf05800",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Greater Lightstone"
+          }
+        ],
+        "order": 1,
+        "text": "Greater Lightstone"
+      },
+      {
+        "id": "05b6b829",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Griffon Eye"
+          }
+        ],
+        "order": 2,
+        "text": "Griffon Eye"
+      },
+      {
+        "id": "076c9eeb",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Ice Giant Toes"
+          }
+        ],
+        "order": 3,
+        "text": "Ice Giant Toes"
+      },
+      {
+        "id": "0b994d8a",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Powder of Reanimation"
+          }
+        ],
+        "order": 4,
+        "text": "Powder of Reanimation"
+      },
+      {
+        "id": "b4713a7f",
+        "kind": "talk",
+        "npc": "Nivold Predd",
+        "order": 5,
+        "part": "Walkthrough",
+        "say": "summoning of Dread",
+        "text": "Hail Nivold Predd in the Tabernacle of Terror and say \"summoning of Dread\" to learn the reagents",
+        "zone": "Paineel"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Dark Reflection",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Eldritch Collective",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Gem Choppers",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Deepmuses",
+            "up": false
+          }
+        ],
+        "gate": {
+          "standing": "Dubious",
+          "text": "He will accept at dubious"
+        },
+        "gives": [
+          {
+            "item": "Greater Lightstone"
+          }
+        ],
+        "id": "193d39b2",
+        "kind": "give",
+        "npc": "Khrix Fritchoff",
+        "order": 6,
+        "part": "Walkthrough",
+        "text": "Give Khrix Fritchoff a Greater Lightstone to spawn Khrix`s Abomination in the room behind his closet",
+        "zone": "The Estate of Unrest"
+      },
+      {
+        "id": "ea5be713",
+        "kind": "loot",
+        "npc": "Khrix`s Abomination",
+        "order": 7,
+        "part": "Walkthrough",
+        "receives": [
+          "Powder of Reanimation"
+        ],
+        "text": "Kill Khrix`s Abomination in the next room to the north and loot the Powder of Reanimation",
+        "zone": "The Estate of Unrest"
+      },
+      {
+        "factions": [
+          {
+            "amount": 400,
+            "faction": "Heretics",
+            "up": true
+          },
+          {
+            "amount": -400,
+            "faction": "Deepwater Knights",
+            "up": false
+          },
+          {
+            "amount": -400,
+            "faction": "Gate Callers",
+            "up": false
+          },
+          {
+            "amount": -400,
+            "faction": "Craftkeepers",
+            "up": false
+          },
+          {
+            "amount": -400,
+            "faction": "Crimson Hands",
+            "up": false
+          },
+          {
+            "amount": -40,
+            "faction": "Kerra Isle",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Powder of Reanimation"
+          },
+          {
+            "item": "Griffon Eye"
+          },
+          {
+            "item": "Ice Giant Toes"
+          },
+          {
+            "item": "Brain of the Ishva Mal"
+          }
+        ],
+        "id": "dda4d449",
+        "kind": "give",
+        "npc": "Nivold Predd",
+        "order": 8,
+        "part": "Walkthrough",
+        "receives": [
+          "Mundane Shield"
+        ],
+        "text": "Return to Paineel and hand the Powder of Reanimation, Griffon Eye, Ice Giant Toes and Brain of the Ishva Mal to Nivold Predd to receive a Mundane Shield",
+        "zone": "Paineel"
+      },
+      {
+        "factions": [
+          {
+            "amount": 40,
+            "faction": "Heretics",
+            "up": true
+          },
+          {
+            "amount": -50,
+            "faction": "Deepwater Knights",
+            "up": false
+          },
+          {
+            "amount": -50,
+            "faction": "Gate Callers",
+            "up": false
+          },
+          {
+            "amount": -50,
+            "faction": "Craftkeepers",
+            "up": false
+          },
+          {
+            "amount": -50,
+            "faction": "Crimson Hands",
+            "up": false
+          },
+          {
+            "amount": -5,
+            "faction": "Kerra Isle",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Mundane Shield"
+          }
+        ],
+        "id": "4dacfe0f",
+        "kind": "give",
+        "npc": "Avatar of Dread",
+        "order": 9,
+        "part": "Walkthrough",
+        "receives": [
+          "Dread Forged Shield"
+        ],
+        "text": "Give the Mundane Shield to the Avatar of Dread to receive a Dread Forged Shield"
+      }
+    ]
+  },
+  "page": "The Summoning of Dread",
+  "pageRev": 180573,
+  "pageid": 15266,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 518,
+      "y": 1116
+    },
+    "handIns": [
+      {
+        "item": "Greater Lightstone"
+      },
+      {
+        "item": "Powder of Reanimation"
+      },
+      {
+        "item": "Griffon Eye"
+      },
+      {
+        "item": "Ice Giant Toes"
+      },
+      {
+        "item": "Brain of the Ishva Mal"
+      },
+      {
+        "item": "Mundane Shield"
+      }
+    ],
+    "page": "The Summoning of Dread",
+    "pageRev": 180573,
+    "prereqQuests": [],
+    "problems": [
+      "The checklist gives no source for the Brain of the Ishva Mal, Griffon Eye or Ice Giant Toes; the walkthrough names none of them.",
+      "The walkthrough says the powder comes from a gnome necromancer, but the step has it dropping from Khrix`s Abomination; the necromancer is not named.",
+      "The Walkthrough says 'a Griffon' and 'An Ice Giant' are related NPCs but does not say where to find them.",
+      "Minimum level is 40 (Group)."
+    ],
+    "steps": [
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Brain of the Ishva Mal"
+          }
+        ],
+        "part": "Checklist",
+        "text": "Obtain the Brain of the Ishva Mal"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Greater Lightstone"
+          }
+        ],
+        "part": "Checklist",
+        "text": "Obtain a Greater Lightstone"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Griffon Eye"
+          }
+        ],
+        "part": "Checklist",
+        "text": "Obtain a Griffon Eye"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Ice Giant Toes"
+          }
+        ],
+        "part": "Checklist",
+        "text": "Obtain Ice Giant Toes"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Powder of Reanimation"
+          }
+        ],
+        "part": "Checklist",
+        "text": "Obtain Powder of Reanimation"
+      },
+      {
+        "kind": "talk",
+        "npc": "Nivold Predd",
+        "part": "Walkthrough",
+        "say": "summoning of Dread",
+        "text": "Hail Nivold Predd in the Tabernacle of Terror and say \"summoning of Dread\" to learn the reagents",
+        "zone": "Paineel"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Dark Reflection",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Eldritch Collective",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Gem Choppers",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Deepmuses",
+            "up": false
+          }
+        ],
+        "gate": {
+          "standing": "Dubious",
+          "text": "He will accept at dubious"
+        },
+        "gives": [
+          {
+            "item": "Greater Lightstone"
+          }
+        ],
+        "kind": "give",
+        "npc": "Khrix Fritchoff",
+        "part": "Walkthrough",
+        "text": "Give Khrix Fritchoff a Greater Lightstone to spawn Khrix`s Abomination in the room behind his closet",
+        "zone": "The Estate of Unrest"
+      },
+      {
+        "kind": "loot",
+        "npc": "Khrix`s Abomination",
+        "part": "Walkthrough",
+        "receives": [
+          "Powder of Reanimation"
+        ],
+        "text": "Kill Khrix`s Abomination in the next room to the north and loot the Powder of Reanimation",
+        "zone": "The Estate of Unrest"
+      },
+      {
+        "factions": [
+          {
+            "amount": 400,
+            "faction": "Heretics",
+            "up": true
+          },
+          {
+            "amount": -400,
+            "faction": "Deepwater Knights",
+            "up": false
+          },
+          {
+            "amount": -400,
+            "faction": "Gate Callers",
+            "up": false
+          },
+          {
+            "amount": -400,
+            "faction": "Craftkeepers",
+            "up": false
+          },
+          {
+            "amount": -400,
+            "faction": "Crimson Hands",
+            "up": false
+          },
+          {
+            "amount": -40,
+            "faction": "Kerra Isle",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Powder of Reanimation"
+          },
+          {
+            "item": "Griffon Eye"
+          },
+          {
+            "item": "Ice Giant Toes"
+          },
+          {
+            "item": "Brain of the Ishva Mal"
+          }
+        ],
+        "kind": "give",
+        "npc": "Nivold Predd",
+        "part": "Walkthrough",
+        "receives": [
+          "Mundane Shield"
+        ],
+        "text": "Return to Paineel and hand the Powder of Reanimation, Griffon Eye, Ice Giant Toes and Brain of the Ishva Mal to Nivold Predd to receive a Mundane Shield",
+        "zone": "Paineel"
+      },
+      {
+        "factions": [
+          {
+            "amount": 40,
+            "faction": "Heretics",
+            "up": true
+          },
+          {
+            "amount": -50,
+            "faction": "Deepwater Knights",
+            "up": false
+          },
+          {
+            "amount": -50,
+            "faction": "Gate Callers",
+            "up": false
+          },
+          {
+            "amount": -50,
+            "faction": "Craftkeepers",
+            "up": false
+          },
+          {
+            "amount": -50,
+            "faction": "Crimson Hands",
+            "up": false
+          },
+          {
+            "amount": -5,
+            "faction": "Kerra Isle",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Mundane Shield"
+          }
+        ],
+        "kind": "give",
+        "npc": "Avatar of Dread",
+        "part": "Walkthrough",
+        "receives": [
+          "Dread Forged Shield"
+        ],
+        "text": "Give the Mundane Shield to the Avatar of Dread to receive a Dread Forged Shield"
+      }
+    ],
+    "wikiFix": "Add a source line under each checklist item (for example Griffon Eye: from a Griffon in Northern Karana), and name the gnome necromancer."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "129be6230acc",
+  "signals": [
+    "getNeverHandedIn"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a source line under each checklist item (for example Griffon Eye: from a Griffon in Northern Karana), and name the gnome necromancer."
+}

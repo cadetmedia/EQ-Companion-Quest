@@ -1,0 +1,71 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Lanken Rjarn (\"Hail Lanken Rjarn\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Craft Keepers",
+  "pageRev": 31931,
+  "pageid": 15941,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 776,
+      "y": 537
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Craft Keepers",
+    "pageRev": 31931,
+    "prereqQuests": [],
+    "problems": [],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Lanken Rjarn",
+        "part": "Walkthrough",
+        "say": "Hail, Lanken Rjarn",
+        "text": "Hail Lanken Rjarn",
+        "zone": "Erudin Palace"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craftkeepers",
+            "up": true
+          },
+          {
+            "faction": "High Council of Erudin",
+            "up": true
+          },
+          {
+            "faction": "Heretics",
+            "up": false
+          },
+          {
+            "faction": "High Guard of Erudin",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Lanken Rjarn",
+        "part": "Walkthrough",
+        "text": "Hand Lanken Rjarn a tattered note",
+        "zone": "Erudin Palace"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "518973068324",
+  "verdict": "agrees"
+}

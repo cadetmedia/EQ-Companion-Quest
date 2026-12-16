@@ -1,0 +1,262 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The minimum faction is not documented; the page says kindly is sufficient, with no faction named. The bag is named Small Sealable Bag when received and Small Sealed Bag when sealed; both names are used as written. One line spells the giver Davorre Blodthorn; read as Davorre Bloodthorn. The giver's @(863, 444) and the Auhrik location @(762, 849) are not labelled as /loc order, so no giver position is given.",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Kindly",
+        "text": "Minimum faction for this quest is not documented, but kindly is sufficient."
+      }
+    ],
+    "handIns": [
+      {
+        "item": "A Rolled Up Note"
+      },
+      {
+        "item": "Small Sealed Bag"
+      }
+    ],
+    "steps": [
+      {
+        "id": "829f2604",
+        "kind": "talk",
+        "note": "in Paineel's Shadow Knight guild, The Fell Blade",
+        "npc": "Davorre Bloodthorn",
+        "order": 0,
+        "part": "Walkthrough",
+        "receives": [
+          "A Rolled Up Note"
+        ],
+        "say": "I am a neonate. I will make use of my pathetic cowardice.",
+        "text": "Talk to Davorre Bloodthorn and say you are a neonate",
+        "zone": "Paineel"
+      },
+      {
+        "gives": [
+          {
+            "item": "A Rolled Up Note"
+          }
+        ],
+        "id": "c2b0a17b",
+        "kind": "give",
+        "note": "You'll find him in The Abbatoir, Paineel's Necromancer guild",
+        "npc": "Auhrik Siet`ka",
+        "order": 1,
+        "part": "Walkthrough",
+        "receives": [
+          "Small Sealable Bag"
+        ],
+        "text": "Give the note to Auhrik Siet`ka",
+        "zone": "Paineel"
+      },
+      {
+        "id": "0fe9f245",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Bat Wing"
+          },
+          {
+            "item": "Rat Ears"
+          },
+          {
+            "item": "Snake Egg"
+          },
+          {
+            "item": "Fire Beetle Eye"
+          }
+        ],
+        "note": "all of which are obtainable from creatures found in the Paineel newbie yard",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Gather a Bat Wing, Rat Ears, Snake Egg and Fire Beetle Eye",
+        "warn": "Snake eggs spoil.",
+        "zone": "Paineel"
+      },
+      {
+        "gives": [
+          {
+            "item": "Bat Wing"
+          },
+          {
+            "item": "Rat Ears"
+          },
+          {
+            "item": "Snake Egg"
+          },
+          {
+            "item": "Fire Beetle Eye"
+          },
+          {
+            "item": "Small Sealable Bag"
+          }
+        ],
+        "id": "eb793793",
+        "kind": "craft",
+        "note": "make sure it's sealed before you return it to me",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "Small Sealed Bag"
+        ],
+        "text": "Combine the four items in the Small Sealable Bag",
+        "zone": "Paineel"
+      },
+      {
+        "gives": [
+          {
+            "item": "Small Sealed Bag"
+          }
+        ],
+        "id": "25ec78f7",
+        "kind": "give",
+        "note": "You receive 8 copper pieces.",
+        "npc": "Auhrik Siet`ka",
+        "order": 4,
+        "part": "Walkthrough",
+        "text": "Return the Small Sealed Bag to Auhrik Siet`ka",
+        "zone": "Paineel"
+      }
+    ]
+  },
+  "page": "Neonate Cowardice",
+  "pageRev": 31311,
+  "pageid": 15631,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Kindly",
+        "text": "Minimum faction for this quest is not documented, but kindly is sufficient."
+      }
+    ],
+    "handIns": [
+      {
+        "item": "A Rolled Up Note"
+      },
+      {
+        "item": "Small Sealed Bag"
+      }
+    ],
+    "page": "Neonate Cowardice",
+    "pageRev": 31311,
+    "prereqQuests": [],
+    "problems": [
+      "The minimum faction is not documented; the page says kindly is sufficient, with no faction named.",
+      "The bag is named Small Sealable Bag when received and Small Sealed Bag when sealed; both names are used as written.",
+      "One line spells the giver Davorre Blodthorn; read as Davorre Bloodthorn.",
+      "The giver's @(863, 444) and the Auhrik location @(762, 849) are not labelled as /loc order, so no giver position is given."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "in Paineel's Shadow Knight guild, The Fell Blade",
+        "npc": "Davorre Bloodthorn",
+        "part": "Walkthrough",
+        "receives": [
+          "A Rolled Up Note"
+        ],
+        "say": "I am a neonate. I will make use of my pathetic cowardice.",
+        "text": "Talk to Davorre Bloodthorn and say you are a neonate",
+        "zone": "Paineel"
+      },
+      {
+        "gives": [
+          {
+            "item": "A Rolled Up Note"
+          }
+        ],
+        "kind": "give",
+        "note": "You'll find him in The Abbatoir, Paineel's Necromancer guild",
+        "npc": "Auhrik Siet`ka",
+        "part": "Walkthrough",
+        "receives": [
+          "Small Sealable Bag"
+        ],
+        "text": "Give the note to Auhrik Siet`ka",
+        "zone": "Paineel"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Bat Wing"
+          },
+          {
+            "item": "Rat Ears"
+          },
+          {
+            "item": "Snake Egg"
+          },
+          {
+            "item": "Fire Beetle Eye"
+          }
+        ],
+        "note": "all of which are obtainable from creatures found in the Paineel newbie yard",
+        "part": "Walkthrough",
+        "text": "Gather a Bat Wing, Rat Ears, Snake Egg and Fire Beetle Eye",
+        "warn": "Snake eggs spoil.",
+        "zone": "Paineel"
+      },
+      {
+        "gives": [
+          {
+            "item": "Bat Wing"
+          },
+          {
+            "item": "Rat Ears"
+          },
+          {
+            "item": "Snake Egg"
+          },
+          {
+            "item": "Fire Beetle Eye"
+          },
+          {
+            "item": "Small Sealable Bag"
+          }
+        ],
+        "kind": "craft",
+        "note": "make sure it's sealed before you return it to me",
+        "part": "Walkthrough",
+        "receives": [
+          "Small Sealed Bag"
+        ],
+        "text": "Combine the four items in the Small Sealable Bag",
+        "zone": "Paineel"
+      },
+      {
+        "gives": [
+          {
+            "item": "Small Sealed Bag"
+          }
+        ],
+        "kind": "give",
+        "note": "You receive 8 copper pieces.",
+        "npc": "Auhrik Siet`ka",
+        "part": "Walkthrough",
+        "text": "Return the Small Sealed Bag to Auhrik Siet`ka",
+        "zone": "Paineel"
+      }
+    ],
+    "wikiFix": "State the minimum faction as a standing with a named faction."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "b8a084b374e1",
+  "signals": [
+    "uncoveredHandIn",
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "State the minimum faction as a standing with a named faction."
+}

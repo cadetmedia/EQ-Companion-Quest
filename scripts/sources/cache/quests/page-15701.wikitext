@@ -1,0 +1,56 @@
+{{Kunark Era}}
+[[File:npc_trooper_vaurk.png|thumb|Trooper Vaurk]]
+{| class="questTopTable"
+! ''' Start Zone: '''
+| [[Lake of Ill Omen]]
+|-
+! ''' Quest Giver: '''
+| [[Trooper Vaurk]]
+|-
+! ''' Minimum Level: '''
+| None?
+|-
+! ''' Classes: '''
+| All
+|-
+! ''' Related Zones: '''
+| 
+|-
+! ''' Related NPCs: '''
+| [[a lead explorer]], [[an explorer]]
+|}
+
+== Reward ==
+
+* Faction
+
+== Walkthrough ==
+
+Speak with Trooper Vaurk in the Lake of Ill Omen, about halfway bewteen Cabilis and the lake shore, at loc 4575.60, -3095.45.
+
+You say, 'Hail, Trooper Vaurk'
+
+: Trooper Vaurk says 'Have you been sent by the War Baron to [assist]?  The elvish explorers draw closer. '
+
+You say, 'I am here to assist'
+
+: Trooper Vaurk says 'That is good, I will stay here to halt any advances.  Head out near the lake and destroy the trespassers on our land!  Bring me four of their knives that they carry for survival.  Prove your allegiance to the Legion of Cabilis. '
+
+To the southwest, near the lake shore is a large yellow tower. It is occupied with 6 [[an explorer|explorers]] and [[a lead explorer]].
+
+The explorers are around level 18-19 and the lead explorer is a level 21 paladin.
+
+'''The explorers drop the occasional [[Explorer Survival Knife]] (stackable). Give the knives to Trooper Vaurk:'''
+
+: Trooper Vaurk says 'Great work, the Legion of Cabilis will not soon forget your dedication.  The trespassers shall all be dealt with. '
+<div class="facblock">
+* Your faction standing with [[Legion of Cabilis]] has been adjusted by 100.
+* Your faction standing with [[Cabilis Residents]] has been adjusted by 25.
+* Your faction standing with [[Scaled Mystics]] has been adjusted by 25.
+* Your faction standing with [[Crusaders Of Greenmist]] has been adjusted by 25.
+* Your faction standing with [[Swift Tails]] has been adjusted by 25.
+</div>
+{{YouGainExperience}}
+
+[[Category:Quests]]
+[[Category:Lake of Ill Omen]]

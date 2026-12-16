@@ -1,0 +1,593 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "The page says 'I will deliver the note.' is what yields the Note to Taldrik (after 'What about my next task?'), and the Holy Cask comes on 'What specific kind of cask?'; the Taldrik drink hand-in is optional per the Notes; the Keg is also handed in.",
+  "override": {
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Enraged Goblin Beads"
+      },
+      {
+        "item": "Freeport Stout"
+      },
+      {
+        "item": "Elven Wine"
+      },
+      {
+        "item": "Dwarven Ale"
+      },
+      {
+        "item": "Note to Taldrik"
+      },
+      {
+        "item": "Keg of Brells Blessed Stout"
+      },
+      {
+        "item": "Rat Sandwich"
+      },
+      {
+        "item": "Initiate Symbol of Brell Serilis"
+      }
+    ],
+    "steps": [
+      {
+        "id": "040cae87",
+        "kind": "talk",
+        "npc": "Bronlor Lightblade",
+        "order": 0,
+        "part": "Initiate Symbol of Brell Serilis",
+        "say": "Hail",
+        "text": "Hail Bronlor Lightblade",
+        "zone": "Kaladim"
+      },
+      {
+        "id": "b5635e58",
+        "kind": "kill",
+        "note": "at -300, +1100: a cove between the goblin warrior camp and the yellow skeleton tower",
+        "npc": "an enraged goblin",
+        "order": 1,
+        "part": "Initiate Symbol of Brell Serilis",
+        "receives": [
+          "Enraged Goblin Beads"
+        ],
+        "text": "Kill the enraged goblins",
+        "zone": "Butcherblock Mountains"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Clerics of Underfoot",
+            "up": true
+          },
+          {
+            "faction": "Kazon Stormhammer",
+            "up": true
+          },
+          {
+            "faction": "Miners Guild 249",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "count": 4,
+            "item": "Enraged Goblin Beads"
+          }
+        ],
+        "id": "efd17aee",
+        "kind": "give",
+        "npc": "Bronlor Lightblade",
+        "order": 2,
+        "receives": [
+          "Initiate Symbol of Brell Serilis"
+        ],
+        "text": "Give 4x Enraged Goblin Beads to Bronlor Lightblade",
+        "zone": "Kaladim"
+      },
+      {
+        "id": "6c219668",
+        "kind": "talk",
+        "npc": "Bronlor Lightblade",
+        "order": 3,
+        "part": "Disciple Symbol of Brell Serilis",
+        "say": "What about my next task?",
+        "text": "Ask Bronlor Lightblade for your next task",
+        "zone": "Kaladim"
+      },
+      {
+        "id": "b980a088",
+        "kind": "talk",
+        "npc": "Bronlor Lightblade",
+        "order": 4,
+        "receives": [
+          "Note to Taldrik"
+        ],
+        "say": "I will deliver the note.",
+        "text": "Say \"I will deliver the note.\" to Bronlor Lightblade",
+        "zone": "Kaladim"
+      },
+      {
+        "id": "0d534d30",
+        "kind": "buy",
+        "note": "at Seafarer's Roost",
+        "npc": "Gregor Nasin",
+        "order": 5,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Elven Wine",
+          "Dwarven ale"
+        ],
+        "text": "Buy Elven Wine and Dwarven ale",
+        "zone": "Freeport"
+      },
+      {
+        "id": "6042dfed",
+        "kind": "buy",
+        "note": "at Grub n Grog Tavern",
+        "npc": "Jaleel Hoglomp",
+        "order": 6,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Freeport stout"
+        ],
+        "text": "Buy Freeport stout",
+        "zone": "Freeport"
+      },
+      {
+        "id": "65df4cd2",
+        "kind": "travel",
+        "note": "Taldrik is in the very southwest part of the zone (-1788, 1346)",
+        "order": 7,
+        "part": "Disciple Symbol of Brell Serilis",
+        "role": "action",
+        "text": "Travel to the Oasis of Marr",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "id": "0ef9eec5",
+        "kind": "talk",
+        "npc": "Taldrik Stumpystout",
+        "order": 8,
+        "part": "Disciple Symbol of Brell Serilis",
+        "say": "Hail",
+        "text": "Hail Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "gives": [
+          {
+            "item": "Freeport Stout"
+          },
+          {
+            "item": "Elven Wine"
+          },
+          {
+            "item": "Dwarven Ale"
+          },
+          {
+            "item": "Note to Taldrik"
+          }
+        ],
+        "id": "a7d8abb5",
+        "kind": "give",
+        "npc": "Taldrik Stumpystout",
+        "optional": true,
+        "order": 9,
+        "text": "Give Freeport Stout, Elven Wine, Dwarven Ale, Note to Taldrik to Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "id": "b540ffb0",
+        "kind": "talk",
+        "npc": "Taldrik Stumpystout",
+        "order": 10,
+        "part": "Disciple Symbol of Brell Serilis",
+        "say": "I will seek out the components.",
+        "text": "Say \"I will seek out the components.\" to Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "id": "cda260a8",
+        "kind": "talk",
+        "npc": "Taldrik Stumpystout",
+        "order": 11,
+        "receives": [
+          "Holy Cask"
+        ],
+        "say": "What specific kind of cask?",
+        "text": "Say \"What specific kind of cask?\" to Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "id": "bb5cec82",
+        "kind": "loot",
+        "note": "dropped from an undead barkeep and An Undead Brewer",
+        "order": 12,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Preserved hops"
+        ],
+        "text": "Get Preserved hops",
+        "zone": "Unrest"
+      },
+      {
+        "id": "a754331e",
+        "kind": "loot",
+        "npc": "Torklar Battlemaster",
+        "order": 13,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Battleworn canteen"
+        ],
+        "text": "Get Battleworn canteen",
+        "zone": "Unrest"
+      },
+      {
+        "id": "85227e2a",
+        "kind": "buy",
+        "npc": "Clomen Walker",
+        "order": 14,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Forest Barley"
+        ],
+        "text": "Buy Forest Barley",
+        "zone": "Kithicor Forest"
+      },
+      {
+        "id": "68b7258f",
+        "kind": "get",
+        "note": "from the Summon Drink spell",
+        "order": 15,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Summoned: Globe of Water"
+        ],
+        "text": "Get Summoned: Globe of Water"
+      },
+      {
+        "container": "Holy Cask",
+        "id": "0b79bde2",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Preserved hops"
+          },
+          {
+            "item": "Battleworn canteen"
+          },
+          {
+            "item": "Forest Barley"
+          },
+          {
+            "item": "Summoned: Globe of Water"
+          },
+          {
+            "item": "Holy Cask"
+          }
+        ],
+        "order": 16,
+        "receives": [
+          "Keg of Brells Blessed Stout"
+        ],
+        "text": "Make Keg of Brells Blessed Stout in Holy Cask"
+      },
+      {
+        "id": "10a263bd",
+        "kind": "craft",
+        "note": "Baking, Trivial: 26",
+        "order": 17,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Rat Sandwich"
+        ],
+        "text": "Craft a Rat Sandwich"
+      },
+      {
+        "gives": [
+          {
+            "item": "Keg of Brells Blessed Stout"
+          },
+          {
+            "item": "Rat Sandwich"
+          },
+          {
+            "item": "Initiate Symbol of Brell Serilis"
+          }
+        ],
+        "id": "069c40f8",
+        "kind": "give",
+        "npc": "Taldrik Stumpystout",
+        "order": 18,
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Disciple Symbol of Brell Serilis"
+        ],
+        "text": "Give Keg of Brells Blessed Stout, Rat Sandwich, Initiate Symbol of Brell Serilis to Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      }
+    ]
+  },
+  "page": "Brell Serilis Symbol Quests",
+  "pageRev": 130730,
+  "pageid": 15256,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 416,
+      "y": -88
+    },
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Enraged Goblin Beads"
+      },
+      {
+        "item": "Freeport Stout"
+      },
+      {
+        "item": "Elven Wine"
+      },
+      {
+        "item": "Dwarven Ale"
+      },
+      {
+        "item": "Note to Taldrik"
+      },
+      {
+        "item": "Keg of Brells Blessed Stout"
+      },
+      {
+        "item": "Rat Sandwich"
+      },
+      {
+        "item": "Initiate Symbol of Brell Serilis"
+      }
+    ],
+    "page": "Brell Serilis Symbol Quests",
+    "pageRev": 130730,
+    "prereqQuests": [],
+    "problems": [
+      "Freeport stout (buy lines) and Freeport Stout (turn-in line) differ in case; Dwarven ale and Dwarven Ale likewise.",
+      "The final turn-in line spells Initiate Symbol of Brell Serillis; every other line spells it Serilis.",
+      "The Holy Cask receipt follows the recipe talk with no action line of its own; read as received on that talk.",
+      "The Rat Sandwich has no source line, only the note (Baking, Trivial: 26).",
+      "The goblin paragraph keeps a struck-out spawn-timer sentence beside the current 15 minute respawn line."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "in a back room within the Kaladim Warrior's Guild Hall",
+        "npc": "Bronlor Lightblade",
+        "part": "Initiate Symbol of Brell Serilis",
+        "say": "Hail",
+        "text": "Hail Bronlor Lightblade",
+        "zone": "Kaladim"
+      },
+      {
+        "kind": "kill",
+        "note": "at -300, +1100: a cove between the goblin warrior camp and the yellow skeleton tower near the Crossroads region",
+        "npc": "an enraged goblin",
+        "part": "Initiate Symbol of Brell Serilis",
+        "receives": [
+          "Enraged Goblin Beads"
+        ],
+        "text": "Kill the enraged goblins",
+        "zone": "Butcherblock Mountains"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Clerics of Underfoot",
+            "up": true
+          },
+          {
+            "faction": "Kazon Stormhammer",
+            "up": true
+          },
+          {
+            "faction": "Miners Guild 249",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "count": 4,
+            "item": "Enraged Goblin Beads"
+          }
+        ],
+        "kind": "give",
+        "npc": "Bronlor Lightblade",
+        "part": "Initiate Symbol of Brell Serilis",
+        "receives": [
+          "Initiate Symbol of Brell Serilis"
+        ],
+        "text": "Hand 4 Enraged Goblin Beads to Bronlor Lightblade",
+        "zone": "Kaladim"
+      },
+      {
+        "kind": "talk",
+        "note": "after completing the Initiate Symbol of Brell quest",
+        "npc": "Bronlor Lightblade",
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Note to Taldrik"
+        ],
+        "say": "What about my next task?",
+        "text": "Ask Bronlor Lightblade for your next task",
+        "zone": "Kaladim"
+      },
+      {
+        "kind": "buy",
+        "needs": [
+          {
+            "item": "Elven Wine"
+          },
+          {
+            "item": "Dwarven ale"
+          }
+        ],
+        "note": "at Seafarer's Roost",
+        "npc": "Gregor Nasin",
+        "part": "Gather the following drinks, all of which can be purchased in East Freeport",
+        "text": "Buy Elven Wine and Dwarven ale",
+        "zone": "Freeport"
+      },
+      {
+        "kind": "buy",
+        "needs": [
+          {
+            "item": "Freeport stout"
+          }
+        ],
+        "note": "at Grub n Grog Tavern",
+        "npc": "Jaleel Hoglomp",
+        "part": "Gather the following drinks, all of which can be purchased in East Freeport",
+        "text": "Buy Freeport stout",
+        "zone": "Freeport"
+      },
+      {
+        "kind": "travel",
+        "note": "where Taldrik can be found in the very southwest part of the zone (-1788, 1346)",
+        "part": "Disciple Symbol of Brell Serilis",
+        "role": "action",
+        "text": "Travel to the Oasis of Marr",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "kind": "talk",
+        "npc": "Taldrik Stumpystout",
+        "part": "Disciple Symbol of Brell Serilis",
+        "say": "Hail",
+        "text": "Hail Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "gives": [
+          {
+            "item": "Freeport Stout"
+          },
+          {
+            "item": "Elven Wine"
+          },
+          {
+            "item": "Dwarven Ale"
+          },
+          {
+            "item": "Note to Taldrik"
+          }
+        ],
+        "kind": "give",
+        "npc": "Taldrik Stumpystout",
+        "part": "Disciple Symbol of Brell Serilis",
+        "text": "Give Freeport Stout, Elven Wine, Dwarven Ale, Note to Taldrik to Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "kind": "talk",
+        "npc": "Taldrik Stumpystout",
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Holy Cask"
+        ],
+        "text": "Ask Taldrik Stumpystout about the recipe components",
+        "zone": "Oasis of Marr"
+      },
+      {
+        "kind": "loot",
+        "note": "dropped from an undead barkeep and An Undead Brewer",
+        "part": "As instructed, procure the following:",
+        "receives": [
+          "Preserved hops"
+        ],
+        "text": "Get Preserved hops",
+        "zone": "Unrest"
+      },
+      {
+        "kind": "loot",
+        "npc": "Torklar Battlemaster",
+        "part": "As instructed, procure the following:",
+        "receives": [
+          "Battleworn canteen"
+        ],
+        "text": "Get Battleworn canteen",
+        "zone": "Unrest"
+      },
+      {
+        "kind": "buy",
+        "npc": "Clomen Walker",
+        "part": "As instructed, procure the following:",
+        "receives": [
+          "Forest Barley"
+        ],
+        "text": "Get Forest Barley",
+        "zone": "Kithicor Forest"
+      },
+      {
+        "kind": "get",
+        "note": "from the Summon Drink spell",
+        "part": "As instructed, procure the following:",
+        "receives": [
+          "Summoned: Globe of Water"
+        ],
+        "text": "Get Summoned: Globe of Water"
+      },
+      {
+        "kind": "craft",
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Keg of Brells Blessed Stout"
+        ],
+        "text": "Combine the above items in the Holy Cask"
+      },
+      {
+        "kind": "craft",
+        "note": "Baking, Trivial: 26",
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Rat Sandwich"
+        ],
+        "text": "Craft a Rat Sandwich"
+      },
+      {
+        "gives": [
+          {
+            "item": "Keg of Brells Blessed Stout"
+          },
+          {
+            "item": "Rat Sandwich"
+          },
+          {
+            "item": "Initiate Symbol of Brell Serilis"
+          }
+        ],
+        "kind": "give",
+        "npc": "Taldrik Stumpystout",
+        "part": "Disciple Symbol of Brell Serilis",
+        "receives": [
+          "Disciple Symbol of Brell Serilis"
+        ],
+        "text": "Give Keg of Brells Blessed Stout, Rat Sandwich, Initiate Symbol of Brell Serilis to Taldrik Stumpystout",
+        "zone": "Oasis of Marr"
+      }
+    ],
+    "wikiFix": "Use one casing for Freeport stout and Dwarven ale on every line, spell Serilis in the final turn-in line, and add a Checklist section for the Disciple quest with the Holy Cask receipt on its own line."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "dedd9e570ad5",
+  "signals": [
+    "stepsPartial"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section for each quest (Hail/talk, kill, give, buy, travel, loot, combine) and a Keg of Brells Blessed Stout hand-in line; use one casing for Freeport stout and Dwarven ale and spell Serilis in the final line."
+}

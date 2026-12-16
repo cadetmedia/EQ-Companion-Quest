@@ -1,0 +1,70 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Weligon Steelherder (\"Hail Weligon Steelherder\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Deepwater Paladin",
+  "pageRev": 31925,
+  "pageid": 15938,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -395,
+      "y": -1041
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Deepwater Paladin",
+    "pageRev": 31925,
+    "prereqQuests": [],
+    "problems": [
+      "The note names the guild master 'Welgon Steelherder', spelled differently from the giver 'Weligon Steelherder'.",
+      "The page says the guild tunic is used for Fisherman Convert but does not say whether this quest needs that one first."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Weligon Steelherder",
+        "part": "Walkthrough",
+        "say": "Hail, Weligon Steelherder",
+        "text": "Hail Weligon Steelherder",
+        "zone": "Erudin"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Deepwater Knights",
+            "up": true
+          },
+          {
+            "faction": "High Council of Erudin",
+            "up": true
+          },
+          {
+            "faction": "Heretics",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Weligon Steelherder",
+        "part": "Walkthrough",
+        "text": "Hand Weligon Steelherder a tattered note",
+        "zone": "Erudin"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "8d4265f06203",
+  "verdict": "agrees"
+}

@@ -1,0 +1,298 @@
+{
+  "by": "owner",
+  "note": "The forge combines need the Soulforge Hammer (and the Fading/Crystallized item), so the hammer is a tool the later hand-ins follow from (owner 2026-12-11).",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Apprehensive",
+        "text": "Apprehensive is high enough for both hand-ins needed to acquire the soulforge hammer"
+      }
+    ],
+    "handIns": [
+      {
+        "item": "Large Brick of High Quality Ore"
+      },
+      {
+        "item": "Oak Shaft"
+      },
+      {
+        "item": "Kejekan Smithy Hammer"
+      },
+      {
+        "item": "Kejek Spirit Powder"
+      },
+      {
+        "item": "Soul Orb"
+      },
+      {
+        "item": "Fading Soul Orb"
+      }
+    ],
+    "prereqQuests": [
+      "Spirit Powder"
+    ],
+    "steps": [
+      {
+        "id": "4194dbf2",
+        "kind": "other",
+        "order": 0,
+        "part": "WARNING",
+        "role": "advice",
+        "text": "Tower of Frozen Shadow is in Velious and is not accessible in EQ Legends"
+      },
+      {
+        "id": "13222d3e",
+        "kind": "travel",
+        "npc": "Saemey Wirewhisker",
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Travel to Kejek Village in Stonebrunt Mountains through the Warrens (not Steamfont Mountains) and find Saemey Wirewhisker",
+        "zone": "Stonebrunt Mountains"
+      },
+      {
+        "id": "3053a416",
+        "kind": "talk",
+        "npc": "Emylie Steelclaws",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Approach Emylie Steelclaws in the same fort",
+        "zone": "Stonebrunt Mountains"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Kejek Village",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Peace Keepers",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Large Brick of High Quality Ore"
+          },
+          {
+            "item": "Oak Shaft"
+          }
+        ],
+        "id": "1b77237f",
+        "kind": "give",
+        "npc": "Emylie Steelclaws",
+        "order": 3,
+        "receives": [
+          "Kejekan Smithy Hammer"
+        ],
+        "text": "Give Large Brick of High Quality Ore, Oak Shaft to Emylie Steelclaws",
+        "zone": "Stonebrunt Mountains"
+      },
+      {
+        "id": "7144ab35",
+        "kind": "talk",
+        "npc": "Giang Yin",
+        "order": 4,
+        "part": "Walkthrough",
+        "text": "Find Giang Yin, a giant panda, in Stonebrunt Mountains and say Hail",
+        "warn": "he is possibly contentested and killed on sight by incentivized players",
+        "zone": "Stonebrunt Mountains"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Kejek Village",
+            "up": true
+          },
+          {
+            "faction": "Peace Keepers",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Kejekan Smithy Hammer"
+          }
+        ],
+        "id": "cf91c9d6",
+        "kind": "give",
+        "npc": "Giang Yin",
+        "order": 5,
+        "part": "Walkthrough",
+        "receives": [
+          "Soulforge Hammer"
+        ],
+        "text": "Give Giang Yin the Kejekan Smithy Hammer",
+        "warn": "Do not trust that any of avatars can be used: Prowler and Ghostback ate the hammer; Giang Yin does work"
+      },
+      {
+        "id": "d4f70cbf",
+        "kind": "other",
+        "order": 6,
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "The next steps need drops from Velious, so they cannot be completed in EQ Legends"
+      },
+      {
+        "id": "96a5e36d",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Soulforge Hammer"
+          }
+        ],
+        "order": 7,
+        "part": "Walkthrough",
+        "text": "Place the Soulforge Hammer and one Crystallized or Fading Shadow item into the forge in Kejek Village and combine (trivial 15, no-fail; the hammer returns)",
+        "zone": "Stonebrunt Mountains"
+      },
+      {
+        "id": "3559e081",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Soulforge Hammer"
+          },
+          {
+            "item": "Fading Shadow Weapon"
+          }
+        ],
+        "order": 8,
+        "part": "Walkthrough",
+        "receives": [
+          "Purified Weapons",
+          "Fading Soul Orb"
+        ],
+        "text": "A Fading Shadow weapon combined gives a Purified weapon and a Fading Soul Orb"
+      },
+      {
+        "id": "4e71a1f3",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Soulforge Hammer"
+          }
+        ],
+        "order": 9,
+        "part": "Walkthrough",
+        "receives": [
+          "Purified Crystal Weapons",
+          "Soul Orb"
+        ],
+        "text": "A Crystallized Shadow weapon combined gives a Purified Crystal weapon and a Soul Orb"
+      },
+      {
+        "id": "79daeb5c",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Soulforge Hammer"
+          },
+          {
+            "item": "Crystallized Shadow Armor"
+          }
+        ],
+        "order": 10,
+        "part": "Walkthrough",
+        "receives": [
+          "Purified Spirit Armor",
+          "Soul Orb"
+        ],
+        "text": "A Crystallized Shadow armor piece combined gives a Purified Spirit armor piece and a Soul Orb"
+      },
+      {
+        "id": "1a814750",
+        "kind": "other",
+        "order": 11,
+        "part": "Walkthrough",
+        "text": "The page says the quest may be broken here; you could stop and keep purifying with the Soulforge Hammer"
+      },
+      {
+        "id": "e5f3e1e3",
+        "kind": "other",
+        "order": 12,
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "Complete the Spirit Powder quest before the next step"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Kejek Village",
+            "up": true
+          },
+          {
+            "faction": "Peace Keepers",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Kejek Spirit Powder"
+          },
+          {
+            "item": "Soul Orb"
+          }
+        ],
+        "id": "42fe7d36",
+        "kind": "give",
+        "npc": "Saemey Wirewhisker",
+        "order": 13,
+        "receives": [
+          "Shattered Soul Orb"
+        ],
+        "text": "Give Kejek Spirit Powder, Soul Orb to Saemey Wirewhisker",
+        "zone": "Stonebrunt Mountains"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Kejek Village",
+            "up": true
+          },
+          {
+            "faction": "Peace Keepers",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Kejek Spirit Powder"
+          },
+          {
+            "item": "Fading Soul Orb"
+          }
+        ],
+        "id": "7c19f17e",
+        "kind": "give",
+        "npc": "Mrowro Wirewhisker",
+        "order": 14,
+        "part": "Walkthrough",
+        "receives": [
+          "Shattered Fading Soul Orb"
+        ],
+        "text": "Give one Kejek Spirit Powder and a Fading Soul Orb to Mrowro Wirewhisker",
+        "zone": "Stonebrunt Mountains"
+      }
+    ]
+  },
+  "page": "Spirit Aid",
+  "pageRev": 166374,
+  "pageid": 15493,
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "6b4964f6486f",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"Fading Shadow Weapon\": not in our data",
+      "item \"Purified Weapons\": not in our data",
+      "item \"Purified Crystal Weapons\": not in our data",
+      "item \"Crystallized Shadow Armor\": not in our data",
+      "item \"Purified Spirit Armor\": not in our data"
+    ]
+  },
+  "verdict": "override"
+}

@@ -1,0 +1,67 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Konious Eranon (\"Hail Konious Eranon\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Dismal Rage Enchanter",
+  "pageRev": 31989,
+  "pageid": 15970,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -261,
+      "y": -26
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Dismal Rage Enchanter",
+    "pageRev": 31989,
+    "prereqQuests": [],
+    "problems": [],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Konious Eranon",
+        "part": "Walkthrough",
+        "say": "Hail, Konious Eranon",
+        "text": "Hail Konious Eranon",
+        "zone": "East Freeport"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Dismal Rage",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": false
+          },
+          {
+            "faction": "Opal Dark Briar",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Konious Eranon",
+        "part": "Walkthrough",
+        "text": "Hand Konious Eranon a tattered note",
+        "zone": "East Freeport"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "20db0cf266f0",
+  "verdict": "agrees"
+}

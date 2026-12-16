@@ -1,0 +1,78 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "page": "Going Postal (Kaladim to Kelethin)",
+  "pageRev": 31787,
+  "pageid": 15869,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 223,
+      "y": 105
+    },
+    "handIns": [
+      {
+        "item": "A Bardic Letter (Kelethin)"
+      }
+    ],
+    "page": "Going Postal (Kaladim to Kelethin)",
+    "pageRev": 31787,
+    "prereqQuests": [],
+    "problems": [
+      "The dialogue line names the giver 'Kilem Oresinger'; the infobox and the rest of the page say 'Kilam Oresinger'."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Kilam Oresinger",
+        "part": "Walkthrough",
+        "receives": [
+          "A Bardic Letter (Kelethin)"
+        ],
+        "say": "I will deliver mail to Kelethin",
+        "text": "Ask Kilam Oresinger to deliver mail to Kelethin; receive A Bardic Letter (Kelethin)",
+        "zone": "Kaladim"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "A Bardic Letter (Kelethin)"
+          }
+        ],
+        "kind": "give",
+        "npc": "Jakum Webdancer",
+        "part": "Walkthrough",
+        "text": "Hand A Bardic Letter (Kelethin) to Jakum Webdancer in Kelethin",
+        "zone": "Greater Faydark"
+      }
+    ],
+    "wikiFix": "Correct the 'Kilem' spelling in Kilam Oresinger's dialogue line so it matches the infobox name."
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "e155e0b23b23",
+  "verdict": "agrees"
+}

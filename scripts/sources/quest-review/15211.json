@@ -1,0 +1,111 @@
+{
+  "by": "ai",
+  "minor": [
+    "the giver position: giver at 173.41, -650.93 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Red Wine to Lady Shae",
+  "pageRev": 155095,
+  "pageid": 15211,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -650.93,
+      "y": 173.41
+    },
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Red Wine"
+      },
+      {
+        "item": "White Wine"
+      }
+    ],
+    "page": "Red Wine to Lady Shae",
+    "pageRev": 155095,
+    "prereqQuests": [],
+    "problems": [
+      "No step says where to get the Red Wine or the White Wine.",
+      "The dialogue says the lady in room two gets mail from a dark elf, held by the innkeeper; that mail is not named as a step.",
+      "Lady Shae wanders to different rooms, so the position given may not hold."
+    ],
+    "steps": [
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Indigo Brotherhood",
+            "up": false
+          },
+          {
+            "amount": 5,
+            "faction": "Merchants of Felwithe",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Kelethin Merchants",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "count": 4,
+            "item": "Red Wine"
+          }
+        ],
+        "kind": "give",
+        "npc": "Lady Shae",
+        "part": "Walkthrough",
+        "text": "Give 4 Red Wine to Lady Shae",
+        "zone": "Freeport"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Indigo Brotherhood",
+            "up": false
+          },
+          {
+            "amount": 5,
+            "faction": "Merchants of Felwithe",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Kelethin Merchants",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "White Wine"
+          }
+        ],
+        "kind": "give",
+        "npc": "Lady Shae",
+        "part": "Walkthrough",
+        "text": "Give 1 White Wine to Lady Shae",
+        "zone": "Freeport"
+      }
+    ],
+    "wikiFix": "Add a Checklist section that names where to get Red Wine and White Wine, and a line for the room two mail."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "620277bc4b9c",
+  "verdict": "agrees"
+}

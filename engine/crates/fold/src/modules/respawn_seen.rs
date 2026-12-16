@@ -1,0 +1,102 @@
+//! Which log lines say a watched mob is ALIVE — what `respawn.rs mark_seen` is fed (owner ruling
+//! 2026-10-11: any true sign the mob is back up ends the respawn gap and lights the row).
+//!
+//! A typed family names the mob in a field, and the field is the whole name. A line the parser did
+//! not claim (`unknown`) is read for the two speech shapes that also bound the name exactly:
+//! `<mob> says, '…'` and `… 'Hail, <mob>'`. The other unclaimed emotes ("X staggers.", "X is
+//! leapt upon.") are NOT read: a name can only be cut out of free text by a prefix match, and a
+//! watched `a ghoul` would then claim every `a ghoul savant` line. They cost nothing: the owner's
+//! log shows the first sign of life is a cast or a swing in every cycle, and the emotes follow.
+//! NPC targeting is never printed (`Targeted (NPC)` does not occur in that log).
+
+use crate::event::{Event, Kind};
+use crate::message_overlay::message_text_of;
+use crate::modules::gaps_speaker::is_speaker_name;
+
+/// At most two names per line, padded with `None`, which `mark_seen` ignores — so a line's names
+/// cost no allocation (the module reads every line of the log).
+type Names<'e> = [Option<&'e str>; 2];
+
+/// The names an event states as alive, and which family stated them. The groups ARE the
+/// `RespawnSeenVia` values, so the factoring and the vocabulary agree.
+pub fn seen_names_of<'e>(ev: &'e Event<'_>) -> Option<(Names<'e>, &'static str)> {
+    if let Some(names) = combat_names(ev) {
+        return Some((names, "combat"));
+    }
+    if let Some(names) = spell_names(ev) {
+        return Some((names, "spell"));
+    }
+    match ev.kind_of() {
+        Kind::Consider => Some(([ev.str("mob"), None], "consider")),
+        // A mez / root / charm landed on it, broke on it, or wore off it.
+        Kind::Cc | Kind::CcWake | Kind::Charm | Kind::Uncharm => {
+            Some(([ev.str("mob"), None], "hold"))
+        }
+        Kind::PetSay => Some(([ev.str("name"), None], "say")),
+        Kind::Unknown => speech_names(message_text_of(ev.raw())).map(|names| (names, "say")),
+        _ => None,
+    }
+}
+
+fn combat_names<'e>(ev: &'e Event<'_>) -> Option<Names<'e>> {
+    match ev.kind_of() {
+        // Somebody swung at it, or it swung at somebody. `attacker` is null on caster-less DoT lines.
+        Kind::Damage | Kind::Miss => Some([ev.str("attacker"), ev.str("target")]),
+        Kind::Heal => Some([ev.str("healer"), ev.str("target")]),
+        // Its blow was absorbed.
+        Kind::Mitigation => Some([ev.str("source"), None]),
+        // What it killed is a corpse; the killer is not.
+        Kind::Death | Kind::PlayerDeath => Some([ev.str("killer"), None]),
+        _ => None,
+    }
+}
+
+fn spell_names<'e>(ev: &'e Event<'_>) -> Option<Names<'e>> {
+    match ev.kind_of() {
+        // A spell named it — as a resister, as a caster, or as the thing something landed on.
+        Kind::Resist => Some([ev.str("caster"), ev.str("target")]),
+        Kind::OtherCastBegin => Some([ev.str("caster"), None]),
+        Kind::BuffApply | Kind::PoisonProc => Some([ev.str("target"), None]),
+        // `<Name> feels/looks/seems …`; the subject is `self` for the player's own.
+        Kind::SpellEmote => Some([ev.str("subject").filter(|s| *s != "self"), None]),
+        _ => None,
+    }
+}
+
+/// The speaker of `<name> says, '…'` and the name hailed in `… 'Hail, <name>'`, either absent.
+/// `You say, '…'` has no speaker worth a clock, and only the hail is read off it.
+fn speech_names(text: &str) -> Option<Names<'_>> {
+    let (speaker, said) = match text.strip_prefix("You say, '") {
+        Some(said) => (None, said),
+        None => {
+            let i = text.find(" says, '")?;
+            // a name only (`gaps_speaker::is_speaker_name`): an emote run into a say names no one
+            let speaker = Some(&text[..i]).filter(|s| is_speaker_name(s));
+            (speaker, &text[i + " says, '".len()..])
+        }
+    };
+    let said = said.strip_suffix('\'').unwrap_or(said);
+    Some([speaker, said.strip_prefix("Hail, ")])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::speech_names;
+
+    #[test]
+    fn speech_names_cut_the_speaker_and_the_hailed_name_exactly() {
+        assert_eq!(
+            speech_names("Hoptor Thaggelum says, 'You will die.'"),
+            Some([Some("Hoptor Thaggelum"), None])
+        );
+        assert_eq!(
+            speech_names("You say, 'Hail, Hoptor Thaggelum'"),
+            Some([None, Some("Hoptor Thaggelum")])
+        );
+        assert_eq!(
+            speech_names("Revilus says, 'Hail, a reanimated hand'"),
+            Some([Some("Revilus"), Some("a reanimated hand")])
+        );
+        assert_eq!(speech_names("Hoptor Thaggelum staggers."), None);
+    }
+}

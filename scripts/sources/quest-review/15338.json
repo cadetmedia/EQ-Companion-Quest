@@ -1,0 +1,87 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Tibrinn Ember (\"Ask Tibrinn Ember about the conflict\")",
+    "where a handed item comes from: a step the rules lack: kill Grazhak the Berserker [Mithril Plated Girth] (\"Kill Grazhak the Berserker for his Mithril Plated Girth\")",
+    "where a handed item comes from: a step the rules lack: kill King Xorbb [Slime Crystal Staff] (\"Kill King Xorbb for his Slime Crystal Staff\")",
+    "a reward on a step: step \"Give Mithril Plated Girth, Slime Crystal Staff to \": receives Sap Sheen Staff the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Tibrinn's Quest",
+  "pageRev": 30725,
+  "pageid": 15338,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Mithril Plated Girth"
+      },
+      {
+        "item": "Slime Crystal Staff"
+      }
+    ],
+    "page": "Tibrinn's Quest",
+    "pageRev": 30725,
+    "prereqQuests": [],
+    "problems": [
+      "Grazhak is written 'Berserker' in the turn-in line and 'Berzerker' in the dialogue and the related NPCs.",
+      "The page gives no zone for the Grazhak or King Xorbb kills; Beholder's Maze is only a related zone.",
+      "The receipt line 'You receive' has no item name; the Sap Sheen Staff is named only in Tibrinn's speech."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Tibrinn Ember",
+        "part": "Walkthrough",
+        "say": "what conflict",
+        "text": "Ask Tibrinn Ember about the conflict",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "kind": "kill",
+        "npc": "Grazhak the Berserker",
+        "part": "Walkthrough",
+        "receives": [
+          "Mithril Plated Girth"
+        ],
+        "text": "Kill Grazhak the Berserker for his Mithril Plated Girth"
+      },
+      {
+        "kind": "kill",
+        "npc": "King Xorbb",
+        "part": "Walkthrough",
+        "receives": [
+          "Slime Crystal Staff"
+        ],
+        "text": "Kill King Xorbb for his Slime Crystal Staff"
+      },
+      {
+        "gives": [
+          {
+            "item": "Mithril Plated Girth"
+          },
+          {
+            "item": "Slime Crystal Staff"
+          }
+        ],
+        "kind": "give",
+        "npc": "Tibrinn Ember",
+        "part": "Walkthrough",
+        "receives": [
+          "Sap Sheen Staff"
+        ],
+        "text": "Give the Mithril Plated Girth and Slime Crystal Staff to Tibrinn Ember",
+        "zone": "Rathe Mountains"
+      }
+    ],
+    "wikiFix": "Name the Sap Sheen Staff in the 'You receive' line, give the kill zones, and use one spelling for Grazhak."
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "218df57a1335",
+  "signals": [
+    "walkthroughNoSteps"
+  ],
+  "verdict": "agrees"
+}

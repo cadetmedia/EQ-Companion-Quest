@@ -1,0 +1,243 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The Required Faction line names no faction, so the Amiable requirement is not tied to one.",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Amiable or better on all steps."
+      }
+    ],
+    "handIns": [
+      {
+        "item": "Human Head"
+      }
+    ],
+    "steps": [
+      {
+        "id": "4b173e90",
+        "kind": "talk",
+        "npc": "Tani N`Mar",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "I am new to the Hall. I am ready to venture to Freeport.",
+        "text": "Talk to Tani N`Mar and say you are new to the Hall",
+        "zone": "Neriak Third Gate"
+      },
+      {
+        "id": "3817d066",
+        "kind": "travel",
+        "order": 1,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Find a way to the port of Freeport",
+        "zone": "East Freeport"
+      },
+      {
+        "id": "44185fc8",
+        "kind": "talk",
+        "note": "around the corner from the Seafarer's Roost on the south side of the East Freeport harbor, between 9 PM and 5 AM.",
+        "npc": "Giz Dinree",
+        "order": 2,
+        "part": "Walkthrough",
+        "say": "Tani sent me. I was sent by Tani.",
+        "text": "Find Giz Dinree and say you were sent by Tani",
+        "zone": "East Freeport"
+      },
+      {
+        "id": "00e50ca4",
+        "kind": "kill",
+        "note": "spawns at 9pm in front of the bar on the second floor of the Seafarer's Roost",
+        "npc": "Lyda Nasin",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "Human Head"
+        ],
+        "text": "Kill Lyda Nasin",
+        "warn": "there is a high level Ogre right inside during the day that is KOS to Dark Elves",
+        "zone": "East Freeport"
+      },
+      {
+        "id": "d0041c09",
+        "kind": "travel",
+        "order": 4,
+        "part": "Walkthrough",
+        "text": "Take the Human Head to Neriak Third Gate",
+        "zone": "Neriak Third Gate"
+      },
+      {
+        "factions": [
+          {
+            "amount": 20,
+            "faction": "Ebon Mask",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Guards of Qeynos",
+            "up": false
+          },
+          {
+            "amount": -5,
+            "faction": "Wolves of the North",
+            "up": false
+          },
+          {
+            "amount": -2,
+            "faction": "Guardians of the Vale",
+            "up": false
+          },
+          {
+            "amount": -5,
+            "faction": "Carson McCabe",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Human Head"
+          }
+        ],
+        "id": "566f463b",
+        "kind": "give",
+        "note": "You receive the Cinctured Whip and 7-10 silver.",
+        "npc": "Tani N`Mar",
+        "order": 5,
+        "part": "Walkthrough",
+        "receives": [
+          "Cinctured Whip"
+        ],
+        "text": "Hand the Human Head to Tani N`Mar",
+        "zone": "Neriak Third Gate"
+      }
+    ]
+  },
+  "page": "Death of Lyda Nasin",
+  "pageRev": 174581,
+  "pageid": 15482,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Amiable or better on all steps."
+      }
+    ],
+    "handIns": [
+      {
+        "item": "Human Head"
+      }
+    ],
+    "page": "Death of Lyda Nasin",
+    "pageRev": 174581,
+    "prereqQuests": [],
+    "problems": [
+      "The Required Faction line names no faction, so the Amiable requirement is not tied to one."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Tani N`Mar",
+        "part": "Walkthrough",
+        "say": "I am new to the Hall. I am ready to venture to Freeport.",
+        "text": "Talk to Tani N`Mar and say you are new to the Hall",
+        "zone": "Neriak Third Gate"
+      },
+      {
+        "kind": "travel",
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Find a way to the port of Freeport",
+        "zone": "East Freeport"
+      },
+      {
+        "kind": "talk",
+        "note": "around the corner from the Seafarer's Roost on the south side of the East Freeport harbor, between 9 PM and 5 AM.",
+        "npc": "Giz Dinree",
+        "part": "Walkthrough",
+        "say": "Tani sent me. I was sent by Tani.",
+        "text": "Find Giz Dinree and say you were sent by Tani",
+        "zone": "East Freeport"
+      },
+      {
+        "kind": "kill",
+        "note": "spawns at 9pm in front of the bar on the second floor of the Seafarer's Roost",
+        "npc": "Lyda Nasin",
+        "part": "Walkthrough",
+        "receives": [
+          "Human Head"
+        ],
+        "text": "Kill Lyda Nasin",
+        "warn": "there is a high level Ogre right inside during the day that is KOS to Dark Elves",
+        "zone": "East Freeport"
+      },
+      {
+        "kind": "travel",
+        "part": "Walkthrough",
+        "text": "Take the Human Head to Neriak Third Gate",
+        "zone": "Neriak Third Gate"
+      },
+      {
+        "factions": [
+          {
+            "amount": 20,
+            "faction": "Ebon Mask",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Guards of Qeynos",
+            "up": false
+          },
+          {
+            "amount": -5,
+            "faction": "Wolves of the North",
+            "up": false
+          },
+          {
+            "amount": -2,
+            "faction": "Guardians of the Vale",
+            "up": false
+          },
+          {
+            "amount": -5,
+            "faction": "Carson McCabe",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Human Head"
+          }
+        ],
+        "kind": "give",
+        "note": "You receive the Cinctured Whip and 7-10 silver.",
+        "npc": "Tani N`Mar",
+        "part": "Walkthrough",
+        "receives": [
+          "Cinctured Whip"
+        ],
+        "text": "Hand the Human Head to Tani N`Mar",
+        "zone": "Neriak Third Gate"
+      }
+    ]
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "c4ec5d6c9238",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section ({{CheckboxList}}): one line per step, each naming its NPC and the items handed over (\"Give [[Item]] to [[NPC]]\")."
+}

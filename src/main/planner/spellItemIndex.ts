@@ -1,0 +1,123 @@
+// planner/spellItemIndex.ts — THE DONOR INDEX, INVERTED: which items carry this spell.
+//
+// ============================================================================
+// ONE CORPUS, ASKED THE OTHER WAY ROUND
+// ============================================================================
+// `effectIndex.ts` builds one row per (item, effect) because the Exaltation Board asks "what is on
+// this sword". The spell page asks the opposite question - "what grants Spirit of Wolf" - and it is
+// the same rows read from the other end. So this file is a GROUP BY, not a second index: no new
+// scrape, no second parse of the item corpus, and nothing here decides what an effect IS.
+//
+// ============================================================================
+// THE JOIN KEY, AND WHY IT KEEPS THE RANK
+// ============================================================================
+// An item's effect name is a SPELL name (`Improved Healing III`, `Nullify Undead`), and the join is
+// the exact, rank-PRESERVING, case-folded one `effectIndex.ts buildSpellFacts` already makes in the
+// other direction. Rank-preserving is the load-bearing half:
+//
+//   * `Bind Sight` and `Bind Sight II` are different spells with different pages, and folding the
+//     numeral away would make every item carrying either one answer for both.
+//   * The focus families are ranked BY NAME - `Improved Damage I / II / III` - so a rank-stripped
+//     key would tell a player his tier-I mask carries the tier-III effect.
+//
+// It is deliberately NOT `spellCanonKey` (which strips the numeral) for exactly that reason, and
+// deliberately not a fuzzy match for law 12's: a cross-source name gap is knowledge, never a
+// closest-match.
+//
+// ============================================================================
+// BUILT ONCE, LAZILY, AND SHARED
+// ============================================================================
+// The donor list is ~1,500 rows and the map is built the first time a spell page asks for one. A
+// page that nobody opens costs nothing; the ninetieth costs nothing either. `plannerIndex()` in the
+// IPC layer owns the donor rows and hands them in, so this file imports no corpus of its own and
+// `tests/spellItemIndex.test.mts` drives it with hand-authored rows.
+
+import type { PlannerDonor, SocketType } from '../../shared/planner/types'
+import type { SpellItemGroup, SpellItemSource } from '../../shared/spellDetail'
+
+/** spell name, folded → the items carrying it. */
+export type SpellItemIndex = ReadonlyMap<string, readonly SpellItemSource[]>
+
+/**
+ * The join key: case-folded and whitespace-collapsed, RANK INTACT.
+ *
+ * Apostrophes are NOT folded here, unlike the search vocabulary's `foldApostrophes`: this is an
+ * identity join between two corpora that were scraped from the same wiki with the same punctuation,
+ * where the search fold exists to forgive what a PERSON types. Folding here would only widen a key
+ * that is already exact, and a wider identity key is a quieter wrong answer.
+ */
+export function spellItemKey(name: string): string {
+  return name.trim().replace(/\s+/g, ' ').toLowerCase()
+}
+
+/** One donor row, trimmed to what a spell page draws. See `SpellItemSource`'s own header. */
+function sourceOf(d: PlannerDonor): SpellItemSource {
+  const row: SpellItemSource = {
+    name: d.name,
+    key: d.key,
+    socket: d.socket,
+    effect: d.effect
+  }
+  if (d.detail !== undefined) row.detail = d.detail
+  if (d.iconId !== undefined) row.iconId = d.iconId
+  return row
+}
+
+/**
+ * Group the donor rows by the spell each one names.
+ *
+ * ORDERED BY ITEM NAME INSIDE EACH SPELL, so the page's list is stable across launches rather than
+ * whatever order the item corpus happened to be walked in. Sorting HERE rather than at the far end
+ * is ruling 4's whole point: a view that sorted this would be the second opinion about what "first"
+ * means.
+ *
+ * DUPLICATES ARE DROPPED ON (item, socket). The donor index already de-duplicates on
+ * (key, effect, socket), but one ITEM can legitimately carry two ranks of one focus family on two
+ * pages, and a spell page listing the same item twice reads as a defect rather than as a fact.
+ */
+export function buildSpellItemIndex(donors: readonly PlannerDonor[]): SpellItemIndex {
+  const out = new Map<string, SpellItemSource[]>()
+  const seen = new Set<string>()
+  for (const d of donors) {
+    const key = spellItemKey(d.effect)
+    if (key === '') continue
+    const id = `${key}\u0000${d.key}\u0000${d.socket}`
+    if (seen.has(id)) continue
+    seen.add(id)
+    const list = out.get(key)
+    if (list === undefined) out.set(key, [sourceOf(d)])
+    else list.push(sourceOf(d))
+  }
+  for (const list of out.values()) list.sort((a, b) => a.name.localeCompare(b.name))
+  return out
+}
+
+/**
+ * THE SOCKET ORDER THE PAGE DRAWS, and the reason it is decided HERE.
+ *
+ * Worn first (it is always on), then click (you choose), then focus (it modifies what you cast),
+ * then proc (it happens to you) - the order a player asks the question in. It lives in main because
+ * ruling 4 says a view arrives ordered: a component that sorted or filtered these would be a second
+ * opinion about what "first" means, and the lint rule fails the build on exactly that.
+ */
+const SOCKET_ORDER: readonly SocketType[] = ['worn', 'click', 'focus', 'proc']
+
+/**
+ * The items carrying one spell, GROUPED BY SOCKET in the order above.
+ *
+ * ALWAYS AN ARRAY, never undefined: "no item in the corpus carries this" is the common answer
+ * (~1,500 effect-bearing items against ~1,900 spells) and it is a real one, so the page draws an
+ * empty section rather than having to decide whether silence meant "none" or "not looked up".
+ *
+ * AN EMPTY GROUP IS OMITTED, not sent empty. A heading over no rows reads as a claim ("nothing
+ * clicks this"), and the corpus is silent far more often than it is empty.
+ */
+export function itemsForSpell(index: SpellItemIndex, name: string): SpellItemGroup[] {
+  const all = index.get(spellItemKey(name)) ?? []
+  const out: SpellItemGroup[] = []
+  for (const socket of SOCKET_ORDER) {
+    const items = all.filter((r) => r.socket === socket)
+    if (items.length > 0) out.push({ socket, items })
+  }
+  return out
+}

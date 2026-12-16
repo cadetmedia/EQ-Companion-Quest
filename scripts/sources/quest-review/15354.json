@@ -1,0 +1,475 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The lens is 'spare telescope lens' in the step text and 'Spare Lens' in Zenita's lines. The Filthy Towel is received from Phiz but no step says what to do with it. The fight and the card game are alternatives; only the fight is marked optional, and the page does not mark either as an alternative. Chops N Hops has no zone and no barkeep name on the page. Tobon offers Fire Bolt or Fingers of Fire as the reward; the last line says any of several wizard spells.",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Requires Amiable or better faction, quest is multiquestable."
+      }
+    ],
+    "giverLoc": {
+      "x": -989,
+      "y": 1049
+    },
+    "handIns": [
+      {
+        "item": "spare telescope lens"
+      },
+      {
+        "item": "Innoruuk's Kiss of Death"
+      },
+      {
+        "item": "King Naythox"
+      }
+    ],
+    "steps": [
+      {
+        "id": "3b26f3f4",
+        "kind": "talk",
+        "note": "can be found in the Library Mechanamagica (1049, -989)",
+        "npc": "Tobon Starpyre",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Hail Tobon Starpyre",
+        "zone": "Ak'Anon"
+      },
+      {
+        "id": "ba1ebd85",
+        "kind": "talk",
+        "npc": "Tobon Starpyre",
+        "order": 1,
+        "part": "Walkthrough",
+        "say": "I have joined the Eldritch Collective",
+        "text": "Tell Tobon Starpyre you have joined the Eldritch Collective",
+        "zone": "Ak'Anon"
+      },
+      {
+        "id": "5de61065",
+        "kind": "talk",
+        "npc": "Tobon Starpyre",
+        "order": 2,
+        "receives": [
+          "List (item)"
+        ],
+        "say": "I would like to go on a little mission",
+        "text": "Say \"I would like to go on a little mission\" to Tobon Starpyre",
+        "zone": "Ak'Anon"
+      },
+      {
+        "id": "4705cdac",
+        "kind": "talk",
+        "note": "just outside of the entrance of Ak'Anon",
+        "npc": "Fodin Frugrin",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Ask Fodin Frugrin for a spare lens",
+        "zone": "Steamfont Mountains"
+      },
+      {
+        "id": "78e11343",
+        "kind": "talk",
+        "note": "(1870, -280), at #2 on the map of Steamfont Mountains",
+        "npc": "Tindo Frugrin",
+        "order": 4,
+        "part": "Walkthrough",
+        "say": "Do you have a spare lens?",
+        "text": "Ask Tindo Frugrin for a spare lens",
+        "zone": "Steamfont Mountains"
+      },
+      {
+        "id": "8a8ad123",
+        "kind": "talk",
+        "note": "(-1570, -1820), at #11 on the map of Steamfont Mountains",
+        "npc": "Phiz Frugrin",
+        "order": 5,
+        "receives": [
+          "Filthy Towel"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Say \"Do you have a spare lens?\" to Phiz Frugrin",
+        "zone": "Steamfont Mountains"
+      },
+      {
+        "id": "808290a0",
+        "kind": "talk",
+        "note": "(1069, -1676), marked #5 in Lfay, just outside the zone to Steamfont Mountains",
+        "npc": "Trudo Frugrin",
+        "order": 6,
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Ask Trudo Frugrin for a spare lens",
+        "zone": "Lesser Faydark"
+      },
+      {
+        "id": "8c40930c",
+        "kind": "talk",
+        "note": "in the tavern on the same platform as Trueshot Bows; he only shows up there at night",
+        "npc": "Bidl Frugrin",
+        "order": 7,
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Ask Bidl Frugrin for the spare lens",
+        "zone": "Kelethin"
+      },
+      {
+        "id": "a759a5d2",
+        "kind": "talk",
+        "npc": "Zenita D`Rin",
+        "order": 8,
+        "part": "Walkthrough",
+        "say": "Did you steal a lens?",
+        "text": "Find Zenita D`Rin and ask about the lens",
+        "zone": "East Freeport"
+      },
+      {
+        "id": "5cac2052",
+        "kind": "buy",
+        "needs": [
+          {
+            "item": "Innoruuk's Kiss of Death"
+          }
+        ],
+        "note": "One bottle for one card.",
+        "order": 9,
+        "part": "Walkthrough",
+        "text": "Buy Innoruuk's Kiss of Death from the barkeep in Chops N Hops"
+      },
+      {
+        "gives": [
+          {
+            "item": "Innoruuk's Kiss of Death"
+          }
+        ],
+        "id": "523d2806",
+        "kind": "give",
+        "note": "five cards, and only one is King Naythox",
+        "npc": "Zenita D`Rin",
+        "order": 10,
+        "part": "Walkthrough",
+        "text": "Hand Innoruuk's Kiss of Death to Zenita D`Rin for a card",
+        "zone": "East Freeport"
+      },
+      {
+        "gives": [
+          {
+            "item": "King Naythox"
+          }
+        ],
+        "id": "2a7a708a",
+        "kind": "give",
+        "npc": "Zenita D`Rin",
+        "order": 11,
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "text": "Hand the King Naythox card back to Zenita D`Rin",
+        "zone": "East Freeport"
+      },
+      {
+        "id": "93172011",
+        "kind": "kill",
+        "note": "The hits can be repaired with the quest Note for Rebby and similar tasks.",
+        "npc": "Zenita D`Rin",
+        "optional": true,
+        "order": 12,
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "text": "Kill Zenita D`Rin for the lens",
+        "warn": "quite hard at level 8, and it earns you faction hits",
+        "zone": "East Freeport"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Eldritch Collective",
+            "up": true
+          },
+          {
+            "faction": "Dark Reflection",
+            "up": false
+          },
+          {
+            "faction": "The Dead",
+            "up": false
+          },
+          {
+            "faction": "Gem Choppers",
+            "up": true
+          },
+          {
+            "faction": "King Ak'Anon",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "spare telescope lens"
+          }
+        ],
+        "id": "dc6a7320",
+        "kind": "give",
+        "note": "Receive any of several wizard spells.",
+        "npc": "Tobon Starpyre",
+        "order": 13,
+        "part": "Walkthrough",
+        "text": "Hand all four spare telescope lenses to Tobon Starpyre",
+        "zone": "Ak'Anon"
+      }
+    ]
+  },
+  "page": "Telescope Lenses",
+  "pageRev": 125399,
+  "pageid": 15354,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Requires Amiable or better faction, quest is multiquestable."
+      }
+    ],
+    "giverLoc": {
+      "x": -989,
+      "y": 1049
+    },
+    "handIns": [
+      {
+        "item": "spare telescope lens"
+      },
+      {
+        "item": "Innoruuk's Kiss of Death"
+      },
+      {
+        "item": "King Naythox"
+      }
+    ],
+    "page": "Telescope Lenses",
+    "pageRev": 125399,
+    "prereqQuests": [],
+    "problems": [
+      "The lens is 'spare telescope lens' in the step text and 'Spare Lens' in Zenita's lines.",
+      "The Filthy Towel is received from Phiz but no step says what to do with it.",
+      "The fight and the card game are alternatives; only the fight is marked optional, and the page does not mark either as an alternative.",
+      "Chops N Hops has no zone and no barkeep name on the page.",
+      "Tobon offers Fire Bolt or Fingers of Fire as the reward; the last line says any of several wizard spells."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "can be found in the Library Mechanamagica (1049, -989)",
+        "npc": "Tobon Starpyre",
+        "part": "Walkthrough",
+        "text": "Hail Tobon Starpyre",
+        "zone": "Ak'Anon"
+      },
+      {
+        "kind": "talk",
+        "npc": "Tobon Starpyre",
+        "part": "Walkthrough",
+        "say": "I have joined the Eldritch Collective",
+        "text": "Tell Tobon Starpyre you have joined the Eldritch Collective",
+        "zone": "Ak'Anon"
+      },
+      {
+        "kind": "talk",
+        "npc": "Tobon Starpyre",
+        "part": "Walkthrough",
+        "receives": [
+          "List (item)"
+        ],
+        "say": "I would like to go on a little mission",
+        "text": "Ask Tobon Starpyre for a mission",
+        "zone": "Ak'Anon"
+      },
+      {
+        "kind": "talk",
+        "note": "just outside of the entrance of Ak'Anon",
+        "npc": "Fodin Frugrin",
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Ask Fodin Frugrin for a spare lens",
+        "zone": "Steamfont Mountains"
+      },
+      {
+        "kind": "talk",
+        "note": "(1870, -280), at #2 on the map of Steamfont Mountains",
+        "npc": "Tindo Frugrin",
+        "part": "Walkthrough",
+        "say": "Do you have a spare lens?",
+        "text": "Ask Tindo Frugrin for a spare lens",
+        "zone": "Steamfont Mountains"
+      },
+      {
+        "kind": "talk",
+        "note": "(-1570, -1820), at #11 on the map of Steamfont Mountains",
+        "npc": "Phiz Frugrin",
+        "part": "Walkthrough",
+        "receives": [
+          "Filthy Towel"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Ask Phiz Frugrin for a spare lens",
+        "zone": "Steamfont Mountains"
+      },
+      {
+        "kind": "talk",
+        "note": "(1069, -1676), marked #5 in Lfay, just outside the zone to Steamfont Mountains",
+        "npc": "Trudo Frugrin",
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Ask Trudo Frugrin for a spare lens",
+        "zone": "Lesser Faydark"
+      },
+      {
+        "kind": "talk",
+        "note": "in the tavern on the same platform as Trueshot Bows; he only shows up there at night",
+        "npc": "Bidl Frugrin",
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "say": "Do you have a spare lens?",
+        "text": "Ask Bidl Frugrin for the spare lens",
+        "zone": "Kelethin"
+      },
+      {
+        "kind": "talk",
+        "npc": "Zenita D`Rin",
+        "part": "Walkthrough",
+        "say": "Did you steal a lens?",
+        "text": "Find Zenita D`Rin and ask about the lens",
+        "zone": "East Freeport"
+      },
+      {
+        "kind": "buy",
+        "needs": [
+          {
+            "item": "Innoruuk's Kiss of Death"
+          }
+        ],
+        "note": "One bottle for one card.",
+        "part": "Walkthrough",
+        "text": "Buy Innoruuk's Kiss of Death from the barkeep in Chops N Hops"
+      },
+      {
+        "gives": [
+          {
+            "item": "Innoruuk's Kiss of Death"
+          }
+        ],
+        "kind": "give",
+        "note": "five cards, and only one is King Naythox",
+        "npc": "Zenita D`Rin",
+        "part": "Walkthrough",
+        "text": "Hand Innoruuk's Kiss of Death to Zenita D`Rin for a card",
+        "zone": "East Freeport"
+      },
+      {
+        "gives": [
+          {
+            "item": "King Naythox"
+          }
+        ],
+        "kind": "give",
+        "npc": "Zenita D`Rin",
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "text": "Hand the King Naythox card back to Zenita D`Rin",
+        "zone": "East Freeport"
+      },
+      {
+        "kind": "kill",
+        "note": "The hits can be repaired with the quest Note for Rebby and similar tasks.",
+        "npc": "Zenita D`Rin",
+        "optional": true,
+        "part": "Walkthrough",
+        "receives": [
+          "spare telescope lens"
+        ],
+        "text": "Kill Zenita D`Rin for the lens",
+        "warn": "quite hard at level 8, and it earns you faction hits",
+        "zone": "East Freeport"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Eldritch Collective",
+            "up": true
+          },
+          {
+            "faction": "Dark Reflection",
+            "up": false
+          },
+          {
+            "faction": "The Dead",
+            "up": false
+          },
+          {
+            "faction": "Gem Choppers",
+            "up": true
+          },
+          {
+            "faction": "King Ak'Anon",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "spare telescope lens"
+          }
+        ],
+        "kind": "give",
+        "note": "Receive any of several wizard spells.",
+        "npc": "Tobon Starpyre",
+        "part": "Walkthrough",
+        "text": "Hand all four spare telescope lenses to Tobon Starpyre",
+        "zone": "Ak'Anon"
+      }
+    ],
+    "wikiFix": "Name the zone for Chops N Hops and mark the fight as an alternative to the card game."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "75da2700e0fd",
+  "signals": [
+    "uncoveredHandIn",
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"spare telescope lens\": not in our data",
+      "item \"King Naythox\": not in our data",
+      "zone \"Kelethin\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Name the zone for Chops N Hops and mark the fight as an alternative to the card game."
+}

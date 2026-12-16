@@ -1,0 +1,18 @@
+[package]
+name = "fold"
+description = "The module fold: eqlog events in, per-module published snapshots out (JOS-459 phase 2)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqlog = { path = "../eqlog" }
+serde.workspace = true
+# `float_roundtrip`: a feature of the crate already here, not a new one. The fold checkpoint
+# (`src/persist.rs`) writes state holding floats (a fight's dps) and must read back the same f64;
+# serde_json's default parse can land one ULP off on a 17-digit float. Cargo unifies features, so
+# every crate in the engine parses floats exactly from here on.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+regex = "1"

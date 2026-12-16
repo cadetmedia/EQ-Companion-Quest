@@ -1,0 +1,496 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The page carries a Delete template ('Not relevant in EQ Legends') but still has a full walkthrough; the page's status is unclear Gorgalask Island and Gorgalosk Island name the same island The free key from the Key Master is not named ('Looks like a Jade' only) The page does not say whether each island's boss must be killed again if Sirran's spawn is missed",
+  "override": {
+    "steps": [
+      {
+        "id": "66404f30",
+        "kind": "get",
+        "npc": "Key Master",
+        "order": 0,
+        "part": "Plane of Sky Keys",
+        "text": "Obtain the free key from the Key Master (the northern dish on island one is the click spot)",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "id": "b194f2ac",
+        "kind": "kill",
+        "npc": "Thunder Spirit Princess",
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Kill Thunder Spirit Princess; Sirran the Lunatic spawns on island one",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Miniature Sword"
+          }
+        ],
+        "id": "5a0a752d",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Swords"
+        ],
+        "text": "Hand Sirran the Lunatic one Miniature Sword to get the Key of Swords (to island 1.5, Noble Dojorn Island, a one-way trip)",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Lost Rabbit's Foot"
+          }
+        ],
+        "id": "7d7bae0d",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "Key of the Misplaced"
+        ],
+        "text": "Hand Sirran the Lunatic one Lost Rabbit's Foot to get the Key of the Misplaced (to island 2, Azarack Island)",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "id": "0ac664ba",
+        "kind": "kill",
+        "npc": "Protector of Sky",
+        "order": 4,
+        "part": "Walkthrough",
+        "text": "Kill Protector of Sky; Sirran the Lunatic spawns on island two",
+        "zone": "Azarack Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Broken Mirror"
+          }
+        ],
+        "id": "5331d075",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 5,
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Misfortune"
+        ],
+        "text": "Hand Sirran the Lunatic one Broken Mirror to get the Key of Misfortune (to Gorgalask Island)",
+        "zone": "Azarack Island"
+      },
+      {
+        "id": "95854f79",
+        "kind": "kill",
+        "npc": "Gorgalosk",
+        "order": 6,
+        "part": "Walkthrough",
+        "text": "Kill Gorgalosk; Sirran the Lunatic spawns on island three",
+        "zone": "Gorgalosk Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Animal Figurine"
+          }
+        ],
+        "id": "a2f454ee",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 7,
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Beasts"
+        ],
+        "text": "Hand Sirran the Lunatic one Animal Figurine to get the Key of Beasts (to Harvester Island)",
+        "zone": "Gorgalosk Island"
+      },
+      {
+        "id": "68b34df1",
+        "kind": "kill",
+        "npc": "Keeper of Souls",
+        "order": 8,
+        "part": "Walkthrough",
+        "text": "Kill Keeper of Souls; Sirran the Lunatic spawns on island four",
+        "zone": "Harvester Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Bird Whistle"
+          }
+        ],
+        "id": "65f32073",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 9,
+        "part": "Walkthrough",
+        "receives": [
+          "Avian Key"
+        ],
+        "text": "Hand Sirran the Lunatic one Bird Whistle to get the Avian Key (to Spiroc Island)",
+        "zone": "Harvester Island"
+      },
+      {
+        "id": "3c86f5f9",
+        "kind": "kill",
+        "npc": "The Spiroc Lord",
+        "order": 10,
+        "part": "Walkthrough",
+        "text": "Kill The Spiroc Lord; Sirran the Lunatic spawns on island five",
+        "zone": "Spiroc Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Noise Maker"
+          }
+        ],
+        "id": "ccd5abfc",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 11,
+        "part": "Walkthrough",
+        "receives": [
+          "Key of the Swarm"
+        ],
+        "text": "Hand Sirran the Lunatic one Noise Maker to get the Key of the Swarm (to Wasp Island)",
+        "zone": "Spiroc Island"
+      },
+      {
+        "id": "5c1392a7",
+        "kind": "kill",
+        "npc": "Bazzt Zzzt",
+        "order": 12,
+        "part": "Walkthrough",
+        "text": "Kill Bazzt Zzzt; Sirran the Lunatic spawns on island six",
+        "zone": "Wasp Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Dull Dragon Scale"
+          }
+        ],
+        "id": "2a11fbad",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 13,
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Scale"
+        ],
+        "text": "Hand Sirran the Lunatic one Dull Dragon Scale to get the Key of Scale (to Drake Island)",
+        "zone": "Wasp Island"
+      },
+      {
+        "id": "8af8f003",
+        "kind": "talk",
+        "npc": "Sirran the Lunatic",
+        "order": 14,
+        "part": "Walkthrough",
+        "say": "Am I one with the wall",
+        "text": "Tell Sirran the Lunatic 'Am I one with the wall'; this makes The Sister of the Spire spawn on Drake Island",
+        "zone": "Wasp Island"
+      },
+      {
+        "id": "98c46a29",
+        "kind": "kill",
+        "npc": "The Sister of the Spire",
+        "order": 15,
+        "part": "Walkthrough",
+        "text": "Kill The Sister of the Spire; Sirran the Lunatic spawns on island seven",
+        "zone": "Drake Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Replica of the Wyrm Queen"
+          }
+        ],
+        "id": "5558cfef",
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "order": 16,
+        "part": "Walkthrough",
+        "receives": [
+          "Veeshan's Key"
+        ],
+        "text": "Hand Sirran the Lunatic one Replica of the Wyrm Queen to get Veeshan's Key (to the eighth and final island, Butterfly Island)",
+        "zone": "Drake Island"
+      },
+      {
+        "id": "62905f0a",
+        "kind": "other",
+        "order": 17,
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "There are no keys to be obtained on the eighth and final island",
+        "zone": "Butterfly Island"
+      }
+    ]
+  },
+  "page": "Plane of Sky Keys",
+  "pageRev": 178284,
+  "pageid": 15163,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Miniature Sword"
+      },
+      {
+        "item": "Lost Rabbit's Foot"
+      },
+      {
+        "item": "Broken Mirror"
+      },
+      {
+        "item": "Animal Figurine"
+      },
+      {
+        "item": "Bird Whistle"
+      },
+      {
+        "item": "Noise Maker"
+      },
+      {
+        "item": "Dull Dragon Scale"
+      },
+      {
+        "item": "Replica of the Wyrm Queen"
+      }
+    ],
+    "page": "Plane of Sky Keys",
+    "pageRev": 178284,
+    "prereqQuests": [],
+    "problems": [
+      "The page carries a Delete template ('Not relevant in EQ Legends') but still has a full walkthrough; the page's status is unclear",
+      "Gorgalask Island and Gorgalosk Island name the same island",
+      "The free key from the Key Master is not named ('Looks like a Jade' only)",
+      "The page does not say whether each island's boss must be killed again if Sirran's spawn is missed"
+    ],
+    "steps": [
+      {
+        "kind": "get",
+        "npc": "Key Master",
+        "part": "Plane of Sky Keys",
+        "text": "Obtain the free key from the Key Master (the northern dish on island one is the click spot)",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "kind": "kill",
+        "npc": "Thunder Spirit Princess",
+        "part": "Walkthrough",
+        "text": "Kill Thunder Spirit Princess; Sirran the Lunatic spawns on island one",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Miniature Sword"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Swords"
+        ],
+        "text": "Hand Sirran the Lunatic one Miniature Sword to get the Key of Swords (to island 1.5, Noble Dojorn Island, a one-way trip)",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Lost Rabbit's Foot"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Key of the Misplaced"
+        ],
+        "text": "Hand Sirran the Lunatic one Lost Rabbit's Foot to get the Key of the Misplaced (to island 2, Azarack Island)",
+        "zone": "Thunder Spirits Island"
+      },
+      {
+        "kind": "kill",
+        "npc": "Protector of Sky",
+        "part": "Walkthrough",
+        "text": "Kill Protector of Sky; Sirran the Lunatic spawns on island two",
+        "zone": "Azarack Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Broken Mirror"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Misfortune"
+        ],
+        "text": "Hand Sirran the Lunatic one Broken Mirror to get the Key of Misfortune (to Gorgalask Island)",
+        "zone": "Azarack Island"
+      },
+      {
+        "kind": "kill",
+        "npc": "Gorgalosk",
+        "part": "Walkthrough",
+        "text": "Kill Gorgalosk; Sirran the Lunatic spawns on island three",
+        "zone": "Gorgalosk Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Animal Figurine"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Beasts"
+        ],
+        "text": "Hand Sirran the Lunatic one Animal Figurine to get the Key of Beasts (to Harvester Island)",
+        "zone": "Gorgalosk Island"
+      },
+      {
+        "kind": "kill",
+        "npc": "Keeper of Souls",
+        "part": "Walkthrough",
+        "text": "Kill Keeper of Souls; Sirran the Lunatic spawns on island four",
+        "zone": "Harvester Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Bird Whistle"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Avian Key"
+        ],
+        "text": "Hand Sirran the Lunatic one Bird Whistle to get the Avian Key (to Spiroc Island)",
+        "zone": "Harvester Island"
+      },
+      {
+        "kind": "kill",
+        "npc": "The Spiroc Lord",
+        "part": "Walkthrough",
+        "text": "Kill The Spiroc Lord; Sirran the Lunatic spawns on island five",
+        "zone": "Spiroc Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Noise Maker"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Key of the Swarm"
+        ],
+        "text": "Hand Sirran the Lunatic one Noise Maker to get the Key of the Swarm (to Wasp Island)",
+        "zone": "Spiroc Island"
+      },
+      {
+        "kind": "kill",
+        "npc": "Bazzt Zzzt",
+        "part": "Walkthrough",
+        "text": "Kill Bazzt Zzzt; Sirran the Lunatic spawns on island six",
+        "zone": "Wasp Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Dull Dragon Scale"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Key of Scale"
+        ],
+        "text": "Hand Sirran the Lunatic one Dull Dragon Scale to get the Key of Scale (to Drake Island)",
+        "zone": "Wasp Island"
+      },
+      {
+        "kind": "talk",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "say": "Am I one with the wall",
+        "text": "Tell Sirran the Lunatic 'Am I one with the wall'; this makes The Sister of the Spire spawn on Drake Island",
+        "zone": "Wasp Island"
+      },
+      {
+        "kind": "kill",
+        "npc": "The Sister of the Spire",
+        "part": "Walkthrough",
+        "text": "Kill The Sister of the Spire; Sirran the Lunatic spawns on island seven",
+        "zone": "Drake Island"
+      },
+      {
+        "gives": [
+          {
+            "item": "Replica of the Wyrm Queen"
+          }
+        ],
+        "kind": "give",
+        "npc": "Sirran the Lunatic",
+        "part": "Walkthrough",
+        "receives": [
+          "Veeshan's Key"
+        ],
+        "text": "Hand Sirran the Lunatic one Replica of the Wyrm Queen to get Veeshan's Key (to the eighth and final island, Butterfly Island)",
+        "zone": "Drake Island"
+      },
+      {
+        "kind": "other",
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "There are no keys to be obtained on the eighth and final island",
+        "zone": "Butterfly Island"
+      }
+    ],
+    "wikiFix": "Name the free key from the Key Master in the Plane of Sky Keys section, and use one spelling (Gorgalosk Island) for the third island."
+  },
+  "reason": "ambiguous",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "f18361475163",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "zone \"Thunder Spirits Island\": not in our data",
+      "zone \"Azarack Island\": not in our data",
+      "zone \"Gorgalosk Island\": not in our data",
+      "zone \"Harvester Island\": not in our data",
+      "zone \"Spiroc Island\": not in our data",
+      "zone \"Wasp Island\": not in our data",
+      "zone \"Drake Island\": not in our data",
+      "zone \"Butterfly Island\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Name the free key from the Key Master in the Plane of Sky Keys section, and use one spelling (Gorgalosk Island) for the third island."
+}

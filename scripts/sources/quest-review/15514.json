@@ -1,0 +1,132 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Royal Guard Lilkus (\"Ask Royal Guard Lilkus about the job\")",
+    "the no-step fallback draws it: a step the rules lack: kill kobolds [Kobold Molar] (\"Kill kobolds\")",
+    "the no-step fallback draws it: a step the rules lack: give Royal Guard Lilkus [Kobold Molar] (\"Turn in Kobold Molars to Royal Guard Lilkus\")",
+    "the giver position: giver at 1315, 685 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "note": "The indifferent requirement names no faction. The kill step names the group 'kobolds', not one NPC. The Palace is not named as a zone; Paineel is taken from the start-zone infobox.",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Indifferent",
+        "text": "You must be indifferent or higher to do this."
+      }
+    ]
+  },
+  "page": "Kobold Molars (Evil)",
+  "pageRev": 202133,
+  "pageid": 15514,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Indifferent",
+        "text": "You must be indifferent or higher to do this."
+      }
+    ],
+    "giverLoc": {
+      "x": 685,
+      "y": 1315
+    },
+    "handIns": [
+      {
+        "item": "Kobold Molar"
+      }
+    ],
+    "page": "Kobold Molars (Evil)",
+    "pageRev": 202133,
+    "prereqQuests": [],
+    "problems": [
+      "The indifferent requirement names no faction.",
+      "The kill step names the group 'kobolds', not one NPC.",
+      "The Palace is not named as a zone; Paineel is taken from the start-zone infobox."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "in the Palace at location +1315, +685",
+        "npc": "Royal Guard Lilkus",
+        "part": "Walkthrough",
+        "say": "What job?",
+        "text": "Ask Royal Guard Lilkus about the job",
+        "zone": "Paineel"
+      },
+      {
+        "kind": "kill",
+        "note": "Any kobold in the zone has a chance to drop a Kobold Molar",
+        "npc": "kobolds",
+        "part": "Walkthrough",
+        "receives": [
+          "Kobold Molar"
+        ],
+        "text": "Kill kobolds",
+        "zone": "The Warrens"
+      },
+      {
+        "factions": [
+          {
+            "amount": 7,
+            "faction": "Heretics",
+            "up": true
+          },
+          {
+            "amount": -7,
+            "faction": "Deepwater Knights",
+            "up": false
+          },
+          {
+            "amount": -7,
+            "faction": "Gate Callers",
+            "up": false
+          },
+          {
+            "amount": -7,
+            "faction": "Craftkeepers",
+            "up": false
+          },
+          {
+            "amount": -7,
+            "faction": "Crimson Hands",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Kerra Isle",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Kobold Molar"
+          }
+        ],
+        "kind": "give",
+        "note": "You may turn them in one at a time.",
+        "npc": "Royal Guard Lilkus",
+        "part": "Walkthrough",
+        "text": "Turn in Kobold Molars to Royal Guard Lilkus",
+        "warn": "Deepwater Knights faction matters for the Fiery Avenger turn-ins",
+        "zone": "Paineel"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: Kill kobolds in The Warrens (drops Kobold Molar); Turn in Kobold Molars to Royal Guard Lilkus in Paineel."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-08",
+  "rulesHash": "94c6bb7c01f1",
+  "signals": [
+    "factionWordNoGate",
+    "pageChanged"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section: Kill kobolds in The Warrens (drops Kobold Molar); Turn in Kobold Molars to Royal Guard Lilkus in Paineel."
+}

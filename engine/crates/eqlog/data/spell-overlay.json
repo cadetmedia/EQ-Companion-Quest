@@ -1,0 +1,1725 @@
+{
+  "removals": [
+    "Invigor",
+    "Invisibility Versus Undead",
+    "Nature's Recovery",
+    "Tunare's Renewal"
+  ],
+  "corrections": [
+    {
+      "spells": [
+        "Creeping Crud",
+        "Drifting Death",
+        "Drones of Doom",
+        "Stinging Swarm"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is engulfed in a swarm.",
+      "to": "Someone is engulfed by a swarm."
+    },
+    {
+      "spells": [
+        "Engulfing Darkness"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is engulfed in darkness.",
+      "to": "Someone is engulfed by darkness."
+    },
+    {
+      "spells": [
+        "Cascading Darkness",
+        "Dooming Darkness"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is engulfed in darkness.",
+      "to": "Someone is engulfed by darkness."
+    },
+    {
+      "spells": [
+        "Largo's Melodic Binding"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is bound in strands of solid music.",
+      "to": "Someone is bound by strands of solid music."
+    },
+    {
+      "spells": [
+        "Resist Magic",
+        "Resistance to Magic"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel resistant from magic.",
+      "to": "You feel resistant to magic."
+    },
+    {
+      "spells": [
+        "Shield of Lava"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You are enveloped in lava.",
+      "to": "You are enveloped by lava."
+    },
+    {
+      "spells": [
+        "Pox of Bertoxxulous"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's skin erupts in purulent pock marks.",
+      "to": "Someone 's skin erupts in purulent pustules."
+    },
+    {
+      "spells": [
+        "Fetter",
+        "Instill",
+        "Paralyzing Earth",
+        "Root"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's feet adhere to the ground.",
+      "to": "Someone adheres to the ground."
+    },
+    {
+      "spells": [
+        "Immobilize"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone's feet adhere to the ground.",
+      "to": "Someone adheres to the ground."
+    },
+    {
+      "spells": [
+        "Garrison's Mighty Mana Shock"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's skin blisters as it is consumed by pure mana.",
+      "to": "Someone's skin blisters as it is consumed by pure mana."
+    },
+    {
+      "spells": [
+        "Cease",
+        "Desist",
+        "Sacred Word"
+      ],
+      "field": "msgCastOnOther",
+      "from": "is struck by a sudden force.",
+      "to": "Someone is struck by a sudden force."
+    },
+    {
+      "spells": [
+        "Cancelling of Life",
+        "Cessation of Life",
+        "Negation of Life"
+      ],
+      "field": "msgCastOnOther",
+      "from": "is shrouded by anti-life magic.",
+      "to": "Someone is shrouded by anti-life magic."
+    },
+    {
+      "spells": [
+        "Force Snap"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target has been force struck.",
+      "to": "Someone has been force struck."
+    },
+    {
+      "spells": [
+        "Thunder of Karana"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s ears fill with the deafening roar of Karana's Thunder.",
+      "to": "Someone's ears fill with the deafening roar of Karana's Thunder."
+    },
+    {
+      "spells": [
+        "Intellectual Advancement"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone' mind sharpens.",
+      "to": "Someone's mind sharpens."
+    },
+    {
+      "spells": [
+        "Ethereal Cleansing"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s body is covered in ethereal light.",
+      "to": "Someone's body is covered in ethereal light."
+    },
+    {
+      "spells": [
+        "Instrument of Nife"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s weapon becomes an instrument of Rodcet Nife.",
+      "to": "Someone's weapon becomes an instrument of Rodcet Nife."
+    },
+    {
+      "spells": [
+        "Valor of Marr"
+      ],
+      "field": "msgCastOnOther",
+      "from": "feels the blessing of Mithaniel Marr.",
+      "to": "Someone feels the blessing of Mithaniel Marr."
+    },
+    {
+      "spells": [
+        "Divine Vigor"
+      ],
+      "field": "msgCastOnOther",
+      "from": "begins to radiate with divine favor.",
+      "to": "Someone begins to radiate with divine favor."
+    },
+    {
+      "spells": [
+        "Cazic Temple Gate",
+        "Greater Faydark Gate",
+        "Nektulos Gate",
+        "North Karana Gate",
+        "North Ro Gate",
+        "Ring of Misty Thicket",
+        "Ring of South Ro",
+        "Ring of Stonebrunt",
+        "Ring of West Commons",
+        "Stonebrunt Gate",
+        "Toxxulia Gate",
+        "West Commons Gate",
+        "West Karana Gate",
+        "Zephyr: Butcherblock",
+        "Zephyr: Feerrott",
+        "Zephyr: Lavastorm",
+        "Zephyr: Misty Thicket",
+        "Zephyr: North Karana",
+        "Zephyr: South Ro",
+        "Zephyr: Steamfont",
+        "Zephyr: Stonebrunt",
+        "Zephyr: Surefall Glade",
+        "Zephyr: Toxxulia",
+        "Zephyr: West Commons"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player fades away.",
+      "to": "Someone fades away."
+    },
+    {
+      "spells": [
+        "Instill"
+      ],
+      "field": "msgWearsOff",
+      "from": "Your feet come free. Cleric Spell Vendors Enchanter Spell Vendors Necromancer Spell Vendors Paladin Spell Vendors Shaman Spell Vendors Wizard Spell Vendors",
+      "to": "Your feet come free."
+    },
+    {
+      "spells": [
+        "Poison"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You have been poisoned. (?)",
+      "to": "You have been poisoned."
+    },
+    {
+      "spells": [
+        "Poison"
+      ],
+      "field": "msgWearsOff",
+      "from": "The poison has run its course. (?)",
+      "to": "The poison has run its course."
+    },
+    {
+      "spells": [
+        "Beguile"
+      ],
+      "field": "msgWearsOff",
+      "from": "Your beguile spell has worn off",
+      "to": "You are no longer charmed."
+    },
+    {
+      "spells": [
+        "Ikatiar's Revenge"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone has been poison.",
+      "to": "Someone has been poisoned."
+    },
+    {
+      "spells": [
+        "Frost Shards"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel your skin freeze",
+      "to": "You feel your skin freeze."
+    },
+    {
+      "spells": [
+        "Shock of Frost"
+      ],
+      "field": "msgCastOnYou",
+      "from": "Your feel your skin freeze.",
+      "to": "You feel your skin freeze."
+    },
+    {
+      "spells": [
+        "Lifedraw",
+        "SpectreLifetap"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel your lifeforce drain away.",
+      "to": "You feel your life force drain away."
+    },
+    {
+      "spells": [
+        "Rune II",
+        "Rune III",
+        "Rune IV",
+        "Rune V"
+      ],
+      "field": "msgWearsOff",
+      "from": "The shimmer of runes fade.",
+      "to": "The shimmer of runes fades."
+    },
+    {
+      "spells": [
+        "Rune IV",
+        "Rune V"
+      ],
+      "field": "msgCastOnYou",
+      "from": "A coat of shimmering runes surround you.",
+      "to": "A coat of shimmering runes surrounds you."
+    },
+    {
+      "spells": [
+        "Guardian Rhythms"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel an aura of mystic protection surround you.",
+      "to": "You feel an aura of mystic protection surrounding you."
+    },
+    {
+      "spells": [
+        "Reckoning"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You have been struck down by the judgement of the gods.",
+      "to": "You have been struck down by the judgment of the gods."
+    },
+    {
+      "spells": [
+        "Torbas' Poison Blast"
+      ],
+      "field": "msgCastOnYou",
+      "from": "A blast of poison eats at your skin.",
+      "to": "A blast of Poison eats at your skin."
+    },
+    {
+      "spells": [
+        "Scarab Storm"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone shrieks as scarabs burrow into their skin.",
+      "to": "Someone shrieks as a scarab burrows into their skin."
+    },
+    {
+      "spells": [
+        "Scarab Storm"
+      ],
+      "field": "msgWearsOff",
+      "from": "The scarabs die.",
+      "to": "The scarab dies."
+    },
+    {
+      "spells": [
+        "Divine Wrath",
+        "Sound of Force",
+        "Stun"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You are stunned.",
+      "to": "You are stunned!"
+    },
+    {
+      "spells": [
+        "Stun"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is stunned.",
+      "to": "Someone is struck by a sudden force."
+    },
+    {
+      "spells": [
+        "Symbol of Transal"
+      ],
+      "field": "msgCastOnYou",
+      "from": "A mystic symbol flashes before your eyes.",
+      "to": "The symbol of Transal flashes before your eyes."
+    },
+    {
+      "spells": [
+        "Symbol of Pinzarn"
+      ],
+      "field": "msgCastOnYou",
+      "from": "A mystic symbol flashes before your eyes.",
+      "to": "The symbol of Pinzarn flashes before your eyes."
+    },
+    {
+      "spells": [
+        "Allure"
+      ],
+      "field": "msgCastOnOther",
+      "from": null,
+      "to": "Someone has been charmed."
+    },
+    {
+      "spells": [
+        "Sionachie's Dreams"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's eyes glaze over.",
+      "to": "Someone 's eyes glaze over."
+    },
+    {
+      "spells": [
+        "Solon's Bravura"
+      ],
+      "field": "name",
+      "from": "Solon's Bravura",
+      "to": "Solon's Bewitching Bravura"
+    },
+    {
+      "spells": [
+        "Invisibility versus Undead"
+      ],
+      "field": "name",
+      "from": "Invisibility versus Undead",
+      "to": "Invisibility Versus Undead"
+    },
+    {
+      "spells": [
+        "Leach"
+      ],
+      "field": "classes",
+      "from": "* Necromancer - Level 12 Recourse Effect",
+      "to": "* Necromancer - Level 9"
+    },
+    {
+      "spells": [
+        "Swift Like The Wind"
+      ],
+      "field": "classes",
+      "from": "* Enchanter - Level 49",
+      "to": "* Enchanter - Level 47"
+    },
+    {
+      "spells": [
+        "Celestial Echo",
+        "Echo of Health",
+        "Echoing Light",
+        "Sacred Echo"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is embraced by a spirit of healing.",
+      "to": "Someone is embraced by a spirit of healing."
+    },
+    {
+      "spells": [
+        "Forest's Renewal",
+        "Kragg's Salve",
+        "Spirit Salve"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's wounds heal.",
+      "to": "Someone's wounds heal."
+    },
+    {
+      "spells": [
+        "Healing Light"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s wounds heal.",
+      "to": "Someone's wounds heal."
+    },
+    {
+      "spells": [
+        "Tangling Weeds"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's movements slow as their feet are covered in tangling weeds.",
+      "to": "Someone's movements slow as their feet are covered in tangling weeds."
+    },
+    {
+      "spells": [
+        "Elnerick's Entombment of Ice"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is entombed by elemental ice.",
+      "to": "Someone is entombed by elemental ice."
+    },
+    {
+      "spells": [
+        "Tiny Companion"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target shrinks.",
+      "to": "Someone shrinks."
+    },
+    {
+      "spells": [
+        "Blooming Heal",
+        "Blossoming Heal",
+        "Budding Heal",
+        "Efflorescing Heal",
+        "Flowering Heal",
+        "Sprouting Heal"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is seeded with healing energy.",
+      "to": "Someone is seeded with healing energy."
+    },
+    {
+      "spells": [
+        "Tuyen's Chant of Disease",
+        "Tuyen's Chant of Poison"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target begins to chant.",
+      "to": "Someone begins to chant."
+    },
+    {
+      "spells": [
+        "Odium"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target staggers under a dark curse.",
+      "to": "Someone staggers under a dark curse."
+    },
+    {
+      "spells": [
+        "Riftwind's Protection"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s skin glows with a pale greenish tint.",
+      "to": "Someone's skin glows with a pale greenish tint."
+    },
+    {
+      "spells": [
+        "Leviathan Eyes"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player's eyes fill with the water of the deep.",
+      "to": "Someone's eyes fill with the water of the deep."
+    },
+    {
+      "spells": [
+        "Blessing of Faith"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is quickened by the Blessing of Faith.",
+      "to": "Someone is quickened by the Blessing of Faith."
+    },
+    {
+      "spells": [
+        "Blessing of the Knight"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's hands gain a pale gold glow.",
+      "to": "Someone's hands gain a pale gold glow."
+    },
+    {
+      "spells": [
+        "Guard of Vie"
+      ],
+      "field": "msgCastOnOther",
+      "from": "has been surrounded in a dull white aura.",
+      "to": "Someone has been surrounded in a dull white aura."
+    },
+    {
+      "spells": [
+        "Blessing of Piety"
+      ],
+      "field": "msgCastOnOther",
+      "from": "is quickened by the Blessing of Reverence.",
+      "to": "Someone is quickened by the Blessing of Reverence."
+    },
+    {
+      "spells": [
+        "Insidious Retrogression"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s body is pelted by spores.",
+      "to": "Someone's body is pelted by spores."
+    },
+    {
+      "spells": [
+        "Minor Familiar"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player summons forth a minor familiar.",
+      "to": "Someone summons forth a minor familiar."
+    },
+    {
+      "spells": [
+        "Spiritual Brawn"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target has been filled with spiritual brawn.",
+      "to": "Someone has been filled with spiritual brawn."
+    },
+    {
+      "spells": [
+        "Pack Shrew",
+        "Spirit of the Shrew"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target begins to move more gracefully.",
+      "to": "Someone begins to move more gracefully."
+    },
+    {
+      "spells": [
+        "Spike of Disease"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s wounds fester.",
+      "to": "Someone's wounds fester."
+    },
+    {
+      "spells": [
+        "Laceration"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso begins to bleed.",
+      "to": "Someone begins to bleed."
+    },
+    {
+      "spells": [
+        "Nature's Precision"
+      ],
+      "field": "msgCastOnOther",
+      "from": "becomes one with their weapons.",
+      "to": "Someone becomes one with their weapons."
+    },
+    {
+      "spells": [
+        "Blessing of the Page"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Other_Player's hands have a dull gold glow.",
+      "to": "Someone's hands have a dull gold glow."
+    },
+    {
+      "spells": [
+        "Promised Renewal"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is promised a divine renewal.",
+      "to": "Someone is promised a divine renewal."
+    },
+    {
+      "spells": [
+        "Ward of the Divine"
+      ],
+      "field": "msgCastOnOther",
+      "from": "is cloaked in the blessing of a divine touch.",
+      "to": "Someone is cloaked in the blessing of a divine touch."
+    },
+    {
+      "spells": [
+        "Ward of Vie"
+      ],
+      "field": "msgCastOnOther",
+      "from": "has been surrounded in a faint white aura.",
+      "to": "Someone has been surrounded in a faint white aura."
+    },
+    {
+      "spells": [
+        "Dustdevil"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s body is crushed by flying debris.",
+      "to": "Someone's body is crushed by flying debris."
+    },
+    {
+      "spells": [
+        "Blood of Pain"
+      ],
+      "field": "msgCastOnOther",
+      "from": "is tormented by the blood of pain.",
+      "to": "Someone is tormented by the blood of pain."
+    },
+    {
+      "spells": [
+        "Dark Soul"
+      ],
+      "field": "msgCastOnOther",
+      "from": "has been surrounded in cold darkness.",
+      "to": "Someone has been surrounded in cold darkness."
+    },
+    {
+      "spells": [
+        "Dark Temptation"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s aura grows cold.",
+      "to": "Someone's aura grows cold."
+    },
+    {
+      "spells": [
+        "Hawk Eye"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s eyes sharpen with an aura of avian presence.",
+      "to": "Someone's eyes sharpen with an aura of avian presence."
+    },
+    {
+      "spells": [
+        "Mana Detonation"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is pierced by extraplanar energy.",
+      "to": "Someone is pierced by extraplanar energy."
+    },
+    {
+      "spells": [
+        "Mana Ignition"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is pierced by cosmic energy.",
+      "to": "Someone is pierced by cosmic energy."
+    },
+    {
+      "spells": [
+        "Sha's Lethargy"
+      ],
+      "field": "msgCastOnOther",
+      "from": "feels lethargic.",
+      "to": "Someone feels lethargic."
+    },
+    {
+      "spells": [
+        "Spirit of the Puma"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target growls with the spirit of the puma.",
+      "to": "Someone growls with the spirit of the puma."
+    },
+    {
+      "spells": [
+        "Voice of Darkness"
+      ],
+      "field": "msgCastOnOther",
+      "from": "speaks with the voice of darkness.",
+      "to": "Someone speaks with the voice of darkness."
+    },
+    {
+      "spells": [
+        "Tortoises Healing"
+      ],
+      "field": "msgCastOnOther",
+      "from": "is healed by the spirit of the tortoise.",
+      "to": "Someone is healed by the spirit of the tortoise."
+    },
+    {
+      "spells": [
+        "Vengeance of the Wild"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target has been consumed in the flames of the wild.",
+      "to": "Someone has been consumed in the flames of the wild."
+    },
+    {
+      "spells": [
+        "Curse"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target has been cursed.",
+      "to": "Someone has been cursed."
+    },
+    {
+      "spells": [
+        "SpectreLifetap"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso staggers.",
+      "to": "Someone staggers."
+    },
+    {
+      "spells": [
+        "Spirit of Bih`Li"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target is surrounded by a brief lupine aura.",
+      "to": "Someone is surrounded by a brief lupine aura."
+    },
+    {
+      "spells": [
+        "Beholder Dispel"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso feels very dispelled.",
+      "to": "Someone feels very dispelled."
+    },
+    {
+      "spells": [
+        "Shock of Venom"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target screams in pain.",
+      "to": "Someone screams in pain."
+    },
+    {
+      "spells": [
+        "Harnessing of Spirit"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target looks tougher.",
+      "to": "Someone looks tougher."
+    },
+    {
+      "spells": [
+        "Talisman of the Beast"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target looks stronger.",
+      "to": "Someone looks stronger."
+    },
+    {
+      "spells": [
+        "Armor of the Faithful"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target looks protected.",
+      "to": "Someone looks protected."
+    },
+    {
+      "spells": [
+        "Protection of Nature"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's skin shimmers with divine power.",
+      "to": "Someone's skin shimmers with divine power."
+    },
+    {
+      "spells": [
+        "Frenzy"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target goes berserk.",
+      "to": "Someone goes berserk."
+    },
+    {
+      "spells": [
+        "Bounce"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player's image shimmers.",
+      "to": "Someone's image shimmers."
+    },
+    {
+      "spells": [
+        "O`Keil's Embers",
+        "O`Keil's Flickering Flame"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target begins to radiate.",
+      "to": "Someone begins to radiate."
+    },
+    {
+      "spells": [
+        "Circle of Misty Thicket",
+        "Circle of South Ro",
+        "Circle of Stonebrunt",
+        "Circle of West Commons",
+        "Lesser Evacuate",
+        "Lesser Succor",
+        "Succor: Butcherblock",
+        "Succor: East Karana",
+        "Succor: North Karana",
+        "Succor: South Ro"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player creates a mystic portal.",
+      "to": "Someone creates a mystic portal."
+    },
+    {
+      "spells": [
+        "Protection of Diamond"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player's skin turns hard as diamond.",
+      "to": "Someone's skin turns hard as diamond."
+    },
+    {
+      "spells": [
+        "Share Form of the Great Wolf"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player turns into a wolf.",
+      "to": "Someone turns into a wolf."
+    },
+    {
+      "spells": [
+        "Cazic Temple Portal",
+        "Evacuate: Greater Faydark",
+        "Evacuate: Nektulos",
+        "Evacuate: North Karana",
+        "Evacuate: South Ro",
+        "Evacuate: West Karana",
+        "Greater Faydark Portal",
+        "Nektulos Portal",
+        "North Karana Portal",
+        "North Ro Portal",
+        "Stonebrunt Portal",
+        "Toxxulia Portal",
+        "West Commons Portal",
+        "West Karana Portal"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player creates a shimmering portal.",
+      "to": "Someone creates a shimmering portal."
+    },
+    {
+      "spells": [
+        "Form of the Bear"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target turns into a bear.",
+      "to": "Someone turns into a bear."
+    },
+    {
+      "spells": [
+        "Wave of Fire"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso's skin sears.",
+      "to": "Someone's skin sears."
+    },
+    {
+      "spells": [
+        "Swarm of Pain"
+      ],
+      "field": "msgCastOnOther",
+      "from": "is covered in a swarm of nifiliks.",
+      "to": "Someone is covered in a swarm of nifiliks."
+    },
+    {
+      "spells": [
+        "Scream of Death"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s hands are covered by a nimbus of deathly darkness.",
+      "to": "Someone's hands are covered by a nimbus of deathly darkness."
+    },
+    {
+      "spells": [
+        "Lesser Familiar"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player summons forth a lesser familiar.",
+      "to": "Someone summons forth a lesser familiar."
+    },
+    {
+      "spells": [
+        "Tears of Arlyxir"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso's skin blisters as the tears of Arlyxir rain upon them.",
+      "to": "Someone's skin blisters as the tears of Arlyxir rain upon them."
+    },
+    {
+      "spells": [
+        "Elnerick's Electrical Rending"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s body is rent by vicious arcs of electricity.",
+      "to": "Someone's body is rent by vicious arcs of electricity."
+    },
+    {
+      "spells": [
+        "Vision Shift"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's eyes shift in and out of focus.",
+      "to": "Someone's eyes shift in and out of focus."
+    },
+    {
+      "spells": [
+        "Ward of Calrena"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player has been surrounded in a dull blue aura.",
+      "to": "Someone has been surrounded in a dull blue aura."
+    },
+    {
+      "spells": [
+        "Funeral Pyre of Kelador"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso is enveloped in a funeral pyre.",
+      "to": "Someone is enveloped in a funeral pyre."
+    },
+    {
+      "spells": [
+        "Soul Orb"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso's soul shivers in pain.",
+      "to": "Someone's soul shivers in pain."
+    },
+    {
+      "spells": [
+        "Remove Curse"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player's aura glows slightly.",
+      "to": "Someone's aura glows slightly."
+    },
+    {
+      "spells": [
+        "Remove Lesser Curse",
+        "Remove Minor Curse"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target's aura glows slightly.",
+      "to": "Someone's aura glows slightly."
+    },
+    {
+      "spells": [
+        "Celestial Health",
+        "Celestial Remedy"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s body is covered with a soft glow.",
+      "to": "Someone's body is covered with a soft glow."
+    },
+    {
+      "spells": [
+        "Illusion: Imp"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player's image shimmers.",
+      "to": "Someone's image shimmers."
+    },
+    {
+      "spells": [
+        "Form of Bleached Bone",
+        "Form of Chilled Bone",
+        "Illusion: Frost Bone",
+        "Illusion: Kerran",
+        "Illusion: Orc"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s image shimmers.",
+      "to": "Someone's image shimmers."
+    },
+    {
+      "spells": [
+        "Greater Immobilize"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso adheres to the ground.",
+      "to": "Someone adheres to the ground."
+    },
+    {
+      "spells": [
+        "Circle of Butcherblock"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player creates a mystic portal.",
+      "to": "Someone creates a mystic portal."
+    },
+    {
+      "spells": [
+        "Ethereal Remedy"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s wounds fade away.",
+      "to": "Someone's wounds fade away."
+    },
+    {
+      "spells": [
+        "Fufil's Diminishing Dirge"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s hair stands on end.",
+      "to": "Someone's hair stands on end."
+    },
+    {
+      "spells": [
+        "Swarm of Retribution"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Soandso is engulfed by a swarm of deadly insects.",
+      "to": "Someone is engulfed by a swarm of deadly insects."
+    },
+    {
+      "spells": [
+        "Dreams of Ayonae"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s head nods.",
+      "to": "Someone's head nods."
+    },
+    {
+      "spells": [
+        "Calming Visage"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player takes on a non-threatening visage.",
+      "to": "Someone takes on a non-threatening visage."
+    },
+    {
+      "spells": [
+        "Haunting Visage"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Player takes on a threatening visage.",
+      "to": "Someone takes on a threatening visage."
+    },
+    {
+      "spells": [
+        "Blessing of Aegolism"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s eye gleams with the power of Aegolism.",
+      "to": "Someone's eye gleams with the power of Aegolism."
+    },
+    {
+      "spells": [
+        "Slugs Healing"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You .",
+      "to": "You begin to feel healed by the slug."
+    },
+    {
+      "spells": [
+        "Slugs Healing"
+      ],
+      "field": "msgWearsOff",
+      "from": null,
+      "to": "You feel the slug spirit depart."
+    },
+    {
+      "spells": [
+        "Slugs Healing"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone .",
+      "to": "Someone is healed by the spirit of the slug."
+    },
+    {
+      "spells": [
+        "Snails Healing"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You .",
+      "to": "You being to feel healed by the snail."
+    },
+    {
+      "spells": [
+        "Snails Healing"
+      ],
+      "field": "msgWearsOff",
+      "from": null,
+      "to": "You feel the snail spirit depart."
+    },
+    {
+      "spells": [
+        "Snails Healing"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone .",
+      "to": "Someone is healed by the spirit of the snail."
+    },
+    {
+      "spells": [
+        "Resist Fire"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel resistant from fire.",
+      "to": "You feel resistant to fire."
+    },
+    {
+      "spells": [
+        "Resist Cold"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel resistant from cold.",
+      "to": "You feel resistant to cold."
+    },
+    {
+      "spells": [
+        "Resist Poison"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel resistant from poison.",
+      "to": "You feel resistant to poison."
+    },
+    {
+      "spells": [
+        "Resist Disease"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel resistant from disease.",
+      "to": "You feel resistant to disease."
+    },
+    {
+      "spells": [
+        "Resist Fire"
+      ],
+      "field": "msgWearsOff",
+      "from": "Your resist fire fades.",
+      "to": "Your fire resistance fades."
+    },
+    {
+      "spells": [
+        "Resist Magic"
+      ],
+      "field": "msgWearsOff",
+      "from": "Your resist magic fades.",
+      "to": "Your magic resistance fades."
+    },
+    {
+      "spells": [
+        "Ice Comet"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel your skin freeze.",
+      "to": "Your skin is rent by massive shards of deadly ice."
+    },
+    {
+      "spells": [
+        "Ice Comet"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's skin freezes.",
+      "to": "Someone 's skin is rent by massive shards of deadly ice."
+    },
+    {
+      "spells": [
+        "Frost Dagger"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You stagger as spirits of frost slam against you.",
+      "to": "You stagger as a dagger of frost slams into you."
+    },
+    {
+      "spells": [
+        "Frost Dagger"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone staggers as spirits of frost slam against them.",
+      "to": "Someone staggers as a dagger of frost slams into them."
+    },
+    {
+      "spells": [
+        "Frost Shard"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You stagger as spirits of frost slam against you.",
+      "to": "You stagger as a frost shard slams against you."
+    },
+    {
+      "spells": [
+        "Frost Shard"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone staggers as spirits of frost slam against them.",
+      "to": "Someone staggers as a frost shard slams against them."
+    },
+    {
+      "spells": [
+        "Supernova",
+        "Flame Song of Ro"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is immolated in flame.",
+      "to": "Someone is immolated by flame."
+    },
+    {
+      "spells": [
+        "Shield of Flame"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You are enveloped in flame.",
+      "to": "You are enveloped by flame."
+    },
+    {
+      "spells": [
+        "Inferno Shield",
+        "Shield of Flame",
+        "Shield of Lava"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is enveloped in flame.",
+      "to": "Someone is enveloped by flame."
+    },
+    {
+      "spells": [
+        "Ro's Fiery Sundering"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is immolated in blazing flames.",
+      "to": "Someone is immolated by blazing flames."
+    },
+    {
+      "spells": [
+        "Jyll's Wave of Heat"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is ashed by an intense wave of heat.",
+      "to": "Someone is incinerated by an intense wave of heat."
+    },
+    {
+      "spells": [
+        "Inferno of Al`Kabor"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You burn within the inferno of Al'Kabor.",
+      "to": "You burn within the inferno of Al`Kabor."
+    },
+    {
+      "spells": [
+        "Inferno of Al`Kabor"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone burns within the inferno of Al'Kabor.",
+      "to": "Someone burns within the inferno of Al`Kabor."
+    },
+    {
+      "spells": [
+        "Fury of Air"
+      ],
+      "field": "msgCastOnYou",
+      "from": "Lightning surges through your body.",
+      "to": "You are stunned by a gust of air."
+    },
+    {
+      "spells": [
+        "Fury of Air"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone has been struck by lightning.",
+      "to": "Someone has been stunned by a gust of air."
+    },
+    {
+      "spells": [
+        "Thunder Strike"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone has been struck by a Thunder Bolt.",
+      "to": "Someone has been struck by a thunderbolt."
+    },
+    {
+      "spells": [
+        "Thunderclap"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone has been thunder struck.",
+      "to": "Someone has been thunderstruck."
+    },
+    {
+      "spells": [
+        "Spirit of Lightning Strike"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone has been consumed by lightning.",
+      "to": "Someone is consumed by lightning."
+    },
+    {
+      "spells": [
+        "Elemental Mastery Strike"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is stunned a gust of pure elemental magic.",
+      "to": "Someone is stunned by a gust of pure elemental magic."
+    },
+    {
+      "spells": [
+        "Cascading Darkness",
+        "Dooming Darkness"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You are engulfed in darkness.",
+      "to": "You are engulfed by darkness."
+    },
+    {
+      "spells": [
+        "Ensnaring Roots"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone's feet become entwined.",
+      "to": "Someone is entwined by roots."
+    },
+    {
+      "spells": [
+        "Engulfing Roots",
+        "Grasping Roots"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's feet become entwined.",
+      "to": "Someone is entwined by roots."
+    },
+    {
+      "spells": [
+        "Enveloping Roots"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's feet become entwined.",
+      "to": "Someone becomes entwined in roots."
+    },
+    {
+      "spells": [
+        "Engorging Roots"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's feet become entangled.",
+      "to": "Someone is entangled by roots."
+    },
+    {
+      "spells": [
+        "Bonds of Force"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's feet are bound by strands of force.",
+      "to": "Someone is bound by strands of force."
+    },
+    {
+      "spells": [
+        "Winged Death"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is engulfed in a swarm of deadly insects.",
+      "to": "Someone is engulfed by a swarm of deadly insects."
+    },
+    {
+      "spells": [
+        "Torbas' Poison Blast"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is blasted by a jet of poison.",
+      "to": "Someone is blasted by a jet of Poison."
+    },
+    {
+      "spells": [
+        "Rotting Flesh"
+      ],
+      "field": "msgCastOnYou",
+      "from": "Your flesh beings to rot. You have taken 100 points of damage",
+      "to": "Your flesh begins to rot."
+    },
+    {
+      "spells": [
+        "Strong Poison"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You have been poisoned. (?)",
+      "to": "You have been poisoned."
+    },
+    {
+      "spells": [
+        "Strong Poison"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone has been poisoned. (?)",
+      "to": "Someone has been poisoned."
+    },
+    {
+      "spells": [
+        "Strong Poison"
+      ],
+      "field": "msgWearsOff",
+      "from": "The poison has run its course. (?)",
+      "to": "The poison has run its course."
+    },
+    {
+      "spells": [
+        "Oathbreaker's Curse"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel your skin combust.",
+      "to": "You feel torn between life and death."
+    },
+    {
+      "spells": [
+        "Oathbreaker's Curse"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone combusts.",
+      "to": "Someone is torn between life and death."
+    },
+    {
+      "spells": [
+        "Soul Orb"
+      ],
+      "field": "msgCastOnYou",
+      "from": "Your soul shivers in pain.",
+      "to": "You soul shivers in pain."
+    },
+    {
+      "spells": [
+        "Sonic Scream"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You let out a high pitched scream.",
+      "to": "You are wracked with pain."
+    },
+    {
+      "spells": [
+        "Sonic Scream"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone lets out a high pitched scream.",
+      "to": "Someone writhes in pain."
+    },
+    {
+      "spells": [
+        "Reckoning"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone has been struck by the judgement of the gods.",
+      "to": "Someone has been struck by the judgment of the gods."
+    },
+    {
+      "spells": [
+        "Holy Might"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is stunned.",
+      "to": "Someone is struck by a sudden force."
+    },
+    {
+      "spells": [
+        "Steelskin"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone's skin looks like steel.",
+      "to": "Someone's skin gleams like steel."
+    },
+    {
+      "spells": [
+        "Guardian"
+      ],
+      "field": "msgCastOnYou",
+      "from": "The protective presence of a guardian spirit surrounds you.",
+      "to": "The protective presence of a guardian spirit reassures you."
+    },
+    {
+      "spells": [
+        "Turtle Skin"
+      ],
+      "field": "msgCastOnYou",
+      "from": "Your skin turns hard as turtle shell.",
+      "to": "Your skin becomes as hard as turtle shell."
+    },
+    {
+      "spells": [
+        "Riotous Health"
+      ],
+      "field": "msgCastOnYou",
+      "from": "Your body shines with riotous health.",
+      "to": "Your body glows with riotous health."
+    },
+    {
+      "spells": [
+        "Riotous Health"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's body shines with riotous health.",
+      "to": "Someone 's body glows with riotous health."
+    },
+    {
+      "spells": [
+        "Glamour"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel charismatic.",
+      "to": "You feel glamorous."
+    },
+    {
+      "spells": [
+        "Glamour"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone looks charismatic.",
+      "to": "Someone looks glamorous."
+    },
+    {
+      "spells": [
+        "Radiant Visage"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone's face takes on a radiant visage.",
+      "to": "Someone's face glows radiantly."
+    },
+    {
+      "spells": [
+        "Levitate"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone's feet leave the ground.",
+      "to": "Someone floats into the air."
+    },
+    {
+      "spells": [
+        "O`Keil's Levity"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Target rises on a gust of hot air.",
+      "to": "Someone rises on a gust of hot wind."
+    },
+    {
+      "spells": [
+        "Blessing of the Squire"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Other_Player's hands have a subdued gold glow.",
+      "to": "Someone's hands gain a subdued gold glow."
+    },
+    {
+      "spells": [
+        "Symbol of Naltron"
+      ],
+      "field": "msgCastOnYou",
+      "from": "A mystic symbol flashes before your eyes.",
+      "to": "The symbol of Naltron flashes before your eyes."
+    },
+    {
+      "spells": [
+        "Call of Sky"
+      ],
+      "field": "msgCastOnYou",
+      "from": "The Call of Sky fills your weapons with power..",
+      "to": "The Call of Sky fills your weapons with power."
+    },
+    {
+      "spells": [
+        "Phantom Leather"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You are covered in illusionary leather armor.",
+      "to": "You are covered by illusionary leather armor."
+    },
+    {
+      "spells": [
+        "Dark Pact"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel your health begin to drain.",
+      "to": "You feel your health begin to drain away."
+    },
+    {
+      "spells": [
+        "Firefist"
+      ],
+      "field": "msgWearsOff",
+      "from": "Your hand extinguishes.",
+      "to": "Your hand is extinguished."
+    },
+    {
+      "spells": [
+        "Renew Summoning"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone 's form shimmers blue.",
+      "to": "Someone 's form shimmers red."
+    },
+    {
+      "spells": [
+        "Refresh Summoning"
+      ],
+      "field": "msgCastOnOther",
+      "from": "'s form shimmers red.",
+      "to": "Someone 's form shimmers red."
+    },
+    {
+      "spells": [
+        "Purifying Rhythms"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You feel an aura of vigorous protection surround you.",
+      "to": "You feel an aura of vigorous protection surrounding you."
+    },
+    {
+      "spells": [
+        "Shield of Songs"
+      ],
+      "field": "msgCastOnYou",
+      "from": "You are surrounded by a shield of song.",
+      "to": "You are surrounded by a shield of songs."
+    },
+    {
+      "spells": [
+        "Selo's Chords of Cessation"
+      ],
+      "field": "msgCastOnOther",
+      "from": "Someone is bound in chords of music.",
+      "to": "Someone is bound by chords of music."
+    },
+    {
+      "spells": [
+        "Lull",
+        "Soothe",
+        "Calm",
+        "Pacify",
+        "Wake of Tranquility"
+      ],
+      "field": "spellType",
+      "from": "Beneficial",
+      "to": "Detrimental"
+    },
+    {
+      "spells": [
+        "Lull Animal",
+        "Calm Animal",
+        "Harmony",
+        "Harmony of Nature"
+      ],
+      "field": "spellType",
+      "from": "Beneficial",
+      "to": "Detrimental"
+    },
+    {
+      "spells": [
+        "Numb the Dead",
+        "Rest the Dead"
+      ],
+      "field": "spellType",
+      "from": "Beneficial",
+      "to": "Detrimental"
+    },
+    {
+      "spells": [
+        "Kelin's Lugubrious Lament"
+      ],
+      "field": "spellType",
+      "from": "Beneficial",
+      "to": "Detrimental"
+    },
+    {
+      "spells": [
+        "Reoccurring Amnesia"
+      ],
+      "field": "spellType",
+      "from": "Beneficial",
+      "to": "Detrimental"
+    },
+    {
+      "spells": [
+        "Memory Blur",
+        "Mind Wipe",
+        "Blanket of Forgetfulness",
+        "Memory Flux"
+      ],
+      "field": "spellType",
+      "from": "Beneficial",
+      "to": "Detrimental"
+    },
+    {
+      "spells": [
+        "Atone"
+      ],
+      "field": "spellType",
+      "from": "Beneficial",
+      "to": "Detrimental"
+    }
+  ]
+}

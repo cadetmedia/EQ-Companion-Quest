@@ -1,0 +1,268 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The third kly imprecator's placeholder is \"whatever mob is standing near the lab table in that room\"; the page does not name it.",
+  "override": {
+    "giverLoc": {
+      "x": -150,
+      "y": 1005
+    },
+    "steps": [
+      {
+        "id": "91756ad8",
+        "kind": "talk",
+        "note": "standing on the parapet one level up in the SK guild, at +1005, -150",
+        "npc": "Lord Qyzar",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Talk to Lord Qyzar about the visceral dagger",
+        "zone": "East Cabilis"
+      },
+      {
+        "id": "2f77807f",
+        "kind": "travel",
+        "note": "scraps of paper called \"A Journal Entry\" which identify as \"Crusader Nodfod 1-6.\"",
+        "optional": true,
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Find the journal entries in the Crypt of Dalnir",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "f4d81eec",
+        "kind": "talk",
+        "note": "in the room at +150, -340, -180; does not respond to hails but offers clues if you ask the right questions",
+        "npc": "a spectral crusader",
+        "optional": true,
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Talk to a spectral crusader",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "d64efeef",
+        "kind": "kill",
+        "note": "spawns on the second floor, in an alcove at +260, -885, -80",
+        "npc": "a kly imprecator",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "Dagger Hilt"
+        ],
+        "text": "Kill the first kly imprecator",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "df0515b3",
+        "kind": "kill",
+        "note": "third floor, room with three decapitated statues; placeholder by the north wall at -45, -685, -190",
+        "npc": "an undead blacksmith",
+        "order": 4,
+        "part": "Walkthrough",
+        "receives": [
+          "Forge Hammer of Dalnir"
+        ],
+        "text": "Kill the undead blacksmith",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "6b3a07e9",
+        "kind": "kill",
+        "note": "PH will de-spawn after 8 minutes and then respawn after 12 minutes",
+        "npc": "a kly imprecator",
+        "order": 5,
+        "part": "Walkthrough",
+        "receives": [
+          "Sharp Metal Shard"
+        ],
+        "text": "Kill the second kly imprecator at the church altar",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "2549dbf8",
+        "kind": "kill",
+        "note": "PH will de-spawn after 8 minutes and then respawn after 12 minutes",
+        "npc": "a kly imprecator",
+        "order": 6,
+        "part": "Walkthrough",
+        "receives": [
+          "Jagged Metal Shard"
+        ],
+        "text": "Kill the third kly imprecator in the last room on the left before the dining room",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "43288c68",
+        "kind": "travel",
+        "note": "room down a passage on the right just before the Kly's room, at -230, +30, -180",
+        "order": 7,
+        "part": "Walkthrough",
+        "text": "Go to the Grand Forge",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "id": "c0c6c0c7",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Dagger Hilt"
+          },
+          {
+            "item": "Forge Hammer of Dalnir"
+          },
+          {
+            "item": "Sharp Metal Shard"
+          },
+          {
+            "item": "Jagged Metal Shard"
+          }
+        ],
+        "note": "The hammer and pieces are consumed.",
+        "order": 8,
+        "part": "Walkthrough",
+        "receives": [
+          "The Visceral Dagger"
+        ],
+        "text": "Combine the three dagger pieces and the hammer in the Grand Forge to create The Visceral Dagger",
+        "zone": "Crypt of Dalnir"
+      }
+    ]
+  },
+  "page": "Visceral Dagger",
+  "pageRev": 203625,
+  "pageid": 15670,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -150,
+      "y": 1005
+    },
+    "handIns": [],
+    "page": "Visceral Dagger",
+    "pageRev": 203625,
+    "prereqQuests": [],
+    "problems": [
+      "The third kly imprecator's placeholder is \"whatever mob is standing near the lab table in that room\"; the page does not name it."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "standing on the parapet one level up in the SK guild, at +1005, -150",
+        "npc": "Lord Qyzar",
+        "part": "Walkthrough",
+        "text": "Talk to Lord Qyzar about the visceral dagger",
+        "zone": "East Cabilis"
+      },
+      {
+        "kind": "travel",
+        "note": "scraps of paper called \"A Journal Entry\" which identify as \"Crusader Nodfod 1-6.\"",
+        "optional": true,
+        "part": "Walkthrough",
+        "text": "Find the journal entries in the Crypt of Dalnir",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "talk",
+        "note": "in the room at +150, -340, -180; does not respond to hails but offers clues if you ask the right questions",
+        "npc": "a spectral crusader",
+        "optional": true,
+        "part": "Walkthrough",
+        "text": "Talk to a spectral crusader",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "kill",
+        "note": "spawns on the second floor, in an alcove at +260, -885, -80",
+        "npc": "a kly imprecator",
+        "part": "Walkthrough",
+        "receives": [
+          "Dagger Hilt"
+        ],
+        "text": "Kill the first kly imprecator",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "kill",
+        "note": "third floor, room with three decapitated statues; placeholder by the north wall at -45, -685, -190",
+        "npc": "an undead blacksmith",
+        "part": "Walkthrough",
+        "receives": [
+          "Forge Hammer of Dalnir"
+        ],
+        "text": "Kill the undead blacksmith",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "kill",
+        "note": "PH will de-spawn after 8 minutes and then respawn after 12 minutes",
+        "npc": "a kly imprecator",
+        "part": "Walkthrough",
+        "receives": [
+          "Sharp Metal Shard"
+        ],
+        "text": "Kill the second kly imprecator at the church altar",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "kill",
+        "note": "PH will de-spawn after 8 minutes and then respawn after 12 minutes",
+        "npc": "a kly imprecator",
+        "part": "Walkthrough",
+        "receives": [
+          "Jagged Metal Shard"
+        ],
+        "text": "Kill the third kly imprecator in the last room on the left before the dining room",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "travel",
+        "note": "room down a passage on the right just before the Kly's room, at -230, +30, -180",
+        "part": "Walkthrough",
+        "text": "Go to the Grand Forge",
+        "zone": "Crypt of Dalnir"
+      },
+      {
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Dagger Hilt"
+          },
+          {
+            "item": "Forge Hammer of Dalnir"
+          },
+          {
+            "item": "Sharp Metal Shard"
+          },
+          {
+            "item": "Jagged Metal Shard"
+          }
+        ],
+        "note": "The hammer and pieces are consumed.",
+        "part": "Walkthrough",
+        "receives": [
+          "The Visceral Dagger"
+        ],
+        "text": "Combine the three dagger pieces and the hammer in the Grand Forge to create The Visceral Dagger",
+        "zone": "Crypt of Dalnir"
+      }
+    ],
+    "wikiFix": "Add a Checklist section listing the three kly imprecators, the undead blacksmith and the Grand Forge combine, as the Crusader's Test pages do."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "a2bcc8df9cdb",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "pageChanged"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section listing the three kly imprecators, the undead blacksmith and the Grand Forge combine, as the Crusader's Test pages do."
+}

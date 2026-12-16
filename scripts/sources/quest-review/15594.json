@@ -1,0 +1,315 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The amiable requirement names no faction, and the page has no Required Faction row to say which one. Jinkus's dialogue asks for the key phrases 'new to the Shamen o' Justice' and 'contribute to yer church'; no step names them. The Polar Bear Cloak is only occasional and the reward line names no item, so no receives is written for the last hand-in. The coin reward is stated but has no amount, so no coin is written.",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Requires amiable or better faction."
+      }
+    ],
+    "giverLoc": {
+      "x": 444,
+      "y": 315
+    },
+    "handIns": [
+      {
+        "item": "A Tattered Note"
+      },
+      {
+        "item": "Karana Clover Shipment"
+      }
+    ],
+    "steps": [
+      {
+        "id": "0ad95ae1",
+        "kind": "talk",
+        "npc": "Jinkus Felligan",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Talk to Jinkus Felligan in the Temple of the Tribunal",
+        "zone": "Halas"
+      },
+      {
+        "id": "96c46d58",
+        "kind": "talk",
+        "npc": "Holana Oleary",
+        "order": 1,
+        "receives": [
+          "A Tattered Note"
+        ],
+        "say": "Jinkus sent me",
+        "text": "Say \"Jinkus sent me\" to Holana Oleary",
+        "zone": "Halas"
+      },
+      {
+        "id": "b52a2835",
+        "kind": "travel",
+        "order": 2,
+        "part": "Traveling to the Western Karana fishing village",
+        "role": "action",
+        "text": "Travel to the Western Karana fishing village",
+        "zone": "Western Karana"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Wolves of the North",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Shamen of Justice",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Merchants of Halas",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Rogues of the White Rose",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Steel Warriors",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "A Tattered Note"
+          }
+        ],
+        "id": "47cc74af",
+        "kind": "give",
+        "npc": "Einhorst McMannus",
+        "order": 3,
+        "part": "Traveling to the Western Karana fishing village",
+        "receives": [
+          "Karana Clover Shipment"
+        ],
+        "text": "Hand the note to Einhorst McMannus",
+        "zone": "Western Karana"
+      },
+      {
+        "id": "cf6cda48",
+        "kind": "other",
+        "optional": true,
+        "order": 4,
+        "part": "Side Quest Opportunity",
+        "role": "advice",
+        "text": "Optional side quest: Lion Meat Shipment Quest"
+      },
+      {
+        "factions": [
+          {
+            "amount": 10,
+            "faction": "Shamen of Justice",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Merchants of Halas",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Circle of Unseen Hands",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Coalition of Tradefolk Underground",
+            "up": false
+          },
+          {
+            "amount": -2,
+            "faction": "Ebon Mask",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Karana Clover Shipment"
+          }
+        ],
+        "id": "dae24ba2",
+        "kind": "give",
+        "npc": "Holana Oleary",
+        "order": 5,
+        "text": "Give Karana Clover Shipment to Holana Oleary",
+        "zone": "Halas"
+      }
+    ]
+  },
+  "page": "Karana Clovers",
+  "pageRev": 174353,
+  "pageid": 15594,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "Requires amiable or better faction."
+      }
+    ],
+    "giverLoc": {
+      "x": 444,
+      "y": 315
+    },
+    "handIns": [
+      {
+        "item": "A Tattered Note"
+      },
+      {
+        "item": "Karana Clover Shipment"
+      }
+    ],
+    "page": "Karana Clovers",
+    "pageRev": 174353,
+    "prereqQuests": [],
+    "problems": [
+      "The amiable requirement names no faction, and the page has no Required Faction row to say which one.",
+      "Jinkus's dialogue asks for the key phrases 'new to the Shamen o' Justice' and 'contribute to yer church'; no step names them.",
+      "The Polar Bear Cloak is only occasional and the reward line names no item, so no receives is written for the last hand-in.",
+      "The coin reward is stated but has no amount, so no coin is written."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Jinkus Felligan",
+        "part": "Walkthrough",
+        "text": "Talk to Jinkus Felligan in the Temple of the Tribunal",
+        "zone": "Halas"
+      },
+      {
+        "kind": "talk",
+        "npc": "Holana Oleary",
+        "part": "Walkthrough",
+        "receives": [
+          "A Tattered Note"
+        ],
+        "say": "Jinkus sent me",
+        "text": "Talk to Holana Oleary in Ye Majik on the east side of Halas and say Jinkus sent me",
+        "zone": "Halas"
+      },
+      {
+        "kind": "travel",
+        "part": "Traveling to the Western Karana fishing village",
+        "role": "action",
+        "text": "Travel to the Western Karana fishing village",
+        "zone": "Western Karana"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Wolves of the North",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Shamen of Justice",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Merchants of Halas",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Rogues of the White Rose",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Steel Warriors",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "A Tattered Note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Einhorst McMannus",
+        "part": "Traveling to the Western Karana fishing village",
+        "receives": [
+          "Karana Clover Shipment"
+        ],
+        "text": "Hand the note to Einhorst McMannus",
+        "zone": "Western Karana"
+      },
+      {
+        "kind": "other",
+        "optional": true,
+        "part": "Side Quest Opportunity",
+        "role": "advice",
+        "text": "Optional side quest: Lion Meat Shipment Quest"
+      },
+      {
+        "factions": [
+          {
+            "amount": 10,
+            "faction": "Shamen of Justice",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Merchants of Halas",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Circle of Unseen Hands",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Coalition of Tradefolk Underground",
+            "up": false
+          },
+          {
+            "amount": -2,
+            "faction": "Ebon Mask",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Karana Clover Shipment"
+          }
+        ],
+        "kind": "give",
+        "npc": "Holana Oleary",
+        "part": "Side Quest Opportunity",
+        "text": "Hand the Karana Clover Shipment to Holana Oleary in Halas",
+        "zone": "Halas"
+      }
+    ],
+    "wikiFix": "Add a Checklist section listing the four steps (Jinkus, Holana, Einhorst, Holana turn-in) and name the faction in the amiable requirement."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "a934a2e3e9d2",
+  "signals": [
+    "uncoveredHandIn",
+    "unaccountedItems",
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section listing the four steps (Jinkus, Holana, Einhorst, Holana turn-in) and name the faction in the amiable requirement."
+}

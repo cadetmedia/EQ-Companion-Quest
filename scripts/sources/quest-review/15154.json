@@ -1,0 +1,259 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "No source is given for the Robe of the Lost Circle. Only charming is marked confirmed for the turn-in; Pacify, Pacify then Invisibility, and Feign Death are marked as needing confirmation. The broken flute is named but is not a required item, and no step says what to do with it beyond the Iksar twins.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Metal Pipe"
+      },
+      {
+        "item": "A Metal Pipe"
+      },
+      {
+        "item": "Robe of the Lost Circle"
+      }
+    ],
+    "steps": [
+      {
+        "id": "7f225a3f",
+        "kind": "talk",
+        "note": "located on a pyramid in the wizard spires at +981, +9057, +1102",
+        "npc": "Brother Balatin",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Hail Brother Balatin",
+        "zone": "Dreadlands"
+      },
+      {
+        "id": "06692f04",
+        "kind": "talk",
+        "npc": "Brother Balatin",
+        "order": 1,
+        "part": "Walkthrough",
+        "say": "I follow the brotherhood of the Lost Circle",
+        "text": "Say you follow the brotherhood of the Lost Circle",
+        "zone": "Dreadlands"
+      },
+      {
+        "id": "9de93390",
+        "kind": "talk",
+        "npc": "Brother Balatin",
+        "order": 2,
+        "part": "Walkthrough",
+        "say": "I am ready for the true drape",
+        "text": "Say you are ready for the true drape",
+        "zone": "Dreadlands"
+      },
+      {
+        "id": "07cd5a8a",
+        "kind": "other",
+        "note": "to me they will come along with your robe",
+        "order": 3,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Seek the broken flute of the master from the Iksar twins of Vistrei"
+      },
+      {
+        "id": "c448e4d7",
+        "kind": "kill",
+        "note": "identifies as Fi",
+        "npc": "an iksar betrayer",
+        "order": 4,
+        "part": "Walkthrough",
+        "receives": [
+          "Metal Pipe"
+        ],
+        "text": "Kill an iksar betrayer",
+        "zone": "Chardok"
+      },
+      {
+        "id": "c98a19a9",
+        "kind": "kill",
+        "note": "identifies as Zan",
+        "npc": "a drolvarg pawbuster",
+        "order": 5,
+        "part": "Walkthrough",
+        "receives": [
+          "A Metal Pipe"
+        ],
+        "text": "Kill a drolvarg pawbuster",
+        "zone": "Karnor's Castle"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Whistling Fist Brotherhood",
+            "up": true
+          },
+          {
+            "faction": "Combine Empire",
+            "up": true
+          },
+          {
+            "faction": "Swift Tails",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Metal Pipe"
+          },
+          {
+            "item": "A Metal Pipe"
+          },
+          {
+            "item": "Robe of the Lost Circle"
+          }
+        ],
+        "id": "d4d5cd0c",
+        "kind": "give",
+        "note": "Balatin despawns",
+        "npc": "Brother Balatin",
+        "order": 6,
+        "part": "Walkthrough",
+        "receives": [
+          "Robe of the Whistling Fists"
+        ],
+        "text": "Hand Metal Pipe, A Metal Pipe and Robe of the Lost Circle to Brother Balatin",
+        "warn": "While in sneak, do not hail him, he will turn and aggro you.",
+        "zone": "Dreadlands"
+      }
+    ]
+  },
+  "page": "The Lost Circle",
+  "pageRev": 203493,
+  "pageid": 15154,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Metal Pipe"
+      },
+      {
+        "item": "A Metal Pipe"
+      },
+      {
+        "item": "Robe of the Lost Circle"
+      }
+    ],
+    "page": "The Lost Circle",
+    "pageRev": 203493,
+    "prereqQuests": [],
+    "problems": [
+      "No source is given for the Robe of the Lost Circle.",
+      "Only charming is marked confirmed for the turn-in; Pacify, Pacify then Invisibility, and Feign Death are marked as needing confirmation.",
+      "The broken flute is named but is not a required item, and no step says what to do with it beyond the Iksar twins."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "located on a pyramid in the wizard spires at +981, +9057, +1102",
+        "npc": "Brother Balatin",
+        "part": "Walkthrough",
+        "text": "Hail Brother Balatin",
+        "zone": "Dreadlands"
+      },
+      {
+        "kind": "talk",
+        "npc": "Brother Balatin",
+        "part": "Walkthrough",
+        "say": "I follow the brotherhood of the Lost Circle",
+        "text": "Say you follow the brotherhood of the Lost Circle",
+        "zone": "Dreadlands"
+      },
+      {
+        "kind": "talk",
+        "npc": "Brother Balatin",
+        "part": "Walkthrough",
+        "say": "I am ready for the true drape",
+        "text": "Say you are ready for the true drape",
+        "zone": "Dreadlands"
+      },
+      {
+        "kind": "other",
+        "note": "to me they will come along with your robe",
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Seek the broken flute of the master from the Iksar twins of Vistrei"
+      },
+      {
+        "kind": "kill",
+        "note": "identifies as Fi",
+        "npc": "an iksar betrayer",
+        "part": "Walkthrough",
+        "receives": [
+          "Metal Pipe"
+        ],
+        "text": "Kill an iksar betrayer",
+        "zone": "Chardok"
+      },
+      {
+        "kind": "kill",
+        "note": "identifies as Zan",
+        "npc": "a drolvarg pawbuster",
+        "part": "Walkthrough",
+        "receives": [
+          "A Metal Pipe"
+        ],
+        "text": "Kill a drolvarg pawbuster",
+        "zone": "Karnor's Castle"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Whistling Fist Brotherhood",
+            "up": true
+          },
+          {
+            "faction": "Combine Empire",
+            "up": true
+          },
+          {
+            "faction": "Swift Tails",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Metal Pipe"
+          },
+          {
+            "item": "A Metal Pipe"
+          },
+          {
+            "item": "Robe of the Lost Circle"
+          }
+        ],
+        "kind": "give",
+        "note": "Balatin despawns",
+        "npc": "Brother Balatin",
+        "part": "Walkthrough",
+        "receives": [
+          "Robe of the Whistling Fists"
+        ],
+        "text": "Hand Metal Pipe, A Metal Pipe and Robe of the Lost Circle to Brother Balatin",
+        "warn": "While in sneak, do not hail him, he will turn and aggro you.",
+        "zone": "Dreadlands"
+      }
+    ],
+    "wikiFix": "Name where the Robe of the Lost Circle comes from, and mark each turn-in method as confirmed or not."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-11",
+  "rulesHash": "b77151311921",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "pageChanged"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Name where the Robe of the Lost Circle comes from, and mark each turn-in method as confirmed or not."
+}

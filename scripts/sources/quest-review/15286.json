@@ -1,0 +1,77 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Menkes Tabolet (\"Ask Menkes Tabolet for a lucky rat's foot necklace\")",
+    "a reward on a step: step \"Give Rat Foot, Rat Whiskers, Honey Mead to Menkes \": receives Rat's Foot Necklace the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Rat's Foot Necklace Quest",
+  "pageRev": 30621,
+  "pageid": 15286,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -298,
+      "y": -229
+    },
+    "handIns": [
+      {
+        "item": "Rat Foot"
+      },
+      {
+        "item": "Rat Whiskers"
+      },
+      {
+        "item": "Honey Mead"
+      }
+    ],
+    "page": "Rat's Foot Necklace Quest",
+    "pageRev": 30621,
+    "prereqQuests": [],
+    "problems": [
+      "The page does not say where to get a Rat Foot, Rat Whiskers or a Honey Mead."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Menkes Tabolet",
+        "part": "Walkthrough",
+        "say": "I want a lucky rat's foot necklace.",
+        "text": "Ask Menkes Tabolet for a lucky rat's foot necklace",
+        "zone": "Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "QeynosCitizen",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Rat Foot"
+          },
+          {
+            "item": "Rat Whiskers"
+          },
+          {
+            "item": "Honey Mead"
+          }
+        ],
+        "kind": "give",
+        "npc": "Menkes Tabolet",
+        "part": "Walkthrough",
+        "receives": [
+          "Rat's Foot Necklace"
+        ],
+        "text": "Hand Menkes Tabolet a Rat Foot, Rat Whiskers and a Honey Mead",
+        "zone": "Qeynos"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "98f74d37b883",
+  "verdict": "agrees"
+}

@@ -1,0 +1,92 @@
+{
+  "pulledAt": "2026-11-28T23:30:24.256Z",
+  "sheet": {
+    "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTNj3GiLZ4nXBfLkGEB2iGkJy_WV4Mfkth5nwyg3pSfjJEiEreIsspJhIcSZAIS5hbSDwZbawzk4jEz/pubhtml",
+    "title": "EQ Legends Tradeskill Guide",
+    "tabs": [
+      {
+        "name": "Welcome",
+        "gid": "1848784077",
+        "file": "sheet/Welcome.csv",
+        "bytes": 893,
+        "sha256": "cf0ccdfb616e324ddbff1610ff2699f6c7b554074dff2c5ebf8795d9b2db267f"
+      },
+      {
+        "name": "Overview",
+        "gid": "0",
+        "file": "sheet/Overview.csv",
+        "bytes": 837,
+        "sha256": "dcffaeef749fa09461a6112a2f759802f9552665fd48bd189eca29d44fe6957e"
+      },
+      {
+        "name": "Alchemy",
+        "gid": "1909290481",
+        "file": "sheet/Alchemy.csv",
+        "bytes": 1297,
+        "sha256": "7d32ef48cdeb3997595e40a44571ca50d35f1df8d472725dd83ff1f2c90b91b5"
+      },
+      {
+        "name": "Baking",
+        "gid": "2126140250",
+        "file": "sheet/Baking.csv",
+        "bytes": 2823,
+        "sha256": "b84895f2677355c2b32fa6acfa817b7dd61ba60d2291931fcd5b746a9a310155"
+      },
+      {
+        "name": "Blacksmithing",
+        "gid": "1131536115",
+        "file": "sheet/Blacksmithing.csv",
+        "bytes": 2857,
+        "sha256": "e9563bb143ca0826a07f0374c25534e7e2f2677c3c419c51ca54cfd2fe98a385"
+      },
+      {
+        "name": "Brewing",
+        "gid": "554177470",
+        "file": "sheet/Brewing.csv",
+        "bytes": 1202,
+        "sha256": "be34e33202ef6ccbeecadb4b243439b86ad63a2f1f6c74e3cb15620909df31ab"
+      },
+      {
+        "name": "Fletching",
+        "gid": "705688313",
+        "file": "sheet/Fletching.csv",
+        "bytes": 2945,
+        "sha256": "3eb820c9fb192e62748712c73e1aba328375b093c414146173c6b571985a72c9"
+      },
+      {
+        "name": "Jewelcrafting",
+        "gid": "1243487254",
+        "file": "sheet/Jewelcrafting.csv",
+        "bytes": 1343,
+        "sha256": "599d0029176220b32736680a7eba212d36e79bade92ffcb05cd8d6518e466d10"
+      },
+      {
+        "name": "Pottery",
+        "gid": "1240291122",
+        "file": "sheet/Pottery.csv",
+        "bytes": 1828,
+        "sha256": "96dbbc2f74db9422661b6907280b0c6ee38c83784e0c9ca855eaaadb569bcc30"
+      },
+      {
+        "name": "Tailoring",
+        "gid": "789035462",
+        "file": "sheet/Tailoring.csv",
+        "bytes": 1599,
+        "sha256": "aa401829100cd417663e9075ddcbbcd31484e81e1afd5607cf921f9fa7e17904"
+      },
+      {
+        "name": "Tinkering",
+        "gid": "929336399",
+        "file": "sheet/Tinkering.csv",
+        "bytes": 2030,
+        "sha256": "0504c24dd83f0314c98546924bafb59a4fd431b7175b54ae0ffb266fce9fe345"
+      }
+    ]
+  },
+  "recipes": {
+    "url": "https://drive.google.com/file/d/1VcUmqXTclXafiMxQvCr2G5HvtgRc7ew5/view",
+    "file": "kornerstore.ods",
+    "bytes": 26825,
+    "sha256": "62c80ba47622fd3d31a7e7b202791a9b847dadf92c8b1b9ae4c8d09e62eeb7b1"
+  }
+}

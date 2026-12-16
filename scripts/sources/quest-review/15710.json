@@ -1,0 +1,128 @@
+{
+  "by": "owner",
+  "note": "The page is a list of recipes, not steps (\"For the X, give ... to Y\", one line per gem): four independent options, and you make only the gems you want. \"options\": true draws each gem hand-in as a root of its own (none takes the Lambent Stone back from another), asks the one shared Lambent Stone the most one option asks, and counts the quest done when any gem is made. The Lambent Stone drops from Antonican giants (hill, ice, sand). The 550 gold buys the Fire Opal for the Lambent Fire Opal option only (Genni).",
+  "override": {
+    "options": true,
+    "steps": [
+      {
+        "coin": "550 gold",
+        "id": "ad8b0085",
+        "kind": "give",
+        "npc": "Genni",
+        "order": 0,
+        "receives": [
+          "Fire Opal"
+        ],
+        "text": "For the Fire Opal, give 550 gold to Genni"
+      },
+      {
+        "gives": [
+          {
+            "count": 2,
+            "item": "Fire Opal"
+          },
+          {
+            "item": "Lambent Stone"
+          }
+        ],
+        "id": "fe2b21ed",
+        "kind": "give",
+        "npc": "Ostorm",
+        "order": 1,
+        "receives": [
+          "Lambent Fire Opal"
+        ],
+        "text": "For the Lambent Fire Opal, give two fire opals and one Lambent Stone to Ostorm"
+      },
+      {
+        "gives": [
+          {
+            "count": 2,
+            "item": "Star Ruby"
+          },
+          {
+            "item": "Lambent Stone"
+          }
+        ],
+        "id": "77a7f852",
+        "kind": "give",
+        "npc": "Genni",
+        "order": 2,
+        "receives": [
+          "Lambent Star Ruby"
+        ],
+        "text": "For the Lambent Star Ruby, give two Star Rubies and one Lambent Stone to Genni"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Temple Of Sol Ro",
+            "up": true
+          },
+          {
+            "faction": "Shadowed Men",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "count": 2,
+            "item": "Sapphire"
+          },
+          {
+            "item": "Lambent Stone"
+          }
+        ],
+        "id": "11c399fc",
+        "kind": "give",
+        "npc": "Gardern",
+        "order": 3,
+        "receives": [
+          "Lambent Sapphire"
+        ],
+        "text": "For the Lambent Sapphire, give two sapphires and one Lambent Stone to Gardern"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Temple Of Sol Ro",
+            "up": true
+          },
+          {
+            "faction": "Shadowed Men",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "count": 2,
+            "item": "Ruby"
+          },
+          {
+            "item": "Lambent Stone"
+          }
+        ],
+        "id": "a60abbee",
+        "kind": "give",
+        "npc": "Vilissia",
+        "order": 4,
+        "receives": [
+          "Lambent Ruby"
+        ],
+        "text": "For the Lambent Ruby, give two rubies and one Lambent Stone to Vilissia"
+      }
+    ]
+  },
+  "page": "Bard Lambent Gems",
+  "pageRev": 31469,
+  "pageid": 15710,
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "4315cc65720a",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override"
+}

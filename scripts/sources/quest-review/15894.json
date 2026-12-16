@@ -1,0 +1,67 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "page": "Letter to Master Whoopal",
+  "pageRev": 31837,
+  "pageid": 15894,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Leatherfoot Raider Orders"
+      }
+    ],
+    "page": "Letter to Master Whoopal",
+    "pageRev": 31837,
+    "prereqQuests": [],
+    "problems": [],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Wallin Slyfoot",
+        "part": "Walkthrough",
+        "receives": [
+          "Leatherfoot Raider Orders"
+        ],
+        "say": "Yes, I will assist you",
+        "text": "Agree to carry Wallin Slyfoot's letter to Master Whoopal to receive the Leatherfoot Raider Orders",
+        "zone": "West Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Mayor Gubbin",
+            "up": true
+          },
+          {
+            "faction": "Storm Reapers",
+            "up": true
+          },
+          {
+            "faction": "Merchants of Rivervale",
+            "up": true
+          },
+          {
+            "faction": "Unkempt Druids",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Leatherfoot Raider Orders"
+          }
+        ],
+        "kind": "give",
+        "npc": "Master Whoopal",
+        "part": "Walkthrough",
+        "text": "Give Leatherfoot Raider Orders to Master Whoopal",
+        "zone": "Nektulos Forest"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "a1fc551fd4d6",
+  "verdict": "agrees"
+}

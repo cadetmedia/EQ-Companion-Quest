@@ -1,0 +1,71 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Romar Sunto (\"Ask Romar Sunto what darkwood staves are\")",
+    "the no-step fallback draws it: a step the rules lack: give Romar Sunto [Lambent Stone, Darkwood Staff] (\"Bring Romar Sunto a Lambent Stone for a Darkwood Staff\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Darkwood Staff Quest",
+  "pageRev": 30965,
+  "pageid": 15458,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 90,
+      "y": 385
+    },
+    "handIns": [
+      {
+        "item": "Lambent Stone"
+      }
+    ],
+    "page": "Darkwood Staff Quest",
+    "pageRev": 30965,
+    "prereqQuests": [],
+    "problems": [
+      "The page names a hill giant, a sand giant and a griffin as sources of the Lambent Stone but gives no zone for them.",
+      "The page calls this a subset of the Staff of Temperate Flux Quest and does not say whether that quest must be done first."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Romar Sunto",
+        "part": "Walkthrough",
+        "say": "What darkwood staves?",
+        "text": "Ask Romar Sunto what darkwood staves are",
+        "zone": "Temple of Solusek Ro"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Temple Of Sol Ro",
+            "up": true
+          },
+          {
+            "faction": "Shadowed Men",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Lambent Stone"
+          }
+        ],
+        "kind": "give",
+        "npc": "Romar Sunto",
+        "part": "Walkthrough",
+        "receives": [
+          "Darkwood Staff"
+        ],
+        "text": "Bring Romar Sunto a Lambent Stone for a Darkwood Staff",
+        "zone": "Temple of Solusek Ro"
+      }
+    ],
+    "wikiFix": "Add the zone where the Lambent Stone is found to a Checklist line under the walkthrough."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "bb4f7393b0f4",
+  "verdict": "agrees"
+}

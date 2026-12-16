@@ -1,0 +1,122 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The page is marked Unsolved: no confirmed reward, completion or dialogue for a finished quest is given. The Classes entry is '?'; the page asks for dialogues, /loc and in-game names it does not have. One reader's report says handing the legs got nothing back; whether the hand-in does anything is unverified. The Terrorantula is described as pretty high level with no level given.",
+  "override": {
+    "handIns": [
+      {
+        "item": "legs off Terrorantula"
+      }
+    ],
+    "steps": [
+      {
+        "id": "6be093b0",
+        "kind": "talk",
+        "npc": "Blixkin Entopop",
+        "optional": true,
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Talk to Blixkin Entopop about the Terrorantula",
+        "zone": "Misty Thicket"
+      },
+      {
+        "id": "b38960e2",
+        "kind": "kill",
+        "note": "can be found in South Ro; known to drop various body parts, particularly legs",
+        "npc": "Terrorantula",
+        "optional": true,
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Kill Terrorantula",
+        "zone": "Southern Desert of Ro"
+      },
+      {
+        "gives": [
+          {
+            "item": "legs off Terrorantula"
+          }
+        ],
+        "id": "b1698b3a",
+        "kind": "give",
+        "note": "no dialog or acknowledgement aside from eating them",
+        "npc": "Blixkin Entopop",
+        "optional": true,
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Hand the legs off Terrorantula to Blixkin Entopop",
+        "zone": "Misty Thicket"
+      }
+    ]
+  },
+  "page": "Terrorantula Quest",
+  "pageRev": 31253,
+  "pageid": 15602,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "legs off Terrorantula"
+      }
+    ],
+    "page": "Terrorantula Quest",
+    "pageRev": 31253,
+    "prereqQuests": [],
+    "problems": [
+      "The page is marked Unsolved: no confirmed reward, completion or dialogue for a finished quest is given.",
+      "The Classes entry is '?'; the page asks for dialogues, /loc and in-game names it does not have.",
+      "One reader's report says handing the legs got nothing back; whether the hand-in does anything is unverified.",
+      "The Terrorantula is described as pretty high level with no level given."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Blixkin Entopop",
+        "optional": true,
+        "part": "Walkthrough",
+        "text": "Talk to Blixkin Entopop about the Terrorantula",
+        "zone": "Misty Thicket"
+      },
+      {
+        "kind": "kill",
+        "note": "can be found in South Ro; known to drop various body parts, particularly legs",
+        "npc": "Terrorantula",
+        "optional": true,
+        "part": "Walkthrough",
+        "text": "Kill Terrorantula",
+        "zone": "Southern Desert of Ro"
+      },
+      {
+        "gives": [
+          {
+            "item": "legs off Terrorantula"
+          }
+        ],
+        "kind": "give",
+        "note": "no dialog or acknowledgement aside from eating them",
+        "npc": "Blixkin Entopop",
+        "optional": true,
+        "part": "Walkthrough",
+        "text": "Hand the legs off Terrorantula to Blixkin Entopop",
+        "zone": "Misty Thicket"
+      }
+    ],
+    "wikiFix": "Replace the Unsolved template with the confirmed steps and reward, or state that the quest is broken; add Blixkin's dialogue and the Terrorantula's /loc."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "8ce8ee5914ff",
+  "signals": [
+    "unsolved"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"legs off Terrorantula\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Replace the Unsolved template with the confirmed steps and reward, or state that the quest is broken; add Blixkin's dialogue and the Terrorantula's /loc."
+}

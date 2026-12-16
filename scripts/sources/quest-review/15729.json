@@ -1,0 +1,106 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "'You should have sow on at this point' is unclear; the tip for catching the spy is not readable as written. The page says the spy is a Dorn imposter but does not say how the quest starts or whether Dorn must die first every time. The page says the spy appears only 'on occasion' and gives no rate. The page's own note asks for dialogues, faction hits and item and mob names that it does not give.",
+  "override": {
+    "steps": [
+      {
+        "id": "f889ee22",
+        "kind": "kill",
+        "note": "on occasion a dark elf spy will appear and head towards the zone",
+        "npc": "Dorn B`Dynn",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Kill Dorn B`Dynn",
+        "zone": "Northern Desert of Ro"
+      },
+      {
+        "id": "5ac1090d",
+        "kind": "kill",
+        "note": "he runs pretty fast",
+        "npc": "a dark elf spy",
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Catch and kill the dark elf spy",
+        "zone": "Northern Desert of Ro"
+      },
+      {
+        "id": "9f6d08b9",
+        "kind": "kill",
+        "note": "background on the dungeon Charisis (Howling Stones) and some clues on how to get the key to enter",
+        "npc": "a spider-like critter",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Charasis Tome"
+        ],
+        "text": "Kill the spider-like critter that springs from the spy's body",
+        "zone": "Northern Desert of Ro"
+      }
+    ]
+  },
+  "page": "The Broodling",
+  "pageRev": 173470,
+  "pageid": 15729,
+  "reading": {
+    "factionGates": [],
+    "handIns": [],
+    "page": "The Broodling",
+    "pageRev": 173470,
+    "prereqQuests": [],
+    "problems": [
+      "'You should have sow on at this point' is unclear; the tip for catching the spy is not readable as written.",
+      "The page says the spy is a Dorn imposter but does not say how the quest starts or whether Dorn must die first every time.",
+      "The page says the spy appears only 'on occasion' and gives no rate.",
+      "The page's own note asks for dialogues, faction hits and item and mob names that it does not give."
+    ],
+    "steps": [
+      {
+        "kind": "kill",
+        "note": "on occasion a dark elf spy will appear and head towards the zone",
+        "npc": "Dorn B`Dynn",
+        "part": "Walkthrough",
+        "text": "Kill Dorn B`Dynn",
+        "zone": "Northern Desert of Ro"
+      },
+      {
+        "kind": "kill",
+        "note": "he runs pretty fast",
+        "npc": "a dark elf spy",
+        "part": "Walkthrough",
+        "text": "Catch and kill the dark elf spy",
+        "zone": "Northern Desert of Ro"
+      },
+      {
+        "kind": "kill",
+        "note": "background on the dungeon Charisis (Howling Stones) and some clues on how to get the key to enter",
+        "npc": "a spider-like critter",
+        "part": "Walkthrough",
+        "receives": [
+          "Charasis Tome"
+        ],
+        "text": "Kill the spider-like critter that springs from the spy's body",
+        "zone": "Northern Desert of Ro"
+      }
+    ],
+    "wikiFix": "Rewrite the walkthrough as numbered steps: how to start, kill Dorn, catch the spy, kill the critter, and state the spy tip clearly."
+  },
+  "reason": "ambiguous",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "8ce8ee5914ff",
+  "signals": [
+    "unsolved"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "npc \"a dark elf spy\": not in our data",
+      "npc \"a spider-like critter\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Rewrite the walkthrough as numbered steps: how to start, kill Dorn, catch the spy, kill the critter, and state the spy tip clearly."
+}

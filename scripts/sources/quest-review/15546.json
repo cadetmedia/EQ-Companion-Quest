@@ -1,0 +1,152 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "The Milea say line yields A Sealed Note, which is handed to Milea Clothspinner in East Karana; the reward is only 'a minor reward (such as a Grizzly Hide Cloak)', so no receipt is written, and the faction names are written unspaced on the page.",
+  "override": {
+    "handIns": [
+      {
+        "item": "A Sealed Note"
+      }
+    ],
+    "steps": [
+      {
+        "id": "53014cd1",
+        "kind": "talk",
+        "npc": "Plagus Ladeson",
+        "order": 0,
+        "say": "Milea",
+        "text": "Say \"Milea\" to Plagus Ladeson",
+        "zone": "Freeport"
+      },
+      {
+        "id": "9f75f0f4",
+        "kind": "talk",
+        "npc": "Plagus Ladeson",
+        "order": 1,
+        "receives": [
+          "A Sealed Note"
+        ],
+        "say": "Milea is in East Karana",
+        "text": "Say \"Milea is in East Karana\" to Plagus Ladeson",
+        "zone": "Freeport"
+      },
+      {
+        "factions": [
+          {
+            "faction": "SteelWarriors",
+            "up": true
+          },
+          {
+            "faction": "GuardsofQeynos",
+            "up": true
+          },
+          {
+            "faction": "CorruptQeynosGuards",
+            "up": false
+          },
+          {
+            "faction": "FreeportMilitia",
+            "up": false
+          },
+          {
+            "faction": "KnightsofTruth",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "A Sealed Note"
+          }
+        ],
+        "id": "0f691bd0",
+        "kind": "give",
+        "note": "at the end of the gorge that runs next to the ramp to Highhold",
+        "npc": "Milea Clothspinner",
+        "order": 2,
+        "text": "Hand A Sealed Note to Milea Clothspinner",
+        "zone": "East Karana"
+      }
+    ]
+  },
+  "page": "Hopeless Love, Part 1",
+  "pageRev": 31141,
+  "pageid": 15546,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "A Sealed Note"
+      }
+    ],
+    "page": "Hopeless Love, Part 1",
+    "pageRev": 31141,
+    "prereqQuests": [],
+    "problems": [
+      "The reward is 'a minor reward (such as a Grizzly Hide Cloak)'; the page does not fix the item.",
+      "Faction names are written without spaces (SteelWarriors, GuardsofQeynos and others) and are not links."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Plagus Ladeson",
+        "part": "Walkthrough",
+        "receives": [
+          "A Sealed Note"
+        ],
+        "text": "Tell Plagus Ladeson you have seen Milea in East Karana",
+        "zone": "Freeport"
+      },
+      {
+        "factions": [
+          {
+            "faction": "SteelWarriors",
+            "up": true
+          },
+          {
+            "faction": "GuardsofQeynos",
+            "up": true
+          },
+          {
+            "faction": "CorruptQeynosGuards",
+            "up": false
+          },
+          {
+            "faction": "FreeportMilitia",
+            "up": false
+          },
+          {
+            "faction": "KnightsofTruth",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "A Sealed Note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Milea Clothspinner",
+        "part": "Walkthrough",
+        "text": "Hand A Sealed Note to Milea Clothspinner",
+        "zone": "East Karana"
+      }
+    ],
+    "wikiFix": "Write the five faction names with spaces and as links, for example [[Steel Warriors]], and name the reward item."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "fb43bc305ff7",
+  "signals": [
+    "stepsPartial"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section (say Milea is in East Karana to Plagus Ladeson; give A Sealed Note to Milea Clothspinner), write the faction names as links with spaces, and name the reward item."
+}

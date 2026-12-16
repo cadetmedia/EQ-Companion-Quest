@@ -1,0 +1,196 @@
+{
+  "by": "owner",
+  "note": "The page has two turn-ins to Marton (the baby, then eye, journal and intermediate Gnoll Slayer); the second is a checklist the parser read as a loot step.",
+  "override": {
+    "factionGates": [
+      {
+        "faction": "Merchants of Qeynos",
+        "standing": "Dubious",
+        "text": "This quest may be completed at Dubious faction."
+      }
+    ],
+    "handIns": [
+      {
+        "item": "Baby Joseph Sayer"
+      },
+      {
+        "item": "Gnoll's Eye"
+      },
+      {
+        "item": "Journal of Greater Enchantment"
+      },
+      {
+        "item": "Gnoll Slayer"
+      }
+    ],
+    "steps": [
+      {
+        "id": "fd7d91f5",
+        "kind": "travel",
+        "npc": "Marton Sayer",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Find Marton Sayer in a cottage in Qeynos Hills",
+        "zone": "Qeynos Hills"
+      },
+      {
+        "id": "26a77c90",
+        "kind": "talk",
+        "npc": "Marton Sayer",
+        "order": 1,
+        "part": "Walkthrough",
+        "say": "What is Gnoll Slayer?",
+        "text": "Ask Marton Sayer what Gnoll Slayer is",
+        "zone": "Qeynos Hills"
+      },
+      {
+        "id": "a0492ab0",
+        "kind": "kill",
+        "npc": "Lord Elgnub",
+        "order": 2,
+        "receives": [
+          "Baby Joseph Sayer"
+        ],
+        "text": "Kill Lord Elgnub and loot Baby Joseph Sayer",
+        "zone": "Blackburrow"
+      },
+      {
+        "factions": [
+          {
+            "amount": 20,
+            "faction": "Merchants of Qeynos",
+            "up": true
+          },
+          {
+            "amount": -4,
+            "faction": "Circle of Unseen Hands",
+            "up": false
+          },
+          {
+            "amount": 5,
+            "faction": "Antonius Bayle",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Guards of Qeynos",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Baby Joseph Sayer"
+          }
+        ],
+        "id": "b50d447d",
+        "kind": "give",
+        "npc": "Marton Sayer",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "Gnoll Slayer"
+        ],
+        "text": "Give Baby Joseph Sayer to Marton Sayer",
+        "zone": "Qeynos Hills"
+      },
+      {
+        "id": "53eb8d45",
+        "kind": "travel",
+        "order": 4,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Head to Splitpaw Lair",
+        "zone": "Splitpaw Lair"
+      },
+      {
+        "id": "e7bcbcb1",
+        "kind": "kill",
+        "npc": "a one-eyed gnoll",
+        "order": 5,
+        "receives": [
+          "Gnoll's Eye"
+        ],
+        "text": "Kill a one-eyed gnoll",
+        "zone": "Splitpaw Lair"
+      },
+      {
+        "id": "fa2f0699",
+        "kind": "kill",
+        "npc": "a Lteth Val Scribe",
+        "order": 6,
+        "receives": [
+          "Journal of Greater Enchantment"
+        ],
+        "text": "Kill a Lteth Val Scribe",
+        "zone": "Splitpaw Lair"
+      },
+      {
+        "factions": [
+          {
+            "amount": 125,
+            "faction": "Merchants of Qeynos",
+            "up": true
+          },
+          {
+            "amount": -40,
+            "faction": "Circle of Unseen Hands",
+            "up": false
+          },
+          {
+            "amount": 30,
+            "faction": "Antonius Bayle",
+            "up": true
+          },
+          {
+            "amount": 20,
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "amount": 40,
+            "faction": "Guards of Qeynos",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Gnoll's Eye"
+          },
+          {
+            "item": "Journal of Greater Enchantment"
+          },
+          {
+            "item": "Gnoll Slayer"
+          }
+        ],
+        "id": "92fce32f",
+        "kind": "give",
+        "npc": "Marton Sayer",
+        "order": 7,
+        "receives": [
+          "Gnoll Slayer (final)"
+        ],
+        "text": "Loot Journal of Greater Enchantment",
+        "zone": "Qeynos Hills"
+      }
+    ]
+  },
+  "page": "The Gnoll Slayer",
+  "pageRev": 176285,
+  "pageid": 15293,
+  "reason": "format",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "b365788556bc",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Close the unclosed blockquote/bold tags around Marton's lines and add 'Give [[Baby Joseph Sayer]] to [[Marton Sayer]]' as a checklist line."
+}

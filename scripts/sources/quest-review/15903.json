@@ -1,0 +1,48 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Nultal Malfoot (\"Hail Nultal Malfoot and ask for healing\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Healing Quest",
+  "pageRev": 31855,
+  "pageid": 15903,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 153.87,
+      "y": 796.44
+    },
+    "handIns": [],
+    "page": "Healing Quest",
+    "pageRev": 31855,
+    "prereqQuests": [],
+    "problems": [
+      "Minimum level and related zones and NPCs are blank, and classes is '?'.",
+      "The dialogue offers 'return skunk glands' as another option, with no walkthrough for it."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Nultal Malfoot",
+        "part": "Walkthrough",
+        "say": "I need healing.",
+        "text": "Hail Nultal Malfoot and ask for healing",
+        "zone": "North Kaladim"
+      },
+      {
+        "coin": "3 gold",
+        "kind": "give",
+        "npc": "Nultal Malfoot",
+        "part": "Walkthrough",
+        "text": "Hand Nultal 3 gold for the healing",
+        "zone": "North Kaladim"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "d335df34d25e",
+  "verdict": "agrees"
+}

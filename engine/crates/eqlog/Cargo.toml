@@ -1,0 +1,31 @@
+[package]
+name = "eqlog"
+description = "The EverQuest Legends log parser: bytes in, canonical events out (JOS-469 phase 1)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+regex = "1"
+# The gate prefilter's one-pass substring scan (parse/needles.rs); already in the lockfile as a
+# dependency of `regex`, so no new crate is vendored.
+aho-corasick = "1.1"
+# The line splitter's and line-terminator test's byte search (scan.rs, parse/mod.rs); already in
+# the lockfile as a dependency of `regex`, so no new crate is vendored.
+memchr = "2"
+# Local wall clock -> instant (timestamp.rs). The zone database is jiff's BUNDLED copy on every
+# platform (`tzdb-bundle-always`, no `tzdb-zoneinfo`), as the compiled-in chrono-tz tables were: one
+# set of zone names and rules wherever the engine runs. `tz-fat` fills the slim bundled data out
+# with explicit transitions when a zone loads, so a lookup is a search rather than a POSIX-rule
+# evaluation. No `tz-system`: the host zone is still named by iana-time-zone below, as before.
+jiff = { version = "1", default-features = false, features = [
+  "std",
+  "tz-fat",
+  "tzdb-bundle-always",
+  "perf-inline",
+] }
+iana-time-zone = "0.1"

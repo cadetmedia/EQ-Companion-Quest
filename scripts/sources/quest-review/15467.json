@@ -1,0 +1,60 @@
+{
+  "by": "ai",
+  "minor": [
+    "a reward on a step: step \"Give Ruby, Black Sapphire to Niblek\": receives Piece of Medallion the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Niblek's Gems",
+  "pageRev": 129204,
+  "pageid": 15467,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Ruby"
+      },
+      {
+        "item": "Black Sapphire"
+      }
+    ],
+    "page": "Niblek's Gems",
+    "pageRev": 129204,
+    "prereqQuests": [],
+    "problems": [
+      "The NOTE names Green Goblin Skin and Mt. Death Mineral Salts as faction turn-ins, and the catalog lists them as required items, but the page never says to hand either to Niblek; no step or hand-in carries them.",
+      "The level line reads '50+ (not correct, did on level 39)'; the page states no minimum level.",
+      "'Cons indifferent' describes Niblek's con colour, not a faction requirement; no gate is written."
+    ],
+    "steps": [
+      {
+        "gives": [
+          {
+            "item": "Ruby"
+          },
+          {
+            "item": "Black Sapphire"
+          }
+        ],
+        "kind": "give",
+        "npc": "Niblek",
+        "part": "Walkthrough",
+        "receives": [
+          "Piece of Medallion"
+        ],
+        "text": "Give a Ruby and a Black Sapphire to Niblek",
+        "zone": "Chardok"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: Give a [[Ruby]] and a [[Black Sapphire]] to [[Niblek]] (to receive Piece of Medallion), and state the minimum level."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "4b9933d4740a",
+  "signals": [
+    "uncoveredHandIn",
+    "unaccountedItems",
+    "factionWordNoGate"
+  ],
+  "verdict": "agrees"
+}

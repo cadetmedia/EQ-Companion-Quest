@@ -1,0 +1,90 @@
+{
+  "by": "ai",
+  "minor": [
+    "where a handed item comes from: a step the rules lack: loot a zombie sailor [Blurred Map] (\"Loot Blurred Map from a zombie sailor\")",
+    "the giver position: giver at 65, -507 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Blurred Map Quest",
+  "pageRev": 31177,
+  "pageid": 15564,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Amiable",
+        "text": "You must have Amiable faction to complete this quest."
+      }
+    ],
+    "giverLoc": {
+      "x": -507,
+      "y": 65
+    },
+    "handIns": [
+      {
+        "item": "Blurred Map"
+      }
+    ],
+    "page": "Blurred Map Quest",
+    "pageRev": 31177,
+    "prereqQuests": [
+      "Kobold Killing"
+    ],
+    "problems": [
+      "The Walkthrough says the Amiable requirement applies to the quest but names no faction.",
+      "The page does not name the item given as the reward; Tabure's line says 'these' with no item named.",
+      "The Blurred Map is a random loot from a zombie sailor, and the page gives no rate or count."
+    ],
+    "steps": [
+      {
+        "kind": "loot",
+        "npc": "a zombie sailor",
+        "part": "Walkthrough",
+        "receives": [
+          "Blurred Map"
+        ],
+        "text": "Loot Blurred Map from a zombie sailor",
+        "zone": "Erud's Crossing"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Steel Warriors",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "The Freeport Militia",
+            "up": false
+          },
+          {
+            "faction": "Corrupt Qeynos Guards",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Blurred Map"
+          }
+        ],
+        "kind": "give",
+        "npc": "Tabure Ahendle",
+        "part": "Walkthrough",
+        "text": "Hand Blurred Map to Tabure Ahendle",
+        "zone": "South Qeynos"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: '* Loot [[Blurred Map]] from [[a zombie sailor]] (in [[Erud's Crossing]])' and '* Hand [[Blurred Map]] to [[Tabure Ahendle]] (in South Qeynos), requires Amiable'"
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "14ec271f6bc2",
+  "verdict": "agrees"
+}

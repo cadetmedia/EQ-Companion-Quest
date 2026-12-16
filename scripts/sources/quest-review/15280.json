@@ -1,0 +1,191 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The item Behroe hands over at the final turn-in is not named ('Please, take this'). Dranom Ghenson is spoken to, but no line tells the player to talk to him.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Letter to Behroe"
+      }
+    ],
+    "steps": [
+      {
+        "id": "f18950cb",
+        "kind": "talk",
+        "note": "Can start quest at level 1",
+        "npc": "Behroe Dlexon",
+        "order": 0,
+        "part": "Walkthrough",
+        "receives": [
+          "The Thornless Rose"
+        ],
+        "text": "Talk to Behroe Dlexon about the ballad",
+        "zone": "South Qeynos"
+      },
+      {
+        "id": "83f085ba",
+        "kind": "travel",
+        "order": 1,
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Head to North Qeynos",
+        "zone": "North Qeynos"
+      },
+      {
+        "id": "b0571780",
+        "kind": "talk",
+        "note": "The father was standing there the whole time.",
+        "npc": "Aenia Ghenson",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Letter to Behroe"
+        ],
+        "say": "Oh beautiful thornless rose, growing in the briar patch. Oh glistening crimson rose, you would be such a catch. Oh beautiful thornless rose, your essence has no match. Oh glistening crimson rose, your love I must snatch.",
+        "text": "Sing the ballad to Aenia Ghenson",
+        "warn": "Just make sure you don't sing to Aenia when her father's around",
+        "zone": "North Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Letter to Behroe"
+          }
+        ],
+        "id": "5c27003a",
+        "kind": "give",
+        "npc": "Behroe Dlexon",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Give Aenia's letter to Behroe Dlexon",
+        "zone": "South Qeynos"
+      }
+    ]
+  },
+  "page": "Aenia and Behroe",
+  "pageRev": 30609,
+  "pageid": 15280,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -129.81,
+      "y": -192.19
+    },
+    "handIns": [
+      {
+        "item": "Letter to Behroe"
+      }
+    ],
+    "page": "Aenia and Behroe",
+    "pageRev": 30609,
+    "prereqQuests": [],
+    "problems": [
+      "The item Behroe hands over at the final turn-in is not named ('Please, take this').",
+      "Dranom Ghenson is spoken to, but no line tells the player to talk to him."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "Can start quest at level 1",
+        "npc": "Behroe Dlexon",
+        "part": "Walkthrough",
+        "receives": [
+          "The Thornless Rose"
+        ],
+        "text": "Talk to Behroe Dlexon about the ballad",
+        "zone": "South Qeynos"
+      },
+      {
+        "kind": "travel",
+        "part": "Walkthrough",
+        "role": "action",
+        "text": "Head to North Qeynos",
+        "zone": "North Qeynos"
+      },
+      {
+        "kind": "talk",
+        "note": "The father was standing there the whole time.",
+        "npc": "Aenia Ghenson",
+        "part": "Walkthrough",
+        "receives": [
+          "Letter to Behroe"
+        ],
+        "say": "Oh beautiful thornless rose, growing in the briar patch. Oh glistening crimson rose, you would be such a catch. Oh beautiful thornless rose, your essence has no match. Oh glistening crimson rose, your love I must snatch.",
+        "text": "Sing the ballad to Aenia Ghenson",
+        "warn": "Just make sure you don't sing to Aenia when her father's around",
+        "zone": "North Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Letter to Behroe"
+          }
+        ],
+        "kind": "give",
+        "npc": "Behroe Dlexon",
+        "part": "Walkthrough",
+        "text": "Give Aenia's letter to Behroe Dlexon",
+        "zone": "South Qeynos"
+      }
+    ],
+    "wikiFix": "Name the item Behroe gives at the final turn-in."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "643d6fde8d06",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"Letter to Behroe\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Name the item Behroe gives at the final turn-in."
+}

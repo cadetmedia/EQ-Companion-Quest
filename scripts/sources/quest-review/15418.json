@@ -1,0 +1,90 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "page": "Shark Meat Quest",
+  "pageRev": 201357,
+  "pageid": 15418,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Pack of Meat"
+      }
+    ],
+    "page": "Shark Meat Quest",
+    "pageRev": 201357,
+    "prereqQuests": [],
+    "problems": [
+      "The page says to seek out sharks but does not say how Shark Meat is obtained (kill, loot or other).",
+      "No reward is named on the page; a player note there says a bronze dagger was received and no cast iron rapier."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Gallin Woodwind",
+        "part": "Walkthrough",
+        "receives": [
+          "Pack for Shark"
+        ],
+        "say": "I will hunt for meat",
+        "text": "Ask Gallin Woodwind to hunt for meat and receive the Pack for Shark",
+        "zone": "Greater Faydark"
+      },
+      {
+        "kind": "craft",
+        "needs": [
+          {
+            "count": 4,
+            "item": "Shark Meat"
+          }
+        ],
+        "part": "Walkthrough",
+        "receives": [
+          "Pack of Meat"
+        ],
+        "text": "Fill the Pack for Shark with Shark Meat and combine it into a Pack of Meat",
+        "zone": "Ocean of Tears"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Indigo Brotherhood",
+            "up": false
+          },
+          {
+            "faction": "Merchants of Felwithe",
+            "up": true
+          },
+          {
+            "faction": "Kelethin Merchants",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Pack of Meat"
+          }
+        ],
+        "kind": "give",
+        "npc": "Gallin Woodwind",
+        "part": "Walkthrough",
+        "text": "Hand Gallin Woodwind the Pack of Meat",
+        "zone": "Greater Faydark"
+      }
+    ],
+    "wikiFix": "State how Shark Meat is obtained and name the weapon Gallin gives."
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "67f3518bca8b",
+  "signals": [
+    "uncoveredHandIn",
+    "unaccountedItems"
+  ],
+  "verdict": "agrees"
+}

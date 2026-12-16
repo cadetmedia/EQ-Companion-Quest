@@ -1,0 +1,84 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Markus Jaevins (\"Say hail to Markus Jaevins\")",
+    "a reward on a step: step \"Give a tattered note to Markus Jaevins\": receives this robe the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Gate Callers",
+  "pageRev": 31935,
+  "pageid": 15943,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 890,
+      "y": 740
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Gate Callers",
+    "pageRev": 31935,
+    "prereqQuests": [],
+    "problems": [
+      "The Hail reply contains '[crime]' in square brackets."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Markus Jaevins",
+        "part": "Walkthrough",
+        "say": "Hail, Markus Jaevins",
+        "text": "Say hail to Markus Jaevins",
+        "zone": "Erudin Palace"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Craftkeepers",
+            "up": true
+          },
+          {
+            "faction": "High Council of Erudin",
+            "up": true
+          },
+          {
+            "faction": "Heretics",
+            "up": false
+          },
+          {
+            "faction": "High Guard of Erudin",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Markus Jaevins",
+        "part": "Walkthrough",
+        "receives": [
+          "this robe"
+        ],
+        "text": "Hand a tattered note to Markus Jaevins",
+        "zone": "Erudin Palace"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "98c289a29e7b",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"this robe\": not in our data"
+    ]
+  },
+  "verdict": "agrees"
+}

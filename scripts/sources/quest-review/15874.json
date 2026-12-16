@@ -1,0 +1,98 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Regren [ruined wolf pelt, bat fur, bone chips, spiderling eye] (\"Say hail to Regren\")",
+    "a reward on a step: step \"Give Recruitment Letter to Regren\": receives guild tunic the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Emerald Warriors",
+  "pageRev": 31797,
+  "pageid": 15874,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 269,
+      "y": 352
+    },
+    "handIns": [
+      {
+        "item": "Recruitment Letter"
+      }
+    ],
+    "page": "Guild Summons - Emerald Warriors",
+    "pageRev": 31797,
+    "prereqQuests": [],
+    "problems": [
+      "Regren asks for a ruined wolf pelt, bat fur, bone chips and a spiderling eye in dialogue; the items are not linked and no counts are given."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "needs": [
+          {
+            "item": "ruined wolf pelt"
+          },
+          {
+            "item": "bat fur"
+          },
+          {
+            "item": "bone chips"
+          },
+          {
+            "item": "spiderling eye"
+          }
+        ],
+        "npc": "Regren",
+        "part": "Walkthrough",
+        "say": "Hail, Regren",
+        "text": "Say hail to Regren",
+        "zone": "Greater Faydark"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Indigo Brotherhood",
+            "up": false
+          },
+          {
+            "faction": "Kelethin Merchants",
+            "up": true
+          },
+          {
+            "faction": "Merchants of Felwithe",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Recruitment Letter"
+          }
+        ],
+        "kind": "give",
+        "npc": "Regren",
+        "part": "Walkthrough",
+        "receives": [
+          "guild tunic"
+        ],
+        "text": "Hand your Recruitment Letter to Regren",
+        "zone": "Greater Faydark"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "5c6dc3f02f13",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"guild tunic\": not in our data"
+    ]
+  },
+  "verdict": "agrees"
+}

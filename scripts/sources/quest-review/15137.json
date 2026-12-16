@@ -1,0 +1,109 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The hand-in asks for any one of four scrolls. The step writes no gives, and each of the four is listed in handIns as a possible hand-in. The coordinates -144, 332, 3 are not written with a /loc tag, so the axis order is not stated; giverLoc is left out. The page names no source for the scrolls beyond 'the surrounding areas'.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Bristlebane's Bundle"
+      },
+      {
+        "item": "Gift of Xev"
+      },
+      {
+        "item": "Quiver of Marr"
+      },
+      {
+        "item": "Scars of Sigil"
+      }
+    ],
+    "steps": [
+      {
+        "id": "413f57e7",
+        "kind": "talk",
+        "note": "in a building on the southern edge of the zone not far from the zone line to Lake of Ill Omen",
+        "npc": "Hiptal Frizzleboth",
+        "order": 0,
+        "part": "Dialogue",
+        "say": "I will help locate the scrolls",
+        "text": "Talk to Hiptal Frizzleboth in Cabilis",
+        "zone": "Cabilis"
+      },
+      {
+        "id": "f8788b89",
+        "kind": "give",
+        "note": "The reward is a random selection from the four listed spell scrolls.",
+        "npc": "Hiptal Frizzleboth",
+        "order": 1,
+        "part": "Dialogue",
+        "text": "Turn in one of the requested scrolls to Hiptal Frizzleboth"
+      }
+    ]
+  },
+  "page": "Magician Spells (Good)",
+  "pageRev": 204834,
+  "pageid": 15137,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Bristlebane's Bundle"
+      },
+      {
+        "item": "Gift of Xev"
+      },
+      {
+        "item": "Quiver of Marr"
+      },
+      {
+        "item": "Scars of Sigil"
+      }
+    ],
+    "page": "Magician Spells (Good)",
+    "pageRev": 204834,
+    "prereqQuests": [],
+    "problems": [
+      "The hand-in asks for any one of four scrolls. The step writes no gives, and each of the four is listed in handIns as a possible hand-in.",
+      "The coordinates -144, 332, 3 are not written with a /loc tag, so the axis order is not stated; giverLoc is left out.",
+      "The page names no source for the scrolls beyond 'the surrounding areas'."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "in a building on the southern edge of the zone not far from the zone line to Lake of Ill Omen",
+        "npc": "Hiptal Frizzleboth",
+        "part": "Dialogue",
+        "say": "I will help locate the scrolls",
+        "text": "Talk to Hiptal Frizzleboth in Cabilis",
+        "zone": "Cabilis"
+      },
+      {
+        "kind": "give",
+        "note": "The reward is a random selection from the four listed spell scrolls.",
+        "npc": "Hiptal Frizzleboth",
+        "part": "Dialogue",
+        "text": "Turn in one of the requested scrolls to Hiptal Frizzleboth"
+      }
+    ],
+    "wikiFix": "Write the hand-in as a list: Turn in one of: Bristlebane's Bundle, Gift of Xev, Quiver of Marr, Scars of Sigil; give Hiptal's coordinates with a /loc tag."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-14",
+  "rulesHash": "24511e79e5a0",
+  "signals": [
+    "pageChanged"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"Bristlebane's Bundle\": not in our data",
+      "item \"Gift of Xev\": not in our data",
+      "item \"Scars of Sigil\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Write the hand-in as a list: Turn in one of: Bristlebane's Bundle, Gift of Xev, Quiver of Marr, Scars of Sigil; give Hiptal's coordinates with a /loc tag."
+}

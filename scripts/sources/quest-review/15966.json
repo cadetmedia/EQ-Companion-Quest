@@ -1,0 +1,65 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Tynkale (\"Hail Tynkale\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Cathedral of Fortitude",
+  "pageRev": 172130,
+  "pageid": 15966,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -328,
+      "y": 11
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Cathedral of Fortitude",
+    "pageRev": 172130,
+    "prereqQuests": [],
+    "problems": [
+      "The page does not name the guild tunic Tynkale gives, so no reward is recorded for the hand-in."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Tynkale",
+        "part": "Walkthrough",
+        "say": "Hail, Tynkale",
+        "text": "Hail Tynkale",
+        "zone": "Northern Felwithe"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Clerics of Tunare",
+            "up": true
+          },
+          {
+            "faction": "King Tearis Thex",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Tynkale",
+        "part": "Walkthrough",
+        "text": "Hand Tynkale a tattered note",
+        "zone": "Northern Felwithe"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "f1c6a6cf6c70",
+  "verdict": "agrees"
+}

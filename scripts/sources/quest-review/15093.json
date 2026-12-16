@@ -1,0 +1,143 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Vira (\"Find Vira on the balcony and say you are interested in the b\")",
+    "a kind refined: step \"A Star Ruby may be purchased from a jewelry mercha\": kind buy against the rules' get",
+    "the giver position: giver at 410, 85 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "note": "The reward line reads 'You receive the .' with no item name; the reward is named only by Vira's text as the replica of the broom of Trilon. A Broom is said to drop in three places (Najena, Cazic Thule, Lake Rathetear) and the page ties it to none of them. The Star Ruby merchant and zone are not named. The walkthrough asks for 'a feather from a griffon' while the checklist says Griffon Feathers with no count.",
+  "override": {
+    "stepFacts": [
+      {
+        "id": "21be89c3",
+        "npc": "a griffin"
+      },
+      {
+        "id": "bcab3539",
+        "npc": "a cyclops"
+      }
+    ]
+  },
+  "page": "Broom Of Trilon Quest",
+  "pageRev": 169590,
+  "pageid": 15093,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 85,
+      "y": 410
+    },
+    "handIns": [
+      {
+        "item": "Star Ruby"
+      },
+      {
+        "item": "Griffon Feathers"
+      },
+      {
+        "item": "A Broom"
+      },
+      {
+        "item": "Cyclops Toes"
+      }
+    ],
+    "page": "Broom Of Trilon Quest",
+    "pageRev": 169590,
+    "prereqQuests": [],
+    "problems": [
+      "The reward line reads 'You receive the .' with no item name; the reward is named only by Vira's text as the replica of the broom of Trilon.",
+      "A Broom is said to drop in three places (Najena, Cazic Thule, Lake Rathetear) and the page ties it to none of them.",
+      "The Star Ruby merchant and zone are not named.",
+      "The walkthrough asks for 'a feather from a griffon' while the checklist says Griffon Feathers with no count."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Vira",
+        "optional": false,
+        "part": "Walkthrough",
+        "say": "I am interested in the broom.",
+        "text": "Find Vira on the balcony and say you are interested in the broom"
+      },
+      {
+        "kind": "buy",
+        "needs": [
+          {
+            "item": "Star Ruby"
+          }
+        ],
+        "part": "Walkthrough",
+        "text": "Buy a Star Ruby from a jewelry merchant"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Griffon Feathers"
+          }
+        ],
+        "npc": "a griffin",
+        "part": "Walkthrough",
+        "text": "Get Griffon Feathers from griffins around the world"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "A Broom"
+          }
+        ],
+        "part": "Walkthrough",
+        "text": "Get A Broom (identifies as Broom of Air) from magicians in Najena, alligators in Cazic Thule, or in Lake Rathetear"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Cyclops Toes"
+          }
+        ],
+        "npc": "a cyclops",
+        "part": "Walkthrough",
+        "text": "Get Cyclops Toes from cyclops around the world"
+      },
+      {
+        "gives": [
+          {
+            "item": "Star Ruby"
+          },
+          {
+            "item": "Griffon Feathers"
+          },
+          {
+            "item": "A Broom"
+          },
+          {
+            "item": "Cyclops Toes"
+          }
+        ],
+        "kind": "give",
+        "npc": "Vira",
+        "part": "Walkthrough",
+        "receives": [
+          "Broom of Trilon"
+        ],
+        "text": "Hand Star Ruby, Griffon Feathers, A Broom and Cyclops Toes to Vira for the Broom of Trilon"
+      }
+    ],
+    "wikiFix": "Fill the reward line with the item name, for example 'You receive the Broom of Trilon.'"
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "8fe67ff87a26",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Fill the reward line with the item name, for example 'You receive the Broom of Trilon.'"
+}

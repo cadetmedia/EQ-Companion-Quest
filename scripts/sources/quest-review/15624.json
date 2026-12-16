@@ -1,0 +1,202 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "Where the Sleepers Key comes from is not stated; the page only calls it the key Jaled'Dar crafted. The trade step names no NPC: the reward speech says return it to us, and the trade order is from an old Allakhazam post the page cites, not confirmed.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Prismatic Dragon Scale"
+      },
+      {
+        "item": "Sleepers Key"
+      }
+    ],
+    "steps": [
+      {
+        "gate": {
+          "faction": "Disciples of Kerafyrm",
+          "standing": "Indifferent",
+          "text": "indifferent by default, on the faction Disciples of Kerafyrm"
+        },
+        "id": "c698a4ec",
+        "kind": "talk",
+        "note": "available only AFTER Kerafyrm has been awoken",
+        "npc": "Melalafen",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "What Prismatic Dragon Scale?",
+        "text": "Approach Melalafen",
+        "zone": "Western Wastes"
+      },
+      {
+        "id": "f28c9663",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Prismatic Dragon Scale"
+          }
+        ],
+        "note": "If The Sleeper has been awakened, any mob in ST will drop it rarely",
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Get a Prismatic Dragon Scale",
+        "zone": "Sleeper's Tomb"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Disciples of Kerafyrm",
+            "up": true
+          },
+          {
+            "faction": "Claws of Veeshan",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": true
+          },
+          {
+            "faction": "Kromzek",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Prismatic Dragon Scale"
+          },
+          {
+            "item": "Sleepers Key"
+          }
+        ],
+        "id": "1ef4bc86",
+        "kind": "give",
+        "note": "he requires the actual Sleepers Key, NOT the talisman from the dragons",
+        "npc": "Melalafen",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Essence Lens"
+        ],
+        "text": "Hand the Prismatic Dragon Scale and the Sleepers Key to Melalafen"
+      },
+      {
+        "id": "35103f81",
+        "kind": "other",
+        "note": "repeat that process until you find something to your liking",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Trade the Essence Lens for something else"
+      }
+    ]
+  },
+  "page": "Essence Lens Quest",
+  "pageRev": 203244,
+  "pageid": 15624,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Prismatic Dragon Scale"
+      },
+      {
+        "item": "Sleepers Key"
+      }
+    ],
+    "page": "Essence Lens Quest",
+    "pageRev": 203244,
+    "prereqQuests": [],
+    "problems": [
+      "Where the Sleepers Key comes from is not stated; the page only calls it the key Jaled'Dar crafted.",
+      "The trade step names no NPC: the reward speech says return it to us, and the trade order is from an old Allakhazam post the page cites, not confirmed."
+    ],
+    "steps": [
+      {
+        "gate": {
+          "faction": "Disciples of Kerafyrm",
+          "standing": "Indifferent",
+          "text": "indifferent by default, on the faction Disciples of Kerafyrm"
+        },
+        "kind": "talk",
+        "note": "available only AFTER Kerafyrm has been awoken",
+        "npc": "Melalafen",
+        "part": "Walkthrough",
+        "say": "What Prismatic Dragon Scale?",
+        "text": "Approach Melalafen",
+        "zone": "Western Wastes"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Prismatic Dragon Scale"
+          }
+        ],
+        "note": "If The Sleeper has been awakened, any mob in ST will drop it rarely",
+        "part": "Walkthrough",
+        "text": "Get a Prismatic Dragon Scale",
+        "zone": "Sleeper's Tomb"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Disciples of Kerafyrm",
+            "up": true
+          },
+          {
+            "faction": "Claws of Veeshan",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": true
+          },
+          {
+            "faction": "Kromzek",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Prismatic Dragon Scale"
+          },
+          {
+            "item": "Sleepers Key"
+          }
+        ],
+        "kind": "give",
+        "note": "he requires the actual Sleepers Key, NOT the talisman from the dragons",
+        "npc": "Melalafen",
+        "part": "Walkthrough",
+        "receives": [
+          "Essence Lens"
+        ],
+        "text": "Hand the Prismatic Dragon Scale and the Sleepers Key to Melalafen"
+      },
+      {
+        "kind": "other",
+        "note": "repeat that process until you find something to your liking",
+        "part": "Walkthrough",
+        "text": "Trade the Essence Lens for something else"
+      }
+    ]
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-11",
+  "rulesHash": "17f90a445882",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "factionWordNoGate",
+    "pageChanged"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section ({{CheckboxList}}): one line per step, each naming its NPC and the items handed over (\"Give [[Item]] to [[NPC]]\")."
+}

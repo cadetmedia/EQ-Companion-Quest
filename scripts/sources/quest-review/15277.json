@@ -1,0 +1,1173 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "The checklist lines are run-on prose; the parser kept few steps. Checklist and walkthrough disagree on one detail each in several steps; those details are left out: Vasty Deep Ale seller (first dock vs Cleonae Kalen or Geoard BlueHawk), Lynada's kill place (bring her to the ent vs -999, -654), sapphire price (500-550pp vs 510-540 PP), Bryan McGee's building (The Lumberyard vs the Lumberjack), Bubar's loc (-1591, -2696 vs -1518, -116), Noresa's zone for the purse (West vs East Commonlands).",
+  "override": {
+    "giverLoc": {
+      "x": -17,
+      "y": 553
+    },
+    "handIns": [
+      {
+        "item": "Sealed Note"
+      },
+      {
+        "item": "Never Stop Chopping"
+      },
+      {
+        "item": "Sparkle"
+      },
+      {
+        "item": "A Sparkling Sapphire"
+      },
+      {
+        "item": "Gem Case"
+      },
+      {
+        "count": 2,
+        "item": "Tiny Key"
+      },
+      {
+        "item": "Case of Spirits"
+      },
+      {
+        "item": "Gem of Stamina"
+      }
+    ],
+    "steps": [
+      {
+        "id": "4f5df0e8",
+        "kind": "other",
+        "order": 0,
+        "role": "advice",
+        "text": "be a Rogue"
+      },
+      {
+        "id": "ac6c9a66",
+        "kind": "talk",
+        "note": "in the back; at +553, -17",
+        "npc": "Lon the Redeemed",
+        "order": 1,
+        "receives": [
+          "Sealed Note"
+        ],
+        "say": "I am a rogue in need of redemption",
+        "text": "Go to Sol Ro temple and find Lon the Redeemed in the back Say \"I am a rogue in need of redemption\" get a Sealed Note.",
+        "zone": "Temple of Solusek Ro"
+      },
+      {
+        "id": "e2e1441a",
+        "kind": "loot",
+        "note": "a gnome robot",
+        "npc": "CWG Model CX",
+        "order": 2,
+        "part": "Checklist",
+        "receives": [
+          "Clockwork Oil Stout"
+        ],
+        "text": "Pickpocket or kill CWG Model CX for the Clockwork Oil Stout",
+        "zone": "Solusek's Eye"
+      },
+      {
+        "id": "6daca35b",
+        "kind": "kill",
+        "npc": "Lynada the Exiled",
+        "order": 3,
+        "receives": [
+          "Sparkle"
+        ],
+        "text": "Go to Sol A have someone kill (or pickpocket) CWG Model CX to obtain the Clockwork Oil Stout and have someone group with you and bring Lynada the Exiled to the ent and kill her then loot the Sparkle purse.",
+        "zone": "Solusek's Eye"
+      },
+      {
+        "id": "53b7f397",
+        "kind": "buy",
+        "note": "Irontoe's Eats, +178, +317",
+        "npc": "Tumpy Irontoe",
+        "order": 4,
+        "part": "Checklist",
+        "receives": [
+          "Underfoot Triple Bock"
+        ],
+        "text": "Buy Underfoot Triple Bock",
+        "zone": "South Kaladim"
+      },
+      {
+        "id": "2dcd63f3",
+        "kind": "buy",
+        "note": "+100, -343",
+        "npc": "Wela Muselender",
+        "order": 5,
+        "part": "Checklist",
+        "receives": [
+          "Tunare's Finest"
+        ],
+        "text": "Buy Tunare's Finest",
+        "zone": "Felwithe"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Mayong Mistmoore",
+            "up": false
+          },
+          {
+            "faction": "King Tearis Thex",
+            "up": true
+          },
+          {
+            "faction": "Agents of Mistmoore",
+            "up": false
+          },
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": true
+          }
+        ],
+        "id": "020fc9f0",
+        "kind": "kill",
+        "note": "at location -63, +164",
+        "npc": "A Hemo Enologist",
+        "order": 6,
+        "receives": [
+          "Blood Spirit"
+        ],
+        "text": "Head to Castle Mistmoore and kill A Hemo Enologist to loot Blood Spirit.",
+        "zone": "Mistmoore Castle"
+      },
+      {
+        "gives": [
+          {
+            "item": "Sealed Note"
+          }
+        ],
+        "id": "60669543",
+        "kind": "give",
+        "note": "on the center island, location -235, -829",
+        "npc": "Conium Darkblade",
+        "order": 7,
+        "receives": [
+          "Never Stop Chopping"
+        ],
+        "text": "Then run to Dagnor's Cauldron and on top of the Island find Conium Darkblade and give him the Sealed Note from Lon the Redeemed he will give you Never Stop Chopping.",
+        "zone": "Dagnor's Cauldron"
+      },
+      {
+        "id": "76d620f8",
+        "kind": "buy",
+        "order": 8,
+        "part": "Checklist",
+        "receives": [
+          "Vasty Deep Ale"
+        ],
+        "text": "Buy Vasty Deep Ale"
+      },
+      {
+        "id": "cc8c6831",
+        "kind": "get",
+        "note": "ground spawn, a little south below the rock spires, -1611, +2924",
+        "order": 9,
+        "part": "Checklist",
+        "receives": [
+          "The Oblong Bottle"
+        ],
+        "text": "Jump into the Ocean of Tears and find The Oblong Bottle",
+        "zone": "Ocean of Tears"
+      },
+      {
+        "id": "5d8f7c95",
+        "kind": "buy",
+        "note": "in the tunnel",
+        "npc": "Bubar",
+        "order": 10,
+        "part": "Checklist",
+        "receives": [
+          "Gator Gulp Ale"
+        ],
+        "text": "Buy Gator Gulp Ale",
+        "zone": "East Commonlands"
+      },
+      {
+        "id": "c8fe824e",
+        "kind": "buy",
+        "note": "it's NO DROP; near Befallen, -705, +258",
+        "npc": "Noresa Sparkle",
+        "order": 11,
+        "part": "Checklist",
+        "receives": [
+          "A Sparkling Sapphire"
+        ],
+        "text": "Buy A Sparkling Sapphire",
+        "zone": "West Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "faction": "The Dead",
+            "up": false
+          },
+          {
+            "faction": "Queen Cristanos Thex",
+            "up": false
+          },
+          {
+            "faction": "King Naythox Thex",
+            "up": true
+          },
+          {
+            "faction": "Keepers of the Art",
+            "up": true
+          },
+          {
+            "faction": "Eldritch Collective",
+            "up": true
+          },
+          {
+            "faction": "Primordial Malice",
+            "up": true
+          }
+        ],
+        "id": "59dae310",
+        "kind": "kill",
+        "note": "typically found not far from the Freeport Militia guard hut (approximately -175, +260)",
+        "npc": "Kizdean Gix",
+        "order": 12,
+        "part": "Gem of Rightousness",
+        "receives": [
+          "A Sealed Note"
+        ],
+        "text": "Kill Kizdean Gix",
+        "zone": "West Commonlands"
+      },
+      {
+        "gives": [
+          {
+            "item": "Sparkle"
+          }
+        ],
+        "id": "41371827",
+        "kind": "give",
+        "npc": "Noresa Sparkle",
+        "order": 13,
+        "part": "Checklist",
+        "receives": [
+          "Tiny Key"
+        ],
+        "text": "Give the Sparkle purse to Noresa Sparkle",
+        "warn": "Do not kill her, she has only negative general Freeport faction hits"
+      },
+      {
+        "id": "0daddb31",
+        "kind": "craft",
+        "note": "brewed in a brew barrel, trivial at 135: cask, barley, malt, yeast, hops",
+        "order": 14,
+        "receives": [
+          "Ol'Tujim's Fierce Brew"
+        ],
+        "text": "Brew Ol'Tujim's Fierce Brew x2 - brewed in a brew barrel, trivial at 135: cask, barley, malt, yeast, hops. (You can just as easily brew this yourself in Rivervale at level 1, all the ingredients are on second floor of Fool's Gold)"
+      },
+      {
+        "id": "9eb75e9b",
+        "kind": "buy",
+        "note": "Fool's Gold, -60, -190",
+        "npc": "Mac Deeppockets",
+        "order": 15,
+        "part": "Checklist",
+        "receives": [
+          "Lendel's Grand Lager"
+        ],
+        "text": "Buy Lendel's Grand Lager",
+        "zone": "Rivervale"
+      },
+      {
+        "id": "a84fbf5f",
+        "kind": "kill",
+        "note": "always drops",
+        "npc": "Master Brewer",
+        "order": 16,
+        "part": "Checklist",
+        "receives": [
+          "Blackburrow Cask"
+        ],
+        "text": "Kill the Master Brewer for a Blackburrow Cask",
+        "zone": "Blackburrow"
+      },
+      {
+        "id": "b8d4d798",
+        "kind": "get",
+        "needs": [
+          {
+            "count": 4,
+            "item": "Blackburrow Gnoll Skin"
+          }
+        ],
+        "note": "they drop off Gnoll Elites and above, not guardsmen or the brewers",
+        "order": 17,
+        "part": "Checklist",
+        "text": "Get 4 Blackburrow Gnoll Skins",
+        "zone": "Blackburrow"
+      },
+      {
+        "id": "bc4a3644",
+        "kind": "loot",
+        "note": "drops from a gnoll brewer or the Master Brewer; the recipe is on it, not written in Common Tongue",
+        "npc": "a gnoll brewer",
+        "optional": true,
+        "order": 18,
+        "part": "Gem of Stamina",
+        "receives": [
+          "Mammoth Skin"
+        ],
+        "text": "Loot Mammoth Skin",
+        "zone": "Blackburrow"
+      },
+      {
+        "id": "97a7f024",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Blackburrow Cask"
+          },
+          {
+            "count": 2,
+            "item": "Gnoll Pup Scalp"
+          },
+          {
+            "count": 4,
+            "item": "Blackburrow Gnoll Skin"
+          },
+          {
+            "count": 2,
+            "item": "Ol'Tujim's Fierce Brew"
+          }
+        ],
+        "note": "a no-fail brewing combine made in the Blackburrow Cask",
+        "order": 19,
+        "part": "Checklist",
+        "receives": [
+          "Blackburrow Swig"
+        ],
+        "text": "Combine Blackburrow Swig"
+      },
+      {
+        "id": "9ef1098b",
+        "kind": "buy",
+        "note": "McDaniel's Smokes & Spirits (when you enter the city turn right and you should find it)",
+        "npc": "Scon McDaniel",
+        "order": 20,
+        "part": "Checklist",
+        "receives": [
+          "Frozen Toe Rum"
+        ],
+        "text": "Buy Frozen Toe Rum",
+        "zone": "Halas"
+      },
+      {
+        "id": "a2f771a2",
+        "kind": "talk",
+        "note": "back room of 'Top of the World' building, far left corner of the zone; +178, +426",
+        "npc": "Falyn Farreach",
+        "order": 21,
+        "part": "Gem of Stamina",
+        "say": "Never stop chopping.",
+        "text": "Visit Falyn Farreach",
+        "zone": "Highpass Hold"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          },
+          {
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "faction": "The Freeport Militia",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Never Stop Chopping"
+          }
+        ],
+        "id": "86f121b6",
+        "kind": "give",
+        "note": "beware if you are Dark Elf rogue you may need wolf form for faction",
+        "npc": "Bryan McGee",
+        "order": 22,
+        "receives": [
+          "Bottle Crate"
+        ],
+        "text": "Run to Highpass and give Never Stop Chopping to Bryan McGee on the second floor of The Lumberyard (near keep ent). He will give you a Bottle Crate then put all the booze you have collected along with The Oblong Bottle and combine. Now you have Case of Spirits…",
+        "zone": "Highpass Hold"
+      },
+      {
+        "id": "e46be524",
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Lendel's Grand Lager"
+          },
+          {
+            "item": "Gator Gulp Ale"
+          },
+          {
+            "item": "Blackburrow Swig"
+          },
+          {
+            "item": "Tunare's Finest"
+          },
+          {
+            "item": "Underfoot Triple Bock"
+          },
+          {
+            "item": "Frozen Toe Rum"
+          },
+          {
+            "item": "Blood Spirit"
+          },
+          {
+            "item": "Vasty Deep Ale"
+          },
+          {
+            "item": "Clockwork Oil Stout"
+          },
+          {
+            "item": "The Oblong Bottle"
+          }
+        ],
+        "order": 23,
+        "part": "Checklist",
+        "receives": [
+          "Case of Spirits"
+        ],
+        "text": "Combine the booze in the Bottle Crate into a Case of Spirits"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          },
+          {
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "faction": "The Freeport Militia",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Case of Spirits"
+          }
+        ],
+        "id": "6eab8a1c",
+        "kind": "give",
+        "npc": "Bryan McGee",
+        "order": 24,
+        "part": "Checklist",
+        "receives": [
+          "Gem of Stamina"
+        ],
+        "text": "Give Case of Spirits to Bryan McGee",
+        "zone": "Highpass Hold"
+      },
+      {
+        "gives": [
+          {
+            "item": "A Sparkling Sapphire"
+          }
+        ],
+        "id": "866e7712",
+        "kind": "give",
+        "note": "behind hidden wall",
+        "npc": "Toxdil",
+        "order": 25,
+        "receives": [
+          "Tiny Key"
+        ],
+        "text": "Go to West Freeport and find Toxdil behind hidden wall and give him A Sparkling Sapphire, purchased from Noresa Sparkle, and he will give you a Tiny Key then go to East Freeport to Hallard's Resale have someone with 130 lock pick open the door at the bottom a…",
+        "zone": "West Freeport"
+      },
+      {
+        "id": "b074f9e3",
+        "kind": "get",
+        "note": "basement, approximately -90, -465; lock picks easily at 130 or higher",
+        "order": 26,
+        "part": "Checklist",
+        "receives": [
+          "Gem Case"
+        ],
+        "text": "Get the Gem Case from Hallard's Resale",
+        "zone": "East Freeport"
+      },
+      {
+        "gives": [
+          {
+            "item": "Gem Case"
+          },
+          {
+            "count": 2,
+            "item": "Tiny Key"
+          }
+        ],
+        "id": "8111d360",
+        "kind": "give",
+        "note": "this turn-in may be able to be multiquested",
+        "npc": "Bubar",
+        "order": 27,
+        "receives": [
+          "A Sparkling Sapphire"
+        ],
+        "text": "Go back to Bubar in EC and give him both keys and the gem case he will give you the Gem Of Righteousness (A Sparkling Sapphire).",
+        "zone": "East Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Temple Of Sol Ro",
+            "up": true
+          },
+          {
+            "faction": "Shadowed Men",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Gem of Stamina"
+          },
+          {
+            "item": "A Sparkling Sapphire"
+          }
+        ],
+        "id": "40d70db4",
+        "kind": "give",
+        "note": "right side of ent",
+        "npc": "Ortallius",
+        "order": 28,
+        "receives": [
+          "Burning Rapier"
+        ],
+        "text": "Go to South Ro and find a Orc named Ortallius (right side of ent) give him both Gems and he will give you the Burning Rapier!",
+        "zone": "South Ro"
+      }
+    ]
+  },
+  "page": "Rogue Redemption",
+  "pageRev": 177953,
+  "pageid": 15277,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -17,
+      "y": 553
+    },
+    "handIns": [
+      {
+        "item": "Sealed Note"
+      },
+      {
+        "item": "Never Stop Chopping"
+      },
+      {
+        "item": "Sparkle"
+      },
+      {
+        "item": "A Sparkling Sapphire"
+      },
+      {
+        "item": "Gem Case"
+      },
+      {
+        "count": 2,
+        "item": "Tiny Key"
+      },
+      {
+        "item": "Case of Spirits"
+      },
+      {
+        "item": "Gem of Stamina"
+      },
+      {
+        "item": "A Sparkling Sapphire"
+      }
+    ],
+    "page": "Rogue Redemption",
+    "pageRev": 177953,
+    "prereqQuests": [],
+    "problems": [
+      "Bryan McGee's place: checklist says the second floor of The Lumberyard (near keep ent); the walkthrough says a bar named the Lumberjack, a bit south of the High Keep entrance.",
+      "Noresa Sparkle's zone: West Commonlands for the sapphire, but the purse hand-in is in East Commonlands (walkthrough); the checklist gives both in one line.",
+      "Vasty Deep Ale: checklist says buy at the first dock in Freeport; the walkthrough names two sellers (Cleonae Kalen, Ocean of Tears; Geoard BlueHawk, Erudin).",
+      "Gnoll Pup Scalp: needed for Blackburrow Swig, and the page does not say where it drops.",
+      "Lynada the Exiled: checklist says bring her to the ent and kill her; walkthrough says search out and destroy her at -999, -654 and names no ent.",
+      "Clockwork Oil Stout: page says kill (or pickpocket), and have someone kill it with you; which act the player must do is not stated.",
+      "Mammoth Skin: the page says it drops from a gnoll brewer or the Master Brewer, and names both.",
+      "Kizdean Gix's A Sealed Note says it tells the location of the next victim, but the page names no next victim.",
+      "Sparkling Sapphire price: 500-550pp in the checklist, 510-540 PP in the walkthrough.",
+      "Ortallius's zone: checklist says South Ro; walkthrough says the northwest corner of the Southern Desert of Ro, +1266, -325."
+    ],
+    "steps": [
+      {
+        "kind": "other",
+        "part": "Checklist",
+        "role": "advice",
+        "text": "Be a Rogue"
+      },
+      {
+        "kind": "talk",
+        "note": "in the back; at +553, -17",
+        "npc": "Lon the Redeemed",
+        "part": "Checklist",
+        "receives": [
+          "Sealed Note"
+        ],
+        "say": "I am a rogue in need of redemption",
+        "text": "Find Lon the Redeemed",
+        "zone": "Temple of Solusek Ro"
+      },
+      {
+        "kind": "loot",
+        "note": "a gnome robot",
+        "npc": "CWG Model CX",
+        "part": "Checklist",
+        "receives": [
+          "Clockwork Oil Stout"
+        ],
+        "text": "Pickpocket or kill CWG Model CX for the Clockwork Oil Stout",
+        "zone": "Solusek's Eye"
+      },
+      {
+        "kind": "kill",
+        "note": "at -999, -654",
+        "npc": "Lynada the Exiled",
+        "part": "Checklist",
+        "receives": [
+          "Sparkle"
+        ],
+        "text": "Kill Lynada the Exiled",
+        "zone": "Solusek's Eye"
+      },
+      {
+        "kind": "travel",
+        "note": "via boat or port",
+        "part": "Checklist",
+        "role": "action",
+        "text": "Travel to South Kaladim",
+        "zone": "South Kaladim"
+      },
+      {
+        "kind": "buy",
+        "note": "Irontoe's Eats, +178, +317",
+        "npc": "Tumpy Irontoe",
+        "part": "Checklist",
+        "receives": [
+          "Underfoot Triple Bock"
+        ],
+        "text": "Buy Underfoot Triple Bock",
+        "zone": "South Kaladim"
+      },
+      {
+        "kind": "buy",
+        "note": "+100, -343",
+        "npc": "Wela Muselender",
+        "part": "Checklist",
+        "receives": [
+          "Tunare's Finest"
+        ],
+        "text": "Buy Tunare's Finest",
+        "zone": "Felwithe"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Mayong Mistmoore",
+            "up": false
+          },
+          {
+            "faction": "King Tearis Thex",
+            "up": true
+          },
+          {
+            "faction": "Agents of Mistmoore",
+            "up": false
+          },
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": true
+          }
+        ],
+        "kind": "kill",
+        "note": "at location -63, +164",
+        "npc": "A Hemo Enologist",
+        "part": "Checklist",
+        "receives": [
+          "Blood Spirit"
+        ],
+        "text": "Kill A Hemo Enologist for the Blood Spirit",
+        "zone": "Mistmoore Castle"
+      },
+      {
+        "gives": [
+          {
+            "item": "Sealed Note"
+          }
+        ],
+        "kind": "give",
+        "note": "on the center island, location -235, -829",
+        "npc": "Conium Darkblade",
+        "part": "Checklist",
+        "receives": [
+          "Never Stop Chopping"
+        ],
+        "text": "Give the Sealed Note from Lon the Redeemed to Conium Darkblade",
+        "zone": "Dagnor's Cauldron"
+      },
+      {
+        "kind": "buy",
+        "part": "Checklist",
+        "receives": [
+          "Vasty Deep Ale"
+        ],
+        "text": "Buy Vasty Deep Ale at the first dock",
+        "zone": "Freeport"
+      },
+      {
+        "kind": "get",
+        "note": "ground spawn, a little south below the rock spires, -1611, +2924",
+        "part": "Checklist",
+        "receives": [
+          "The Oblong Bottle"
+        ],
+        "text": "Jump into the Ocean of Tears and find The Oblong Bottle",
+        "zone": "Ocean of Tears"
+      },
+      {
+        "kind": "buy",
+        "note": "in the tunnel, -1591, -2696",
+        "npc": "Bubar",
+        "part": "Checklist",
+        "receives": [
+          "Gator Gulp Ale"
+        ],
+        "text": "Buy Gator Gulp Ale",
+        "zone": "East Commonlands"
+      },
+      {
+        "coin": "500-550 platinum",
+        "kind": "buy",
+        "note": "it's NO DROP; near Befallen, -705, +258",
+        "npc": "Noresa Sparkle",
+        "part": "Checklist",
+        "receives": [
+          "A Sparkling Sapphire"
+        ],
+        "text": "Buy A Sparkling Sapphire",
+        "zone": "West Commonlands"
+      },
+      {
+        "gives": [
+          {
+            "item": "Sparkle"
+          }
+        ],
+        "kind": "give",
+        "npc": "Noresa Sparkle",
+        "part": "Checklist",
+        "receives": [
+          "Tiny Key"
+        ],
+        "text": "Give the Sparkle purse to Noresa Sparkle",
+        "warn": "Do not kill her, she has only negative general Freeport faction hits",
+        "zone": "East Commonlands"
+      },
+      {
+        "kind": "craft",
+        "note": "brewed in a brew barrel, trivial at 135: cask, barley, malt, yeast, hops",
+        "part": "Checklist",
+        "receives": [
+          "Ol'Tujim's Fierce Brew"
+        ],
+        "text": "Brew Ol'Tujim's Fierce Brew x2"
+      },
+      {
+        "kind": "buy",
+        "note": "Fool's Gold, -60, -190",
+        "npc": "Mac Deeppockets",
+        "part": "Checklist",
+        "receives": [
+          "Lendel's Grand Lager"
+        ],
+        "text": "Buy Lendel's Grand Lager",
+        "zone": "Rivervale"
+      },
+      {
+        "kind": "kill",
+        "note": "always drops",
+        "npc": "Master Brewer",
+        "part": "Checklist",
+        "receives": [
+          "Blackburrow Cask"
+        ],
+        "text": "Kill the Master Brewer for a Blackburrow Cask",
+        "zone": "Blackburrow"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "count": 4,
+            "item": "Blackburrow Gnoll Skin"
+          }
+        ],
+        "note": "they drop off Gnoll Elites and above, not guardsmen or the brewers",
+        "part": "Checklist",
+        "text": "Get 4 Blackburrow Gnoll Skins",
+        "zone": "Blackburrow"
+      },
+      {
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Blackburrow Cask"
+          },
+          {
+            "count": 2,
+            "item": "Gnoll Pup Scalp"
+          },
+          {
+            "count": 4,
+            "item": "Blackburrow Gnoll Skin"
+          },
+          {
+            "count": 2,
+            "item": "Ol'Tujim's Fierce Brew"
+          }
+        ],
+        "note": "a no-fail brewing combine made in the Blackburrow Cask",
+        "part": "Checklist",
+        "receives": [
+          "Blackburrow Swig"
+        ],
+        "text": "Combine Blackburrow Swig"
+      },
+      {
+        "kind": "buy",
+        "note": "McDaniel's Smokes & Spirits (when you enter the city turn right and you should find it)",
+        "npc": "Scon McDaniel",
+        "part": "Checklist",
+        "receives": [
+          "Frozen Toe Rum"
+        ],
+        "text": "Buy Frozen Toe Rum",
+        "zone": "Halas"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          },
+          {
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "faction": "The Freeport Militia",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Never Stop Chopping"
+          }
+        ],
+        "kind": "give",
+        "note": "second floor of The Lumberyard (near keep ent)",
+        "npc": "Bryan McGee",
+        "part": "Checklist",
+        "receives": [
+          "Bottle Crate"
+        ],
+        "text": "Give Never Stop Chopping to Bryan McGee",
+        "warn": "beware if you are Dark Elf rogue you may need wolf form for faction",
+        "zone": "Highpass Hold"
+      },
+      {
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Lendel's Grand Lager"
+          },
+          {
+            "item": "Gator Gulp Ale"
+          },
+          {
+            "item": "Blackburrow Swig"
+          },
+          {
+            "item": "Tunare's Finest"
+          },
+          {
+            "item": "Underfoot Triple Bock"
+          },
+          {
+            "item": "Frozen Toe Rum"
+          },
+          {
+            "item": "Blood Spirit"
+          },
+          {
+            "item": "Vasty Deep Ale"
+          },
+          {
+            "item": "Clockwork Oil Stout"
+          },
+          {
+            "item": "The Oblong Bottle"
+          }
+        ],
+        "part": "Checklist",
+        "receives": [
+          "Case of Spirits"
+        ],
+        "text": "Combine the booze in the Bottle Crate into a Case of Spirits"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Coalition of Tradefolk",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          },
+          {
+            "faction": "Corrupt Qeynos Guards",
+            "up": true
+          },
+          {
+            "faction": "The Freeport Militia",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Case of Spirits"
+          }
+        ],
+        "kind": "give",
+        "npc": "Bryan McGee",
+        "part": "Checklist",
+        "receives": [
+          "Gem of Stamina"
+        ],
+        "text": "Give Case of Spirits to Bryan McGee",
+        "zone": "Highpass Hold"
+      },
+      {
+        "gives": [
+          {
+            "item": "A Sparkling Sapphire"
+          }
+        ],
+        "kind": "give",
+        "note": "behind hidden wall",
+        "npc": "Toxdil",
+        "part": "Checklist",
+        "receives": [
+          "Tiny Key"
+        ],
+        "text": "Give A Sparkling Sapphire to Toxdil",
+        "zone": "West Freeport"
+      },
+      {
+        "kind": "get",
+        "note": "basement, approximately -90, -465; lock picks easily at 130 or higher",
+        "part": "Checklist",
+        "receives": [
+          "Gem Case"
+        ],
+        "text": "Get the Gem Case from Hallard's Resale",
+        "zone": "East Freeport"
+      },
+      {
+        "gives": [
+          {
+            "item": "Gem Case"
+          },
+          {
+            "count": 2,
+            "item": "Tiny Key"
+          }
+        ],
+        "kind": "give",
+        "note": "location -1518, -116; this turn-in may be able to be multiquested",
+        "npc": "Bubar",
+        "part": "Checklist",
+        "receives": [
+          "A Sparkling Sapphire"
+        ],
+        "text": "Give both Tiny Keys and the Gem Case to Bubar",
+        "zone": "East Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Temple Of Sol Ro",
+            "up": true
+          },
+          {
+            "faction": "Shadowed Men",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Gem of Stamina"
+          },
+          {
+            "item": "A Sparkling Sapphire"
+          }
+        ],
+        "kind": "give",
+        "note": "right side of ent",
+        "npc": "Ortallius",
+        "part": "Checklist",
+        "receives": [
+          "Burning Rapier"
+        ],
+        "text": "Give both gems to Ortallius",
+        "zone": "South Ro"
+      },
+      {
+        "kind": "talk",
+        "note": "back room of 'Top of the World' building, far left corner of the zone; +178, +426",
+        "npc": "Falyn Farreach",
+        "part": "Gem of Stamina",
+        "say": "Never stop chopping",
+        "text": "Visit Falyn Farreach",
+        "zone": "Highpass Hold"
+      },
+      {
+        "kind": "loot",
+        "note": "the recipe is on it, not written in Common Tongue",
+        "npc": "a gnoll brewer",
+        "part": "Gem of Stamina",
+        "receives": [
+          "Mammoth Skin"
+        ],
+        "text": "Loot Mammoth Skin",
+        "zone": "Blackburrow"
+      },
+      {
+        "factions": [
+          {
+            "faction": "The Dead",
+            "up": false
+          },
+          {
+            "faction": "Queen Cristanos Thex",
+            "up": false
+          },
+          {
+            "faction": "King Naythox Thex",
+            "up": true
+          },
+          {
+            "faction": "Keepers of the Art",
+            "up": true
+          },
+          {
+            "faction": "Eldritch Collective",
+            "up": true
+          },
+          {
+            "faction": "Primordial Malice",
+            "up": true
+          }
+        ],
+        "kind": "kill",
+        "note": "he can wander; typically near the Freeport Militia guard hut, approximately -175, +260",
+        "npc": "Kizdean Gix",
+        "part": "Gem of Rightousness",
+        "receives": [
+          "Sealed Note"
+        ],
+        "text": "Kill Kizdean Gix",
+        "zone": "West Commonlands"
+      }
+    ],
+    "wikiFix": "Split each checklist line into one act per line (buy, kill, give), each with one zone and one named NPC, and fix the Bryan McGee and Noresa Sparkle locations."
+  },
+  "reason": "contradiction",
+  "reviewedAt": "2026-12-05",
+  "ruled": [
+    "steps: drops the rule step travel (\"Go to Halas and buy a bottle of Frozen Toe Rum at McDaniel's\")",
+    "steps: drops the rule step travel (\"Run to Rivervale and buy Lendel's Grand Lager then run to Bl\")",
+    "steps: drops the rule step travel (\"Travel to ButcherBlock via boat or port go to South Kaladim \")",
+    "steps: step \"Go to Sol A have someone kill (or pickpocket) CWG \": kind kill against the rules' loot",
+    "steps: step \"Go to South Ro and find a Orc named Ortallius (rig\": kind give against the rules' travel"
+  ],
+  "rulesHash": "9ad51306a78d",
+  "signals": [
+    "proseSteps",
+    "uncoveredHandIn",
+    "unaccountedItems"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "npc \"Falyn Farreach\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Split each checklist line into one act per line (buy, kill, give), each with one zone and one named NPC. State one: Vasty Deep Ale seller; where Lynada is killed (-999, -654 or at the ent); the sapphire price; Bryan McGee's building (The Lumberyard or the Lumberjack); Bubar's /loc (-1591, -2696 or -1518, -116); the zone where Noresa takes the purse (West or East Commonlands). Say where Gnoll Pup Scalp drops and whether Kizdean Gix's A Sealed Note is needed."
+}

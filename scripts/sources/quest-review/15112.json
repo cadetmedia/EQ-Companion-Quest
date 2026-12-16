@@ -1,0 +1,117 @@
+{
+  "by": "owner",
+  "note": "The Amiable Temple Of Sol Ro gate is Sultin's: the page puts it under \"[[Sultin]] ... requires:\" and says the turn-ins to Cynthia and Tarn Visilin worked at indifferent. The gate was a step of its own that the graph hung on the Tarn Visilin hand-in.",
+  "override": {
+    "steps": [
+      {
+        "id": "172fe9b2",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Golden Rod"
+          }
+        ],
+        "npc": "a froglok priest",
+        "order": 0,
+        "text": "Golden Rod from a froglok priest in Upper Guk",
+        "zone": "Upper Guk"
+      },
+      {
+        "id": "d02307f4",
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Shining Stone"
+          }
+        ],
+        "npc": "a shadowed man",
+        "order": 1,
+        "part": "Glowing Glamour Stone by handing Tarn Visilin in High Keep 5 pp and a Glamour Stone",
+        "text": "Shining Stone (NOT no-rent) from a shadowed man"
+      },
+      {
+        "coin": "5 pp",
+        "gives": [
+          {
+            "item": "Shining Stone"
+          }
+        ],
+        "id": "a344cd60",
+        "kind": "give",
+        "npc": "Cynthia",
+        "order": 2,
+        "part": "Glowing Glamour Stone by handing Tarn Visilin in High Keep 5 pp and a Glamour Stone",
+        "receives": [
+          "Glamour Stone"
+        ],
+        "text": "Glamour Stone by handing Cynthia in Rathe Mountains 5 pp and a Shining Stone",
+        "zone": "Rathe Mountains"
+      },
+      {
+        "coin": "5 pp",
+        "gives": [
+          {
+            "item": "Glamour Stone"
+          }
+        ],
+        "id": "2997dbdc",
+        "kind": "give",
+        "npc": "Tarn Visilin",
+        "order": 3,
+        "receives": [
+          "Glowing Glamour Stone"
+        ],
+        "text": "Glowing Glamour Stone by handing Tarn Visilin in High Keep 5 pp and a Glamour Stone",
+        "zone": "High Keep"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Temple Of Sol Ro",
+            "up": true
+          },
+          {
+            "faction": "Shadowed Men",
+            "up": false
+          }
+        ],
+        "gate": {
+          "faction": "Temple Of Sol Ro",
+          "standing": "Amiable",
+          "text": "Amiable Faction with Temple Of Sol Ro"
+        },
+        "gives": [
+          {
+            "item": "Golden Rod"
+          },
+          {
+            "item": "Glowing Glamour Stone"
+          }
+        ],
+        "id": "9b1181ed",
+        "kind": "give",
+        "npc": "Sultin",
+        "order": 4,
+        "receives": [
+          "Rod of Insidious Glamour"
+        ],
+        "text": "Give Sultin the Golden Rod and Glowing Glamour Stone to receive the Rod of Insidious Glamour",
+        "warn": "DO NOT TURN IN TO SULTIN WITHOUT AMIABLE FACTION OR YOU MAY LOSE BOTH ITEMS",
+        "zone": "The Temple of Solusek Ro"
+      }
+    ]
+  },
+  "page": "Rod of Insidious Glamour Quest",
+  "pageRev": 166834,
+  "pageid": 15112,
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "68eb961ef87f",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override"
+}

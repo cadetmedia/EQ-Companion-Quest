@@ -1,0 +1,164 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "The page's token is the Useless Token (the parser had Geeda's Scout Coin); Kelynn gives the Sealed Note, and Geeda gives the Scout Cape (written Scout Cape in her line, unlinked). The page warns Kelynn appears removed.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Useless Token"
+      },
+      {
+        "item": "Sealed Note"
+      }
+    ],
+    "steps": [
+      {
+        "id": "6a7cbda1",
+        "kind": "talk",
+        "npc": "Geeda",
+        "order": 0,
+        "receives": [
+          "Useless Token"
+        ],
+        "say": "I have contributed to the Scouts' cause",
+        "text": "Say \"I have contributed to the Scouts' cause\" to Geeda",
+        "zone": "Greater Faydark"
+      },
+      {
+        "gives": [
+          {
+            "item": "Useless Token"
+          }
+        ],
+        "id": "3a791527",
+        "kind": "give",
+        "npc": "Kelynn",
+        "order": 1,
+        "receives": [
+          "Sealed Note"
+        ],
+        "text": "Give Useless Token to Kelynn",
+        "warn": "this quest appears to be impossible to complete in Legends as Kelynn appears to have been removed",
+        "zone": "Crushbone"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Tunare's Scouts",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Sealed Note"
+          }
+        ],
+        "id": "d8018cb8",
+        "kind": "give",
+        "npc": "Geeda",
+        "order": 2,
+        "receives": [
+          "Scout Cape"
+        ],
+        "text": "Give Sealed Note to Geeda",
+        "zone": "Greater Faydark"
+      }
+    ]
+  },
+  "page": "Scouts Cape Quest",
+  "pageRev": 173921,
+  "pageid": 15245,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -145,
+      "y": -566
+    },
+    "handIns": [
+      {
+        "item": "Useless Token"
+      },
+      {
+        "item": "Sealed Note"
+      }
+    ],
+    "page": "Scouts Cape Quest",
+    "pageRev": 173921,
+    "prereqQuests": [],
+    "problems": [
+      "The page says the quest appears impossible to complete in Legends because Kelynn appears to have been removed; the steps are written as the walkthrough gives them.",
+      "The reward is written 'Scout Cape' here, while the Scout Blade page links it as Scouts Cape; the name is kept as written here."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Geeda",
+        "part": "Walkthrough",
+        "receives": [
+          "Useless Token"
+        ],
+        "text": "Ask Geeda to assist the scouts and receive the Useless Token",
+        "zone": "Greater Faydark"
+      },
+      {
+        "gives": [
+          {
+            "item": "Useless Token"
+          }
+        ],
+        "kind": "give",
+        "npc": "Kelynn",
+        "part": "Walkthrough",
+        "receives": [
+          "Sealed Note"
+        ],
+        "text": "Hand Kelynn the Useless Token",
+        "warn": "this quest appears to be impossible to complete in Legends as Kelynn appears to have been removed",
+        "zone": "Crushbone"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Tunare's Scouts",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Sealed Note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Geeda",
+        "part": "Walkthrough",
+        "receives": [
+          "Scout Cape"
+        ],
+        "text": "Hand Geeda the Sealed Note",
+        "zone": "Greater Faydark"
+      }
+    ],
+    "wikiFix": "Link the reward as [[Scouts Cape]] in Geeda's final line."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "ruled": [
+    "handIns: hand-in drops Geeda's Scout Coin",
+    "steps: step \"Give Useless Token to Kelynn\": gives drops Geeda's Scout Coin",
+    "steps: step \"Say \"I have contributed to the Scouts' cause\" to G\": receives drops Geeda's Scout Coin"
+  ],
+  "rulesHash": "03a356c648b7",
+  "signals": [
+    "uncoveredHandIn"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section: Say \"I have contributed to the Scouts' cause\" to [[Geeda]] (to receive [[Useless Token]]); Give [[Useless Token]] to [[Kelynn]] (to receive [[Sealed Note]]); Give [[Sealed Note]] to [[Geeda]] (to receive [[Scouts Cape]]). Link the reward as [[Scouts Cape]]."
+}

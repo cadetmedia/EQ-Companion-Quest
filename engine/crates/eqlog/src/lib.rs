@@ -1,0 +1,543 @@
+//! The EverQuest Legends log parser: bytes in, canonical events out.
+//!
+//! Two ways in and one line law between them: `scan.rs` folds a complete file, `tail.rs` follows one
+//! EverQuest is still appending to, and the tail's line sequence must equal the scan's over any
+//! chunking at all.
+//!
+//! The bar is byte identity with the TypeScript parser's NDJSON event stream, not equivalence. That
+//! is why several things here look stranger than a merely correct parser would:
+//!
+//!   * events are written key by key rather than derived (`event.rs`), because `JSON.stringify`
+//!     writes insertion order and the insertion order is a property of the code path;
+//!   * `\d`, `\w`, `\s`, `.trim()` and `JSON.stringify`'s escape set are spelled out (`jsstr.rs`),
+//!     because JavaScript's are ASCII-or-ECMA where Rust's are Unicode;
+//!   * timestamps resolve through an IANA zone with historical DST (`timestamp.rs`), because the TS
+//!     hands a zone-less string to `Date.parse` and gets host local time;
+//!   * the whole spell-DB load path is reproduced (`spelldb/`), because the `candidates` list a
+//!     `buffApply` carries is that database.
+//!
+//! A parse produces two things at once: the NDJSON line, and a typed `Payload` recording the kind as
+//! a discriminant with each field as a `(Key, Slot)` pair in write order, strings in one reused
+//! arena. The fold reads the payload; re-parsing the line into a `serde_json::Value` cost 9.6% of a
+//! whole fold. Both halves are handed over together because the writer's buffers are reused — a
+//! caller that took one could not ask for the other afterwards.
+//!
+//! A parse is a pure function of (bytes, spell-DB version, character name). Everything stateful
+//! lives on `Parser` and nothing outlives it.
+
+pub mod event;
+pub mod jsstr;
+pub mod names;
+pub mod parse;
+pub mod scan;
+pub mod spelldb;
+pub mod stems;
+pub mod tail;
+pub mod taxonomy;
+pub mod timestamp;
+pub mod tz;
+
+pub use parse::Parser;
+pub use timestamp::{
+    host_timezone, platform_timezone, resolve_zone, Civil, Clock, ResolvedZone, Zone, ZoneHint,
+    ZoneSource,
+};
+/// This crate's own zone type over jiff, so a consumer names zones through this crate rather than
+/// pinning its own date library: two tz databases in one process are a way for two answers to show.
+pub use tz::{Tz, UnknownZone};
+
+/// Build the parser the app builds: the effective spell DB installed, and the tailed character's
+/// name known.
+///
+/// The character name must be installed before the fold — the self-`/who` rule and the pet-leader
+/// carve-out both decline every line until it is set. The catalog is the process's one copy
+/// (`spelldb::shared`), so a second parser does not pay the 386 ms build again.
+pub fn parser_for(character: &str, tz: Tz) -> Parser {
+    Parser::new(
+        Clock::new(tz),
+        Some(spelldb::shared()),
+        Some(character.to_string()),
+    )
+}
+
+/// The log filename shape, `eqlog_<Name>_<server>.<slice>.txt`, spelled once: two readers take two
+/// groups off it, and a second copy would let them disagree about what a log file is called.
+fn log_file_re() -> &'static regex::Regex {
+    static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    RE.get_or_init(|| regex::Regex::new(r"(?i)^eqlog_(.+?)_([^_]+?)\.[^.]+\.txt$").unwrap())
+}
+
+/// The character a slice was cut from, derived from its FILENAME. Hardcoding the name would let the
+/// corpus and the harness drift apart silently.
+pub fn character_of(file_name: &str) -> Option<String> {
+    log_file_re().captures(file_name).map(|m| m[1].to_string())
+}
+
+/// The server out of the same filename: the character module publishes a whole `CharacterRef`, and
+/// the golden recorder derives every field of it from the filename.
+pub fn server_of(file_name: &str) -> Option<String> {
+    log_file_re().captures(file_name).map(|m| m[2].to_string())
+}
+
+#[cfg(test)]
+mod chest_tests;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::event::Ev;
+
+    fn parse_one(p: &Parser, raw: &str) -> String {
+        let mut ev = Ev::new();
+        assert!(p.parse_event(raw, 0, &mut ev), "line was not timestamped");
+        ev.finish().to_string()
+    }
+
+    fn bare() -> Parser {
+        Parser::new(
+            Clock::new(crate::Tz::get("America/Los_Angeles").unwrap()),
+            None,
+            Some("Primitive".to_string()),
+        )
+    }
+
+    #[test]
+    fn the_character_comes_off_the_filename() {
+        assert_eq!(
+            character_of("eqlog_Primitive_freeport.patch-week.txt").as_deref(),
+            Some("Primitive")
+        );
+        assert_eq!(character_of("not-a-log.txt"), None);
+    }
+
+    #[test]
+    fn an_unclassified_line_is_the_unknown_envelope() {
+        let p = bare();
+        assert_eq!(
+            parse_one(
+                &p,
+                "[Wed Aug 19 16:21:47 2026] You are not currently assigned to an adventure."
+            ),
+            r#"{"kind":"unknown","seq":0,"ts":1787181707000,"raw":"[Wed Aug 19 16:21:47 2026] You are not currently assigned to an adventure."}"#
+        );
+    }
+
+    #[test]
+    fn a_line_with_no_timestamp_is_no_event_at_all() {
+        let p = bare();
+        let mut ev = Ev::new();
+        assert!(!p.parse_event("no bracket here", 0, &mut ev));
+    }
+
+    /// A chat line carrying bare carriage returns is not a log line at all: it must produce no
+    /// event, so `seq` does not advance. See `jsstr::JS_DOT`.
+    #[test]
+    fn a_line_with_an_embedded_carriage_return_is_no_event_at_all() {
+        let p = bare();
+        let mut ev = Ev::new();
+        assert!(!p.parse_event(
+            "[Sun Aug 16 20:09:40 2026] Velkator tells general2:1, 'rebaseline\rCount items from\r/outputfile inventory'",
+            0,
+            &mut ev
+        ));
+        // …but a CR sitting where the one optional space goes is consumed by `\s?` and the line
+        // parses.
+        assert!(p.parse_event(
+            "[Sun Aug 16 20:09:40 2026]\rWelcome to EverQuest Legends!",
+            0,
+            &mut ev
+        ));
+        assert!(ev.finish().starts_with(r#"{"kind":"sessionStart""#));
+    }
+
+    /// The instance-creation notice. Synthetic sentence, real shape: the player name is invented
+    /// because the line this was learned from is a reporter's own log.
+    #[test]
+    fn the_instance_notice_names_the_creator_the_zone_and_the_id() {
+        let p = bare();
+        let raw =
+            "[Thu Aug 27 00:24:09 2026] Player Wanderling creating instance The Plane of Sky 6038.";
+        assert_eq!(
+            parse_one(&p, raw),
+            format!(
+                r#"{{"kind":"instanceCreate","seq":0,"ts":1787815449000,"raw":{},"player":"Wanderling","zone":"The Plane of Sky","instance":6038}}"#,
+                serde_json::to_string(raw).unwrap()
+            )
+        );
+    }
+
+    /// The id is the last number, so a zone whose own name ends in an ordinal keeps it; a notice
+    /// with no id is not this line family and claims nothing.
+    #[test]
+    fn the_instance_id_never_eats_the_end_of_the_zone_name() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Thu Aug 27 00:24:09 2026] Player Wanderling creating instance Befallen 2 6038.",
+        );
+        assert!(out.contains(r#""zone":"Befallen 2""#), "{out}");
+        assert!(out.contains(r#""instance":6038"#), "{out}");
+        let out = parse_one(
+            &p,
+            "[Thu Aug 27 00:24:09 2026] Player Wanderling creating instance The Plane of Sky.",
+        );
+        assert!(out.starts_with(r#"{"kind":"unknown""#), "{out}");
+    }
+
+    /// The end of an instance (`Wanderling has been removed from The Plane of Fear - Group.`) is
+    /// no line family of the parser: the `crawlKills` module reads it from the unknown line, as it
+    /// reads an invite.
+    #[test]
+    fn an_instance_removal_is_left_unknown() {
+        let p = bare();
+        for raw in [
+            "[Mon Dec 14 19:46:03 2026] Wanderling has been removed from The Plane of Fear.",
+            "[Mon Dec 14 19:52:02 2026] Wanderling has been removed from The Skyfire Mountains - Group.",
+        ] {
+            let out = parse_one(&p, raw);
+            assert!(out.starts_with(r#"{"kind":"unknown""#), "{out}");
+        }
+    }
+
+    /// The Dungeon Crawl pays out of a chest, not a corpse: the same four sentences with
+    /// `Reward Chest` where the corpse was, and the chest is the source.
+    #[test]
+    fn a_reward_chest_is_a_loot_source_like_a_corpse() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] You looted 4 Mote of Infinitesimal Potential from Reward Chest and stored it in your currency",
+        );
+        assert!(
+            out.ends_with(r#""item":"Mote of Infinitesimal Potential","source":"Reward Chest","disposition":"currency","count":4}"#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] You looted a Shin Greaves +2 from Reward Chest and sold it for free.",
+        );
+        assert!(
+            out.contains(r#""source":"Reward Chest","disposition":"sold""#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] You looted a Crystallized Sulfur from Reward Chest and stored it in your tradeskill depot",
+        );
+        assert!(
+            out.contains(r#""source":"Reward Chest","disposition":"depot""#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] You looted a Thick Banded Belt +3 from Reward Chest to create a Thick Banded Belt +4",
+        );
+        assert!(out.ends_with(r#""source":"Reward Chest","disposition":"combined","created":"Thick Banded Belt +4"}"#), "{out}");
+        // …and a corpse still loses its possessive, as it always did.
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] You looted a Wind Rune Lena from a spiroc vanquisher's corpse and stored it in your currency",
+        );
+        assert!(
+            out.contains(r#""source":"a spiroc vanquisher","disposition":"currency""#),
+            "{out}"
+        );
+    }
+
+    /// The dashed form already parsed a chest payout, as an item CALLED `Ivory from Reward Chest`
+    /// with no source. The chest is named rather than ` corpse` made optional, because here
+    /// nothing follows the source to end it: an item may carry a `from` of its own.
+    #[test]
+    fn the_dashed_loot_line_takes_the_chest_out_of_the_item_name() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] --You have looted a Ivory from Reward Chest.--",
+        );
+        assert!(
+            out.ends_with(r#""item":"Ivory","source":"Reward Chest"}"#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] --You have looted 2 Drop of Mercury from Reward Chest.--",
+        );
+        assert!(
+            out.ends_with(r#""item":"Drop of Mercury","source":"Reward Chest","count":2}"#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] --You have looted a Bone Chips from a rat's corpse.--",
+        );
+        assert!(
+            out.ends_with(r#""item":"Bone Chips","source":"a rat"}"#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:47 2026] --You have looted a Letter from Bob.--",
+        );
+        assert!(out.ends_with(r#""item":"Letter from Bob"}"#), "{out}");
+    }
+
+    #[test]
+    fn the_group_kind_writes_change_before_the_envelope() {
+        let p = bare();
+        assert_eq!(
+            parse_one(
+                &p,
+                "[Wed Aug 19 16:21:47 2026] Dranix has joined the group."
+            ),
+            r#"{"kind":"group","change":"join","name":"Dranix","seq":0,"ts":1787181707000,"raw":"[Wed Aug 19 16:21:47 2026] Dranix has joined the group."}"#
+        );
+    }
+
+    /// Accepting an invite names the player whose group you joined.
+    #[test]
+    fn accepting_an_invite_names_the_inviter() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Mon Nov 23 21:50:08 2026] You notify Malkil that you agree to join the group.",
+        );
+        assert!(
+            out.starts_with(r#"{"kind":"group","change":"accept","name":"Malkil","#),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn a_typed_nuke_carries_dclass_and_an_empty_modifier_list() {
+        let p = bare();
+        let raw = "[Wed Aug 19 16:21:54 2026] Atesc hit a thunder spirit princess for 231 points of magic damage by Spirit Tap.";
+        assert_eq!(
+            parse_one(&p, raw),
+            format!(
+                r#"{{"kind":"damage","seq":0,"ts":1787181714000,"raw":{},"attacker":"Atesc","target":"a thunder spirit princess","amount":231,"dtype":"spell","dclass":"magic","skill":"Spirit Tap","crit":false,"modifiers":[],"category":"spell"}}"#,
+                serde_json::to_string(raw).unwrap()
+            )
+        );
+    }
+
+    #[test]
+    fn a_damage_shield_carries_no_modifier_list_at_all() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] a thunder spirit princess is burned by YOUR flames for 12 points of non-melee damage.",
+        );
+        assert!(out.contains(r#""attacker":"You""#), "{out}");
+        assert!(!out.contains("modifiers"), "{out}");
+        assert!(out.ends_with(r#""category":"ds"}"#), "{out}");
+    }
+
+    #[test]
+    fn a_caster_less_dot_says_null_rather_than_omitting_the_attacker() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] a thunder spirit princess has taken 30 damage by Ignite Blood.",
+        );
+        assert!(out.contains(r#""attacker":null"#), "{out}");
+    }
+
+    /// A tick on the player is second person, `You have taken`, and always names its caster.
+    #[test]
+    fn a_dot_tick_on_the_player_is_damage_from_its_caster() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You have taken 53 damage from Swarm of Pain by a spiroc revolter.",
+        );
+        assert!(out.starts_with(r#"{"kind":"damage","#), "{out}");
+        assert!(
+            out.contains(r#""attacker":"a spiroc revolter","target":"You","amount":53,"dtype":"dot","skill":"Swarm of Pain""#),
+            "{out}"
+        );
+        // …and the depot's sentence of the same opening is not damage.
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You have taken 914 Phosphorous Powder from your personal depot.",
+        );
+        assert!(out.starts_with(r#"{"kind":"unknown","#), "{out}");
+    }
+
+    #[test]
+    fn the_experience_percentage_is_the_one_float_in_the_stream() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You gain experience! (3.288%)",
+        );
+        assert!(out.ends_with(r#""party":false,"pct":3.288}"#), "{out}");
+        // …and an integral one prints as JS prints it: no fraction.
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You gain party experience! (3%)",
+        );
+        assert!(out.ends_with(r#""party":true,"pct":3}"#), "{out}");
+        // …and a line that states none omits the key rather than saying zero.
+        let out = parse_one(&p, "[Wed Aug 19 16:21:54 2026] You gain experience!");
+        assert!(out.ends_with(r#""party":false}"#), "{out}");
+
+        // EQ Legends prints a ` (with a bonus)` infix on ~99% of real XP lines (raid log
+        // sweep 2026-09-06). It sits between `experience` and `!`; the percent, when stated,
+        // still trails. All four combinations are the same event as their plain twin, plus
+        // `"bonus":true` (an XP event; the Leveling guide divides its boost out, 2026-11-28).
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You gain experience (with a bonus)! (0.092%)",
+        );
+        assert!(out.starts_with(r#"{"kind":"expGain","#), "{out}");
+        assert!(
+            out.ends_with(r#""party":false,"pct":0.092,"bonus":true}"#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You gain party experience (with a bonus)! (1%)",
+        );
+        assert!(
+            out.ends_with(r#""party":true,"pct":1,"bonus":true}"#),
+            "{out}"
+        );
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You gain experience (with a bonus)!",
+        );
+        assert!(out.ends_with(r#""party":false,"bonus":true}"#), "{out}");
+    }
+
+    #[test]
+    fn a_bonus_parenthetical_is_the_same_gain_carrying_the_same_percentage() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You gain experience (with a bonus)! (3.118%)",
+        );
+        assert!(
+            out.ends_with(r#""party":false,"pct":3.118,"bonus":true}"#),
+            "{out}"
+        );
+        // The two parentheticals are independent; this arm carries no sample of its own.
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] You gain party experience (with a bonus)! (1.5%)",
+        );
+        assert!(
+            out.ends_with(r#""party":true,"pct":1.5,"bonus":true}"#),
+            "{out}"
+        );
+        // …and a player QUOTING the message is chat: the anchors still refuse it.
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] Dekar tells General1:1, 'you should be seeing \"You gain experience (plus a bonus)\"'",
+        );
+        assert!(!out.contains(r#""kind":"expGain""#), "{out}");
+    }
+
+    #[test]
+    fn the_spell_db_puts_a_candidate_list_on_a_landing() {
+        let p = parser_for("Primitive", crate::Tz::get("America/Los_Angeles").unwrap());
+        let out = parse_one(
+            &p,
+            "[Wed Aug 19 16:21:54 2026] A thunder spirit princess staggers.",
+        );
+        assert!(out.starts_with(r#"{"kind":"buffApply","#), "{out}");
+        assert!(out.contains(r#""candidates":[{"name":"#), "{out}");
+    }
+
+    /// The resist family after `spellCorrectionsResists.ts` (2026-09-25): the wear-off the wiki
+    /// filled with the spell's own name used to fall through to `Fade`'s generic ` fades.` suffix
+    /// and land as a buffApply; the self landing used to match nothing at all.
+    #[test]
+    fn the_resist_family_prints_the_sentences_the_corrections_say() {
+        let p = parser_for("Primitive", crate::Tz::get("America/Los_Angeles").unwrap());
+        let out = parse_one(&p, "[Fri Aug 21 20:41:47 2026] Your fire resistance fades.");
+        assert!(out.starts_with(r#"{"kind":"buffWearOff","#), "{out}");
+        assert!(out.contains(r#""spell":"Resist Fire""#), "{out}");
+        assert!(out.ends_with(r#""target":"self"}"#), "{out}");
+        let out = parse_one(
+            &p,
+            "[Fri Aug 21 20:41:47 2026] Your magic resistance fades.",
+        );
+        assert!(out.starts_with(r#"{"kind":"buffWearOff","#), "{out}");
+        assert!(out.contains(r#""Resist Magic""#), "{out}");
+        assert!(out.contains(r#""Resistance to Magic""#), "{out}");
+        let out = parse_one(&p, "[Fri Aug 21 20:41:47 2026] You feel resistant to fire.");
+        assert!(out.starts_with(r#"{"kind":"buffApply","#), "{out}");
+        assert!(
+            out.contains(r#""target":"self","spell":"Resist Fire""#),
+            "{out}"
+        );
+        for x in ["cold", "poison", "disease"] {
+            let out = parse_one(
+                &p,
+                &format!("[Fri Aug 21 20:41:47 2026] You feel resistant to {x}."),
+            );
+            assert!(out.starts_with(r#"{"kind":"buffApply","#), "{out}");
+            assert!(out.contains(r#""target":"self","spell":"Resist "#), "{out}");
+        }
+    }
+
+    /// A song cut short prints its own sentence, not `Your <X> spell is interrupted.`.
+    #[test]
+    fn a_missed_note_is_the_songs_cast_interrupt() {
+        let p = bare();
+        let raw = "[Fri Aug 21 20:41:47 2026] You miss a note, bringing your Denon's Disruptive Discord to a close!";
+        assert_eq!(
+            parse_one(&p, raw),
+            format!(
+                r#"{{"kind":"castInterrupted","seq":0,"ts":1787370107000,"raw":{},"spell":"Denon's Disruptive Discord"}}"#,
+                serde_json::to_string(raw).unwrap()
+            )
+        );
+    }
+
+    /// A quest payment names its payer and no item: the vendor form without the `for the` clause.
+    #[test]
+    fn a_quest_payment_is_coin_from_an_npc() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Fri Aug 21 20:41:47 2026] You receive 6 gold from Zok Zribb.",
+        );
+        assert!(out.starts_with(r#"{"kind":"coin","#), "{out}");
+        assert!(out.contains(r#""source":"npc""#), "{out}");
+        assert!(out.contains(r#""coins":{"gold":6}"#), "{out}");
+        assert!(out.ends_with(r#""npc":"Zok Zribb"}"#), "{out}");
+        // …and the vendor form still carries its item, so the looser NPC anchor did not take it.
+        let out = parse_one(
+            &p,
+            "[Fri Aug 21 20:41:47 2026] You receive 2 gold from Zok Zribb for the Bone Chips(s).",
+        );
+        assert!(out.contains(r#""source":"vendor""#), "{out}");
+        assert!(
+            out.ends_with(r#""npc":"Zok Zribb","item":"Bone Chips"}"#),
+            "{out}"
+        );
+    }
+
+    /// A miss can carry a two-word modifier, exactly as a hit can; the parenthetical used to admit
+    /// one word and left every `(Wild Rampage)` miss `unknown`. The modifier splits into two tokens
+    /// because that is how the same parenthetical splits on a HIT (`parse_modifiers` keeps only its
+    /// `PHRASES` whole), and a miss follows the hit's convention.
+    #[test]
+    fn a_missed_swing_keeps_a_two_word_modifier() {
+        let p = bare();
+        let out = parse_one(
+            &p,
+            "[Fri Aug 21 20:41:47 2026] Lobarer tries to slash a glyphed guard, but misses! (Wild Rampage)",
+        );
+        assert!(out.starts_with(r#"{"kind":"miss","#), "{out}");
+        assert!(
+            out.contains(r#""attacker":"Lobarer","target":"a glyphed guard","mtype":"miss""#),
+            "{out}"
+        );
+        assert!(
+            out.ends_with(r#""verb":"slash","modifiers":["Wild","Rampage"]}"#),
+            "{out}"
+        );
+    }
+}

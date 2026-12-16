@@ -1,0 +1,229 @@
+{
+  "by": "ai",
+  "minor": [
+    "a reward on a step: step \"Combine Scroll, Blade, Heart, Hilt in Nobleman's B\": receives Ghoulbane the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "note": "The last walkthrough line reads 'You are holding a .' with the reward name missing; the checklist names the reward Ghoulbane sword. The walkthrough ends 'The quest may continue from here', and says what follows is not written. Drop sources are uncertain on the page: ghouls 'and other monsters?', and Amstaf's Scroll 'can come off of any goblin in the basement ... it seems'. The Hilt's skeleton is named only as 'a skeleton' in the walkthrough; which mob drops it is not clear.",
+  "override": {
+    "stepFacts": [
+      {
+        "id": "40c6c5f8",
+        "optional": true
+      },
+      {
+        "id": "97416d7a",
+        "optional": true
+      },
+      {
+        "id": "c71bef98",
+        "optional": true
+      },
+      {
+        "id": "69bbef3b",
+        "optional": true
+      },
+      {
+        "id": "d9642bcd",
+        "optional": true
+      },
+      {
+        "id": "0bd404c3",
+        "optional": true
+      },
+      {
+        "id": "a159c035",
+        "optional": true
+      },
+      {
+        "id": "13d52802",
+        "npc": "A crazed goblin (Butcherblock)"
+      }
+    ]
+  },
+  "page": "The Sword of Nobility",
+  "pageRev": 170082,
+  "pageid": 15900,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Note to Kanthuk"
+      },
+      {
+        "item": "A Pendant"
+      },
+      {
+        "item": "Note to Ruathey"
+      }
+    ],
+    "page": "The Sword of Nobility",
+    "pageRev": 170082,
+    "prereqQuests": [],
+    "problems": [
+      "The last walkthrough line reads 'You are holding a .' with the reward name missing; the checklist names the reward Ghoulbane sword.",
+      "The walkthrough ends 'The quest may continue from here', and says what follows is not written.",
+      "Drop sources are uncertain on the page: ghouls 'and other monsters?', and Amstaf's Scroll 'can come off of any goblin in the basement ... it seems'.",
+      "The Hilt's skeleton is named only as 'a skeleton' in the walkthrough; which mob drops it is not clear."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Ryshon Hunsti",
+        "optional": true,
+        "part": "Checklist",
+        "receives": [
+          "Note to Kanthuk"
+        ],
+        "text": "(Optional) Talk to Ryshon Hunsti to obtain Note to Kanthuk"
+      },
+      {
+        "gives": [
+          {
+            "item": "Note to Kanthuk"
+          }
+        ],
+        "kind": "give",
+        "npc": "Kanthuk Ogrebane",
+        "optional": true,
+        "part": "Checklist",
+        "text": "(Optional) Trade the Note to Kanthuk Ogrebane"
+      },
+      {
+        "kind": "talk",
+        "npc": "Kanthuk Ogrebane",
+        "optional": true,
+        "part": "Checklist",
+        "receives": [
+          "A Pendant"
+        ],
+        "text": "(Optional) Talk to Kanthuk to receive A Pendant"
+      },
+      {
+        "gives": [
+          {
+            "item": "A Pendant"
+          }
+        ],
+        "kind": "give",
+        "npc": "Llara",
+        "optional": true,
+        "part": "Checklist",
+        "text": "(Optional) Trade the Pendant to Llara"
+      },
+      {
+        "kind": "talk",
+        "npc": "Llara",
+        "optional": true,
+        "part": "Checklist",
+        "receives": [
+          "Note to Ruathey"
+        ],
+        "text": "(Optional) Talk to Llara to receive Note to Ruathey"
+      },
+      {
+        "gives": [
+          {
+            "item": "Note to Ruathey"
+          }
+        ],
+        "kind": "give",
+        "npc": "Ruathey",
+        "optional": true,
+        "part": "Checklist",
+        "text": "(Optional) Trade the Note to Ruathey"
+      },
+      {
+        "kind": "talk",
+        "npc": "Ruathey",
+        "optional": true,
+        "part": "Checklist",
+        "receives": [
+          "Nobleman's Bag"
+        ],
+        "say": "What bag",
+        "text": "(Optional) Ask Ruathey, What bag, to receive a Nobleman's Bag"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Amstaf's Scroll"
+          }
+        ],
+        "part": "Components",
+        "text": "Obtain Amstaf's Scroll from High Keep goblins",
+        "zone": "High Keep"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Blade of Nobility"
+          }
+        ],
+        "npc": "A crazed goblin (Butcherblock)",
+        "part": "Components",
+        "text": "Obtain Blade of Nobility from a crazed goblin in Butcherblock Mountains",
+        "zone": "Butcherblock Mountains"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "A Ghoul's Heart"
+          }
+        ],
+        "part": "Components",
+        "text": "Obtain A Ghoul's Heart from Unrest ghouls",
+        "zone": "The Estate of Unrest"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Hilt of the Nobleman"
+          }
+        ],
+        "part": "Components",
+        "text": "Obtain Hilt of the Nobleman from Najena skeletons",
+        "zone": "Najena"
+      },
+      {
+        "kind": "craft",
+        "needs": [
+          {
+            "item": "Amstaf's Scroll"
+          },
+          {
+            "item": "Blade of Nobility"
+          },
+          {
+            "item": "A Ghoul's Heart"
+          },
+          {
+            "item": "Hilt of the Nobleman"
+          }
+        ],
+        "part": "Components",
+        "receives": [
+          "Ghoulbane"
+        ],
+        "text": "Combine Scroll, Blade, Heart, Hilt in Nobleman's Bag to receive Ghoulbane sword"
+      }
+    ],
+    "wikiFix": "Fill in the reward name in the last walkthrough line (You are holding a .) and name the one mob that drops each component."
+  },
+  "reason": "ambiguous",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "a6cb579ff7ec",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Fill in the reward name in the last walkthrough line (You are holding a .) and name the one mob that drops each component."
+}

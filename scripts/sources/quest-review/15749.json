@@ -1,0 +1,172 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "The page names the note Bloodsoaked Note (parser read Blood soaked note), and tells the dialogue, the scavenger kill and the loot in prose; the parser kept only a loot and a give.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Bloodsoaked Note"
+      }
+    ],
+    "steps": [
+      {
+        "id": "9a656e99",
+        "kind": "talk",
+        "npc": "Captain Nealith",
+        "order": 0,
+        "say": "What about your sibling?",
+        "text": "Ask Captain Nealith about his sibling"
+      },
+      {
+        "id": "94cd5343",
+        "kind": "kill",
+        "note": "The scavenger at this camp doesn't drop the note every time; wandering ones never do",
+        "npc": "a drolvarg scavenger",
+        "order": 1,
+        "receives": [
+          "Bloodsoaked Note"
+        ],
+        "text": "At +1510, -1395, clear the two tents' fixed spawn of three drolvargs until a drolvarg scavenger spawns, then kill it"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Inhabitants of Firiona Vie",
+            "up": true
+          },
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "faction": "Pirates Of Gunthak",
+            "up": false
+          },
+          {
+            "faction": "Legion of Cabilis",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Bloodsoaked Note"
+          }
+        ],
+        "id": "62cac0b0",
+        "kind": "give",
+        "npc": "Captain Nealith",
+        "order": 2,
+        "receives": [
+          "Glaive of Marltek"
+        ],
+        "text": "Give Bloodsoaked Note to Captain Nealith"
+      }
+    ]
+  },
+  "page": "Captain Nealith's Brother",
+  "pageRev": 31547,
+  "pageid": 15749,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Bloodsoaked Note"
+      }
+    ],
+    "page": "Captain Nealith's Brother",
+    "pageRev": 31547,
+    "prereqQuests": [
+      "Drolvarg Teeth"
+    ],
+    "problems": [
+      "The drolvarg camp at +1510, -1395 is given with no zone; the step has none.",
+      "The page says the camp scavenger drops the note only sometimes and gives no number of tries.",
+      "The prerequisite is read from 'During the Drolvarg Teeth quest'; the page does not say it is required."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Captain Nealith",
+        "part": "Walkthrough",
+        "say": "What about your sibling?",
+        "text": "During the Drolvarg Teeth quest, ask Captain Nealith about his sibling",
+        "zone": "Firiona Vie"
+      },
+      {
+        "kind": "kill",
+        "npc": "a drolvarg scavenger",
+        "part": "Walkthrough",
+        "text": "At +1510, -1395, clear the two tents' fixed spawn of three drolvargs until a drolvarg scavenger spawns, then kill it"
+      },
+      {
+        "kind": "loot",
+        "npc": "a drolvarg scavenger",
+        "part": "Walkthrough",
+        "receives": [
+          "Bloodsoaked Note"
+        ],
+        "text": "Loot a Bloodsoaked Note from the scavenger (it does not drop every time at this camp; wandering scavengers never drop it)"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Inhabitants of Firiona Vie",
+            "up": true
+          },
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "faction": "Pirates Of Gunthak",
+            "up": false
+          },
+          {
+            "faction": "Legion of Cabilis",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Bloodsoaked Note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Captain Nealith",
+        "part": "Walkthrough",
+        "receives": [
+          "Glaive of Marltek"
+        ],
+        "text": "Give the Bloodsoaked Note to Captain Nealith to receive the Glaive of Marltek and some gold",
+        "zone": "Firiona Vie"
+      }
+    ],
+    "wikiFix": "Name the zone of the drolvarg camp at +1510, -1395."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "ruled": [
+    "handIns: hand-in drops Blood soaked note",
+    "steps: drops the rule step loot [Blood soaked note] (\"Loot Bloodsoaked Note\")",
+    "steps: step \"Give Bloodsoaked Note to Captain Nealith\": gives drops Blood soaked note"
+  ],
+  "rulesHash": "72d48257c226",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section: Ask [[Captain Nealith]] 'What about your sibling?'; Kill [[a drolvarg scavenger]] at +1510, -1395 (zone not stated) to loot [[Bloodsoaked Note]]; Give [[Bloodsoaked Note]] to [[Captain Nealith]] (to receive [[Glaive of Marltek]])."
+}

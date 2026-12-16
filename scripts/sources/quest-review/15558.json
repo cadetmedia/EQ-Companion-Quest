@@ -1,0 +1,330 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "Giving the rotten crate back to Reebo: the first pass gives a Crate of Carrots (step 3); the 'If you give back the crate of rotten carrots' branch gives a Crate of Fine Carrots (step 5, optional). The page does not say which applies to a given player. Classes is '?' and Related Zones is blank in the infobox.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Crate of Rotten Carrots"
+      },
+      {
+        "item": "Crate of Carrots"
+      },
+      {
+        "item": "Crate of Fine Carrots"
+      }
+    ],
+    "steps": [
+      {
+        "id": "6d8aeaf4",
+        "kind": "talk",
+        "npc": "Reebo Leafsway",
+        "order": 0,
+        "part": "Walkthrough",
+        "receives": [
+          "Crate of Rotten Carrots"
+        ],
+        "say": "I wish to start down the trail to Karana's wisdom.",
+        "text": "Say 'I wish to start down the trail to Karana's wisdom.' to Reebo Leafsway",
+        "zone": "Rivervale"
+      },
+      {
+        "factions": [
+          {
+            "faction": "DeepPockets",
+            "up": false
+          },
+          {
+            "faction": "Circle Of Unseen Hands",
+            "up": false
+          },
+          {
+            "faction": "Merchants of Rivervale",
+            "up": true
+          },
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": false
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Crate of Rotten Carrots"
+          }
+        ],
+        "id": "b93661a9",
+        "kind": "give",
+        "note": "can be found at -48, -177, 2",
+        "npc": "Blinza Toepopal",
+        "order": 1,
+        "part": "Walkthrough",
+        "receives": [
+          "Crate of Rotten Carrots"
+        ],
+        "text": "Hand the Crate of Rotten Carrots to Blinza Toepopal"
+      },
+      {
+        "gives": [
+          {
+            "item": "Crate of Rotten Carrots"
+          }
+        ],
+        "id": "984decff",
+        "kind": "give",
+        "npc": "Reebo Leafsway",
+        "order": 2,
+        "part": "Walkthrough",
+        "receives": [
+          "Crate of Carrots"
+        ],
+        "text": "Hand the Crate of Rotten Carrots back to Reebo Leafsway"
+      },
+      {
+        "factions": [
+          {
+            "faction": "DeepPockets",
+            "up": true
+          },
+          {
+            "faction": "Circle Of Unseen Hands",
+            "up": true
+          },
+          {
+            "faction": "Merchants of Rivervale",
+            "up": false
+          },
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Crate of Carrots"
+          }
+        ],
+        "id": "c69a4275",
+        "kind": "give",
+        "npc": "Blinza Toepopal",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Deliver the Crate of Carrots to Blinza Toepopal"
+      },
+      {
+        "factions": [
+          {
+            "faction": "DeepPockets",
+            "up": true
+          },
+          {
+            "faction": "Circle Of Unseen Hands",
+            "up": true
+          },
+          {
+            "faction": "Merchants of Rivervale",
+            "up": false
+          },
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Crate of Fine Carrots"
+          }
+        ],
+        "id": "c18b71a9",
+        "kind": "give",
+        "npc": "Blinza Toepopal",
+        "optional": true,
+        "order": 4,
+        "part": "If you give back the crate of rotten carrots",
+        "text": "Hand the Crate of Fine Carrots to Blinza Toepopal"
+      }
+    ]
+  },
+  "page": "Reebo's Carrots",
+  "pageRev": 167772,
+  "pageid": 15558,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Crate of Rotten Carrots"
+      },
+      {
+        "item": "Crate of Carrots"
+      },
+      {
+        "item": "Crate of Fine Carrots"
+      }
+    ],
+    "page": "Reebo's Carrots",
+    "pageRev": 167772,
+    "prereqQuests": [],
+    "problems": [
+      "Giving the rotten crate back to Reebo: the first pass gives a Crate of Carrots (step 3); the 'If you give back the crate of rotten carrots' branch gives a Crate of Fine Carrots (step 5, optional). The page does not say which applies to a given player.",
+      "Classes is '?' and Related Zones is blank in the infobox."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Reebo Leafsway",
+        "part": "Walkthrough",
+        "receives": [
+          "Crate of Rotten Carrots"
+        ],
+        "say": "I wish to start down the trail to Karana's wisdom.",
+        "text": "Say 'I wish to start down the trail to Karana's wisdom.' to Reebo Leafsway",
+        "zone": "Rivervale"
+      },
+      {
+        "factions": [
+          {
+            "faction": "DeepPockets",
+            "up": false
+          },
+          {
+            "faction": "Circle Of Unseen Hands",
+            "up": false
+          },
+          {
+            "faction": "Merchants of Rivervale",
+            "up": true
+          },
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": false
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Crate of Rotten Carrots"
+          }
+        ],
+        "kind": "give",
+        "note": "can be found at -48, -177, 2",
+        "npc": "Blinza Toepopal",
+        "part": "Walkthrough",
+        "receives": [
+          "Crate of Rotten Carrots"
+        ],
+        "text": "Hand the Crate of Rotten Carrots to Blinza Toepopal"
+      },
+      {
+        "gives": [
+          {
+            "item": "Crate of Rotten Carrots"
+          }
+        ],
+        "kind": "give",
+        "npc": "Reebo Leafsway",
+        "part": "Walkthrough",
+        "receives": [
+          "Crate of Carrots"
+        ],
+        "text": "Hand the Crate of Rotten Carrots back to Reebo Leafsway"
+      },
+      {
+        "factions": [
+          {
+            "faction": "DeepPockets",
+            "up": true
+          },
+          {
+            "faction": "Circle Of Unseen Hands",
+            "up": true
+          },
+          {
+            "faction": "Merchants of Rivervale",
+            "up": false
+          },
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Crate of Carrots"
+          }
+        ],
+        "kind": "give",
+        "npc": "Blinza Toepopal",
+        "part": "Walkthrough",
+        "text": "Deliver the Crate of Carrots to Blinza Toepopal"
+      },
+      {
+        "factions": [
+          {
+            "faction": "DeepPockets",
+            "up": true
+          },
+          {
+            "faction": "Circle Of Unseen Hands",
+            "up": true
+          },
+          {
+            "faction": "Merchants of Rivervale",
+            "up": false
+          },
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "faction": "Carson McCabe",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Crate of Fine Carrots"
+          }
+        ],
+        "kind": "give",
+        "npc": "Blinza Toepopal",
+        "optional": true,
+        "part": "If you give back the crate of rotten carrots",
+        "text": "Hand the Crate of Fine Carrots to Blinza Toepopal"
+      }
+    ],
+    "wikiFix": "Name the zone for Blinza Toepopal's step and fill the Classes field."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "f9bc48c01889",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"Crate of Carrots\": not in our data",
+      "item \"Crate of Fine Carrots\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Name the zone for Blinza Toepopal's step and fill the Classes field."
+}

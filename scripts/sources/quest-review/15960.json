@@ -1,0 +1,73 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Gahlith Wrannstad (\"Say hail to Gahlith Wrannstad\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Hall of Sorcery Wizard",
+  "pageRev": 31969,
+  "pageid": 15960,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -670,
+      "y": 314
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Hall of Sorcery Wizard",
+    "pageRev": 31969,
+    "prereqQuests": [],
+    "problems": [
+      "The walkthrough names no item given after the hand-in; the NPC only gives teaching directions."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Gahlith Wrannstad",
+        "part": "Walkthrough",
+        "say": "Hail, Gahlith Wrannstad",
+        "text": "Say hail to Gahlith Wrannstad",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Order of Three",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Bloodsabers",
+            "up": false
+          },
+          {
+            "faction": "Opal Dark Briar",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Gahlith Wrannstad",
+        "part": "Walkthrough",
+        "text": "Hand a tattered note to Gahlith Wrannstad",
+        "zone": "South Qeynos"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "c64885bacefa",
+  "verdict": "agrees"
+}

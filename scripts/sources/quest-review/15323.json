@@ -1,0 +1,100 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The tracking sections give Karg's loops as a tale; they are roaming, so they are not steps, and the walkthrough's wandering line is the only note on the meeting step. The loc 1615, -5744 is where the writer first found Karg's trail, not the giver's position, so no giverLoc is given. The tale's warning to steer clear of Redwind's temple is not tied to any step.",
+  "override": {
+    "steps": [
+      {
+        "id": "bc51e13d",
+        "kind": "talk",
+        "note": "outside the Permafrost gates and wanders in a big circle across the tundra area of Everfrost",
+        "npc": "Karg IceBear",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "Pelts?",
+        "text": "Talk to Karg IceBear",
+        "zone": "Everfrost Peaks"
+      },
+      {
+        "coin": "5 platinum",
+        "gives": [
+          {
+            "item": "Polar Bear Skin"
+          }
+        ],
+        "id": "04faa116",
+        "kind": "give",
+        "npc": "Karg IceBear",
+        "order": 1,
+        "part": "Walkthrough",
+        "receives": [
+          "Polar Bear Cloak"
+        ],
+        "text": "Give a Polar Bear Skin and 5 platinum to Karg IceBear",
+        "zone": "Everfrost Peaks"
+      }
+    ]
+  },
+  "page": "Polar Bear Cloak Quest",
+  "pageRev": 129338,
+  "pageid": 15323,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Polar Bear Skin"
+      }
+    ],
+    "page": "Polar Bear Cloak Quest",
+    "pageRev": 129338,
+    "prereqQuests": [],
+    "problems": [
+      "The tracking sections give Karg's loops as a tale; they are roaming, so they are not steps, and the walkthrough's wandering line is the only note on the meeting step.",
+      "The loc 1615, -5744 is where the writer first found Karg's trail, not the giver's position, so no giverLoc is given.",
+      "The tale's warning to steer clear of Redwind's temple is not tied to any step."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "outside the Permafrost gates and wanders in a big circle across the tundra area of Everfrost",
+        "npc": "Karg IceBear",
+        "part": "Walkthrough",
+        "say": "Pelts?",
+        "text": "Talk to Karg IceBear",
+        "zone": "Everfrost Peaks"
+      },
+      {
+        "coin": "5 platinum",
+        "gives": [
+          {
+            "item": "Polar Bear Skin"
+          }
+        ],
+        "kind": "give",
+        "npc": "Karg IceBear",
+        "part": "Walkthrough",
+        "receives": [
+          "Polar Bear Cloak"
+        ],
+        "text": "Give a Polar Bear Skin and 5 platinum to Karg IceBear",
+        "zone": "Everfrost Peaks"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: Talk to [[Karg IceBear]] in Everfrost Peaks (say Pelts?); Give [[Polar Bear Skin]] and 5 platinum to [[Karg IceBear]]."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "2bc9ac6ebd3c",
+  "signals": [
+    "walkthroughNoSteps"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section: Talk to [[Karg IceBear]] in Everfrost Peaks (say Pelts?); Give [[Polar Bear Skin]] and 5 platinum to [[Karg IceBear]]."
+}

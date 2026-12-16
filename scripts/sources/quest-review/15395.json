@@ -1,0 +1,92 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Horgus (\"Hail Horgus and say you are a craknek\")",
+    "the no-step fallback draws it: a step the rules lack: loot any lizardman [Lizard Tail] (\"Loot Lizard Tails from lizardmen in The Feerrott, Rathe Moun\")",
+    "the no-step fallback draws it: a step the rules lack: give Horgus [Lizard Tail, a piece of tattered armor] (\"Hand 4 Lizard Tails to Horgus\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Lizard Tails",
+  "pageRev": 178926,
+  "pageid": 15395,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Lizard Tail"
+      }
+    ],
+    "page": "Lizard Tails",
+    "pageRev": 178926,
+    "prereqQuests": [],
+    "problems": [
+      "Lizard Tails drop in three zones (The Feerrott, Rathe Mountains, Cazic Thule); the loot step names The Feerrott only.",
+      "The reward coin is 'some minor coin' with no amount."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Horgus",
+        "part": "Walkthrough",
+        "say": "i craknek",
+        "text": "Hail Horgus and say you are a craknek",
+        "zone": "Oggok"
+      },
+      {
+        "kind": "loot",
+        "npc": "any lizardman",
+        "part": "Walkthrough",
+        "receives": [
+          "Lizard Tail"
+        ],
+        "text": "Loot Lizard Tails from lizardmen in The Feerrott, Rathe Mountains or Cazic Thule",
+        "zone": "The Feerrott"
+      },
+      {
+        "factions": [
+          {
+            "amount": 10,
+            "faction": "Craknek Warriors",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Clurg",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Green Blood Knights",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Lizard Tail"
+          }
+        ],
+        "kind": "give",
+        "npc": "Horgus",
+        "part": "Walkthrough",
+        "receives": [
+          "a piece of tattered armor"
+        ],
+        "text": "Hand 4 Lizard Tails to Horgus",
+        "zone": "Oggok"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "4d25d104a7d6",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"a piece of tattered armor\": not in our data",
+      "npc \"any lizardman\": not in our data"
+    ]
+  },
+  "verdict": "agrees"
+}

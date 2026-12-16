@@ -1,0 +1,88 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Lynuga (\"Hail Lynuga and ask what she collects\")",
+    "the no-step fallback draws it: a step the rules lack: buy [Ruby] (\"Buy a Ruby from a jewelry vendor\")",
+    "the no-step fallback draws it: a step the rules lack: give Lynuga [Ruby, Midnight Mallet, Brutechopper, Ivandyr's Hoop] (\"Give Lynuga a Ruby\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Lynuga's Gem Collection",
+  "pageRev": 179085,
+  "pageid": 15196,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Ruby"
+      }
+    ],
+    "page": "Lynuga's Gem Collection",
+    "pageRev": 179085,
+    "prereqQuests": [],
+    "problems": [
+      "The page says a Ruby costs about 131pp from most jewelry vendors; the coin is approximate and no vendor is named.",
+      "The reward is one of the three listed at random; receives lists all three and the page does not say which one a turn-in gives."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Lynuga",
+        "part": "Walkthrough",
+        "say": "Collecting what?",
+        "text": "Hail Lynuga and ask what she collects",
+        "zone": "Innothule Swamp"
+      },
+      {
+        "coin": "131 platinum",
+        "kind": "buy",
+        "part": "Walkthrough",
+        "receives": [
+          "Ruby"
+        ],
+        "text": "Buy a Ruby from a jewelry vendor"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Broken Skull Clan",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Shadowknights of Night Keep",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "DaBashers",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Ruby"
+          }
+        ],
+        "kind": "give",
+        "npc": "Lynuga",
+        "part": "Walkthrough",
+        "receives": [
+          "Midnight Mallet",
+          "Brutechopper",
+          "Ivandyr's Hoop"
+        ],
+        "text": "Give Lynuga a Ruby"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: buy a Ruby (about 131pp), give it to Lynuga, and state that the reward is one of three at random."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "633ec9190666",
+  "signals": [
+    "walkthroughNoSteps"
+  ],
+  "verdict": "agrees"
+}

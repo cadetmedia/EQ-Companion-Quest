@@ -1,0 +1,80 @@
+{
+  "by": "ai",
+  "minor": [
+    "where a handed item comes from: a step the rules lack: get Buggle Palkin [Gretta's Baking Supplies] (\"Get Gretta's Baking Supplies from Buggle Palkin on the road \")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Gretta's Baking Supplies Quest",
+  "pageRev": 130836,
+  "pageid": 15864,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 298,
+      "y": 196
+    },
+    "handIns": [
+      {
+        "item": "Gretta's Baking Supplies"
+      }
+    ],
+    "page": "Gretta's Baking Supplies Quest",
+    "pageRev": 130836,
+    "prereqQuests": [],
+    "problems": [
+      "The page says the quest is no longer in game; the steps are read as written.",
+      "Buggle drops the supplies on 'the road between Kaladim and the Butcherblock docks'; the step names Kaladim as its zone."
+    ],
+    "steps": [
+      {
+        "kind": "get",
+        "npc": "Buggle Palkin",
+        "part": "Walkthrough",
+        "receives": [
+          "Gretta's Baking Supplies"
+        ],
+        "text": "Get Gretta's Baking Supplies from Buggle Palkin on the road (random drop, 6am to 8pm)",
+        "zone": "Kaladim"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Merchants of Kaladim",
+            "up": true
+          },
+          {
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "faction": "Miners Guild 628",
+            "up": false
+          },
+          {
+            "faction": "Miners Guild 249",
+            "up": true
+          },
+          {
+            "faction": "Kazon Stormhammer",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Gretta's Baking Supplies"
+          }
+        ],
+        "kind": "give",
+        "npc": "Gretta Mottle",
+        "part": "Walkthrough",
+        "text": "Hand Gretta's Baking Supplies to Gretta Mottle in South Kaladim (when she is at Irontoe's Eats, 6am to 8pm)",
+        "zone": "South Kaladim"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "64dc914dfc6e",
+  "verdict": "agrees"
+}

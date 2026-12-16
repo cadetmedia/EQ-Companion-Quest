@@ -1,0 +1,99 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The wolf pelt is named in plain words, not linked, so the reader wrote it as the page does.",
+  "override": {
+    "handIns": [
+      {
+        "item": "high quality wolf pelt"
+      }
+    ],
+    "steps": [
+      {
+        "id": "38aa090d",
+        "kind": "travel",
+        "npc": "Ged Twigborn",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Find Ged Twigborn in Kithicor Forest, along the wall toward the Commonlands or the path off the main road from the Freeport sign",
+        "zone": "Kithicor Forest"
+      },
+      {
+        "coin": "13 gold",
+        "gives": [
+          {
+            "item": "high quality wolf pelt"
+          }
+        ],
+        "id": "82b23275",
+        "kind": "give",
+        "npc": "Ged Twigborn",
+        "order": 1,
+        "part": "Walkthrough",
+        "receives": [
+          "Wolfskin Gloves"
+        ],
+        "text": "Give Ged Twigborn 13 gold and a high quality wolf pelt to make Wolfskin Gloves",
+        "zone": "Kithicor Forest"
+      }
+    ]
+  },
+  "page": "Wolfskin Gloves Quest",
+  "pageRev": 80366,
+  "pageid": 15379,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "high quality wolf pelt"
+      }
+    ],
+    "page": "Wolfskin Gloves Quest",
+    "pageRev": 80366,
+    "prereqQuests": [],
+    "problems": [
+      "The wolf pelt is named in plain words, not linked, so the reader wrote it as the page does."
+    ],
+    "steps": [
+      {
+        "kind": "travel",
+        "npc": "Ged Twigborn",
+        "part": "Walkthrough",
+        "text": "Find Ged Twigborn in Kithicor Forest, along the wall toward the Commonlands or the path off the main road from the Freeport sign",
+        "zone": "Kithicor Forest"
+      },
+      {
+        "coin": "13 gold",
+        "gives": [
+          {
+            "item": "high quality wolf pelt"
+          }
+        ],
+        "kind": "give",
+        "npc": "Ged Twigborn",
+        "part": "Walkthrough",
+        "receives": [
+          "Wolfskin Gloves"
+        ],
+        "text": "Give Ged Twigborn 13 gold and a high quality wolf pelt to make Wolfskin Gloves",
+        "zone": "Kithicor Forest"
+      }
+    ],
+    "wikiFix": "Link the high quality wolf pelt to its item page."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "bf21a9e8fbc5",
+  "signals": [
+    "walkthroughNoSteps"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Link the high quality wolf pelt to its item page."
+}

@@ -1,0 +1,70 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Canloe Nusback (\"Hail Canloe Nusback and say you are ready to serve Kaladim\")",
+    "where a handed item comes from: a step the rules lack: loot Orc Legionnaire (Crushbone) [Crushbone Shoulderpads] (\"Kill Orc Legionnaires around Faydwer until you have two Crus\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Crushbone Shoulderpads Quest",
+  "pageRev": 124226,
+  "pageid": 15398,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 536,
+      "y": -16
+    },
+    "handIns": [
+      {
+        "count": 2,
+        "item": "Crushbone Shoulderpads"
+      }
+    ],
+    "page": "Crushbone Shoulderpads Quest",
+    "pageRev": 124226,
+    "prereqQuests": [],
+    "problems": [
+      "Canloe says 'Return their belts to me', but the only hand-in is two shoulder pads; the Crushbone Belts link is never explained.",
+      "Minimum level reads '6 (May be even lower. Needs testing.)', which is not a single level."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Canloe Nusback",
+        "part": "Walkthrough",
+        "say": "I am ready to serve Kaladim",
+        "text": "Hail Canloe Nusback and say you are ready to serve Kaladim"
+      },
+      {
+        "kind": "loot",
+        "needs": [
+          {
+            "count": 2,
+            "item": "Crushbone Shoulderpads"
+          }
+        ],
+        "npc": "Orc Legionnaire (Crushbone)",
+        "part": "Walkthrough",
+        "text": "Kill Orc Legionnaires around Faydwer until you have two Crushbone Shoulderpads"
+      },
+      {
+        "gives": [
+          {
+            "count": 2,
+            "item": "Crushbone Shoulderpads"
+          }
+        ],
+        "kind": "give",
+        "npc": "Canloe Nusback",
+        "part": "Walkthrough",
+        "text": "Hand 2 Crushbone Shoulderpads to Canloe Nusback"
+      }
+    ],
+    "wikiFix": "Fix the belts line to say shoulder pads, or add the belts as a hand-in if they are one."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "c7cdb8cb8333",
+  "verdict": "agrees"
+}

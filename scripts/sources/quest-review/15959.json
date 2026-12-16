@@ -1,0 +1,82 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Kinloc Flamepaw (\"Say hail to Kinloc Flamepaw\")",
+    "a reward on a step: step \"Give a tattered note to Kinloc Flamepaw\": receives tunic of the order the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Hall of Sorcery Magician",
+  "pageRev": 31967,
+  "pageid": 15959,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -664,
+      "y": 307
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Hall of Sorcery Magician",
+    "pageRev": 31967,
+    "prereqQuests": [],
+    "problems": [],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Kinloc Flamepaw",
+        "part": "Walkthrough",
+        "say": "Hail, Kinloc Flamepaw",
+        "text": "Say hail to Kinloc Flamepaw",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Order of Three",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Bloodsabers",
+            "up": false
+          },
+          {
+            "faction": "Opal Dark Briar",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Kinloc Flamepaw",
+        "part": "Walkthrough",
+        "receives": [
+          "tunic of the order"
+        ],
+        "text": "Hand a tattered note to Kinloc Flamepaw",
+        "zone": "South Qeynos"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "0d4097368401",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"tunic of the order\": not in our data"
+    ]
+  },
+  "verdict": "agrees"
+}

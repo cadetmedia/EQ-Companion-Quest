@@ -1,0 +1,91 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Warlord Zyzz (\"Hail Warlord Zyzz and ask about the tiny invaders\")",
+    "where a handed item comes from: a step the rules lack: kill a scorpion [Scorpion Pincer] (\"Kill scorpions for Scorpion Pincers\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Scorpion Pincers",
+  "pageRev": 30911,
+  "pageid": 15431,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 3184.57,
+      "y": -2489.18
+    },
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Scorpion Pincer"
+      }
+    ],
+    "page": "Scorpion Pincers",
+    "pageRev": 30911,
+    "prereqQuests": [],
+    "problems": [
+      "The page does not name the zone where the small scorpions are killed; Related Zones says None.",
+      "The Iksar Necromancer section gives turn-in experience percentages; these are not walkthrough steps and are not read as steps."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Warlord Zyzz",
+        "part": "Walkthrough",
+        "say": "What tiny invaders?",
+        "text": "Hail Warlord Zyzz and ask about the tiny invaders",
+        "zone": "Field of Bone"
+      },
+      {
+        "kind": "kill",
+        "npc": "a scorpion",
+        "part": "Walkthrough",
+        "receives": [
+          "Scorpion Pincer"
+        ],
+        "text": "Kill scorpions for Scorpion Pincers"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Legion of Cabilis",
+            "up": true
+          },
+          {
+            "faction": "Cabilis Residents",
+            "up": true
+          },
+          {
+            "faction": "Scaled Mystics",
+            "up": true
+          },
+          {
+            "faction": "Crusaders Of Greenmist",
+            "up": true
+          },
+          {
+            "faction": "Swift Tails",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "count": 4,
+            "item": "Scorpion Pincer"
+          }
+        ],
+        "kind": "give",
+        "npc": "Warlord Zyzz",
+        "part": "Walkthrough",
+        "text": "Hand in 4 Scorpion Pincers to Warlord Zyzz",
+        "zone": "Field of Bone"
+      }
+    ],
+    "wikiFix": "Name the zone where the small scorpions are killed, in the walkthrough line that asks for them."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "4341f156bce8",
+  "verdict": "agrees"
+}

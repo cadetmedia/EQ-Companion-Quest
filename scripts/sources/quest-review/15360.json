@@ -1,0 +1,199 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The page does not say which mob drops the Ruined Wolf Pelts or the Black Wolf Skin; only 'a black wolf' is listed as a related NPC. The NOTES say an Iksar Shammy was KOS with these until Dubious and that wolf form let the turn-in happen; these are one player's notes, not a stated gate, and are not tied to a step.",
+  "override": {
+    "handIns": [
+      {
+        "count": 2,
+        "item": "Ruined Wolf Pelt"
+      },
+      {
+        "item": "Black Wolf Skin"
+      },
+      {
+        "item": "Berries"
+      }
+    ],
+    "steps": [
+      {
+        "id": "d0f8f04e",
+        "kind": "talk",
+        "npc": "Beek Guinders",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "I will gather some things.",
+        "text": "Hail Beek Guinders and agree to gather some things",
+        "zone": "Rivervale"
+      },
+      {
+        "id": "2ebcbe49",
+        "kind": "get",
+        "needs": [
+          {
+            "count": 2,
+            "item": "Ruined Wolf Pelt"
+          },
+          {
+            "item": "Black Wolf Skin"
+          },
+          {
+            "item": "Berries"
+          }
+        ],
+        "order": 1,
+        "part": "Walkthrough",
+        "text": "Obtain 2 Ruined Wolf Pelts, 1 Black Wolf Skin and 1 Berries; the berries grow in a small canyon near the lone tower",
+        "zone": "Misty Thicket"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Priests of Mischief",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Mayor Gubbin",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Guardians of the Vale",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "count": 2,
+            "item": "Ruined Wolf Pelt"
+          },
+          {
+            "item": "Black Wolf Skin"
+          },
+          {
+            "item": "Berries"
+          }
+        ],
+        "id": "40d214f0",
+        "kind": "give",
+        "npc": "Beek Guinders",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Turn the items in to Beek Guinders",
+        "zone": "Rivervale"
+      }
+    ]
+  },
+  "page": "Cleric Supplies",
+  "pageRev": 173883,
+  "pageid": 15360,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -380,
+      "y": -216
+    },
+    "handIns": [
+      {
+        "count": 2,
+        "item": "Ruined Wolf Pelt"
+      },
+      {
+        "item": "Black Wolf Skin"
+      },
+      {
+        "item": "Berries"
+      }
+    ],
+    "page": "Cleric Supplies",
+    "pageRev": 173883,
+    "prereqQuests": [],
+    "problems": [
+      "The page does not say which mob drops the Ruined Wolf Pelts or the Black Wolf Skin; only 'a black wolf' is listed as a related NPC.",
+      "The NOTES say an Iksar Shammy was KOS with these until Dubious and that wolf form let the turn-in happen; these are one player's notes, not a stated gate, and are not tied to a step."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Beek Guinders",
+        "part": "Walkthrough",
+        "say": "I will gather some things.",
+        "text": "Hail Beek Guinders and agree to gather some things",
+        "zone": "Rivervale"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "count": 2,
+            "item": "Ruined Wolf Pelt"
+          },
+          {
+            "item": "Black Wolf Skin"
+          },
+          {
+            "item": "Berries"
+          }
+        ],
+        "part": "Walkthrough",
+        "text": "Obtain 2 Ruined Wolf Pelts, 1 Black Wolf Skin and 1 Berries; the berries grow in a small canyon near the lone tower",
+        "zone": "Misty Thicket"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Priests of Mischief",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Mayor Gubbin",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Guardians of the Vale",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "count": 2,
+            "item": "Ruined Wolf Pelt"
+          },
+          {
+            "item": "Black Wolf Skin"
+          },
+          {
+            "item": "Berries"
+          }
+        ],
+        "kind": "give",
+        "npc": "Beek Guinders",
+        "part": "Walkthrough",
+        "text": "Turn the items in to Beek Guinders",
+        "zone": "Rivervale"
+      }
+    ],
+    "wikiFix": "Name the mob that drops the Ruined Wolf Pelts and the Black Wolf Skin in the Obtain step."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "81d9db6f0e95",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Name the mob that drops the Ruined Wolf Pelts and the Black Wolf Skin in the Obtain step."
+}

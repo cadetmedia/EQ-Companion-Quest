@@ -1,0 +1,57 @@
+{
+  "by": "ai",
+  "minor": [
+    "where a handed item comes from: a step the rules lack: get [Dwarven Ale] (\"Get Dwarven Ale from the bar\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Ale for Beur",
+  "pageRev": 175504,
+  "pageid": 15478,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -836,
+      "y": -332
+    },
+    "handIns": [
+      {
+        "item": "Dwarven Ale"
+      }
+    ],
+    "page": "Ale for Beur",
+    "pageRev": 175504,
+    "prereqQuests": [],
+    "problems": [
+      "The page does not say where the Dwarven Ale comes from; 'the bar' is not named.",
+      "Harkin is spelled Duskfoot in the links and Dustfoot in the last line."
+    ],
+    "steps": [
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "item": "Dwarven Ale"
+          }
+        ],
+        "part": "Dialogue",
+        "text": "Get Dwarven Ale from the bar"
+      },
+      {
+        "gives": [
+          {
+            "item": "Dwarven Ale"
+          }
+        ],
+        "kind": "give",
+        "npc": "Beur Tenlah",
+        "part": "Walkthrough",
+        "text": "Bring Beur Tenlah some Dwarven Ale"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "430582802d52",
+  "verdict": "agrees"
+}

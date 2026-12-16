@@ -1,0 +1,152 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk General Jyleel (\"Speak with General Jyleel in the basement of the Paladin gui\")",
+    "the no-step fallback draws it: a step the rules lack: kill Ambassador DVinn [Black Heart] (\"Kill Ambassador DVinn for the Black Heart (found in Crushbon\")",
+    "the no-step fallback draws it: a step the rules lack: kill the Orc Prophet [Blue Orc Head] (\"Kill the Orc Prophet for a Blue Orc Head\")",
+    "the no-step fallback draws it: a step the rules lack: kill Brawn [Large Locked Crate] (\"Kill Brawn for a Large Locked Crate (about 22nd level, on th\")",
+    "the no-step fallback draws it: a step the rules lack: give General Jyleel [Black Heart, Blue Orc Head, Large Locked Crate, Falchion of the Koada`Vie] (\"Bring the Black Heart, Blue Orc Head and Large Locked Crate \")",
+    "the hand-ins the fallback draws: hand-in Black Heart the rules lack",
+    "the hand-ins the fallback draws: hand-in Blue Orc Head the rules lack",
+    "the hand-ins the fallback draws: hand-in Large Locked Crate the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "note": "The page names no faction for the kindly gate, so the faction is left out. The NPC is General Jyleel in the infobox and dialogue but Lord Jyleel in the walkthrough text. Ambassador DVinn is spelled Ambassor D'Vinn in dialogue, Ambassador Dvinn in the item line and DVinn in the links; the link form is used. The text says the Orc Prophet; related NPCs lists The Prophet. The reward apostrophe is written two ways (Koada'Vie and Koada`Vie); the Receive line form is used.",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Kindly",
+        "text": "Requires kindly or better faction."
+      }
+    ],
+    "prereqQuests": [
+      "Orc runner"
+    ]
+  },
+  "page": "The Falchion",
+  "pageRev": 178589,
+  "pageid": 15234,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Kindly",
+        "text": "Requires kindly or better faction."
+      }
+    ],
+    "handIns": [
+      {
+        "item": "Black Heart"
+      },
+      {
+        "item": "Blue Orc Head"
+      },
+      {
+        "item": "Large Locked Crate"
+      }
+    ],
+    "page": "The Falchion",
+    "pageRev": 178589,
+    "prereqQuests": [
+      "Orc runner"
+    ],
+    "problems": [
+      "The page names no faction for the kindly gate, so the faction is left out.",
+      "The NPC is General Jyleel in the infobox and dialogue but Lord Jyleel in the walkthrough text.",
+      "Ambassador DVinn is spelled Ambassor D'Vinn in dialogue, Ambassador Dvinn in the item line and DVinn in the links; the link form is used.",
+      "The text says the Orc Prophet; related NPCs lists The Prophet.",
+      "The reward apostrophe is written two ways (Koada'Vie and Koada`Vie); the Receive line form is used."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "General Jyleel",
+        "part": "Walkthrough",
+        "text": "Speak with General Jyleel in the basement of the Paladin guild",
+        "zone": "Northern Felwithe"
+      },
+      {
+        "kind": "kill",
+        "npc": "Ambassador DVinn",
+        "part": "Walkthrough",
+        "receives": [
+          "Black Heart"
+        ],
+        "text": "Kill Ambassador DVinn for the Black Heart (found in Crushbone)",
+        "zone": "Crushbone"
+      },
+      {
+        "kind": "kill",
+        "npc": "the Orc Prophet",
+        "part": "Walkthrough",
+        "receives": [
+          "Blue Orc Head"
+        ],
+        "text": "Kill the Orc Prophet for a Blue Orc Head",
+        "zone": "Crushbone"
+      },
+      {
+        "kind": "kill",
+        "npc": "Brawn",
+        "part": "Walkthrough",
+        "receives": [
+          "Large Locked Crate"
+        ],
+        "text": "Kill Brawn for a Large Locked Crate (about 22nd level, on the rocks with the Sirens as you enter Ocean of Tears)",
+        "zone": "Ocean of Tears"
+      },
+      {
+        "factions": [
+          {
+            "amount": 9,
+            "faction": "Clerics of Tunare",
+            "up": true
+          },
+          {
+            "amount": 9,
+            "faction": "King Tearis Thex",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Black Heart"
+          },
+          {
+            "item": "Blue Orc Head"
+          },
+          {
+            "item": "Large Locked Crate"
+          }
+        ],
+        "kind": "give",
+        "npc": "General Jyleel",
+        "part": "Walkthrough",
+        "receives": [
+          "Falchion of the Koada`Vie"
+        ],
+        "text": "Bring the Black Heart, Blue Orc Head and Large Locked Crate back to General Jyleel"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: one line per item with its NPC and zone, and the final hand-in with its receipt lines."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "850b29607b97",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps",
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "npc \"the Orc Prophet\": not in our data",
+      "quest \"Orc runner\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section: one line per item with its NPC and zone, and the final hand-in with its receipt lines."
+}

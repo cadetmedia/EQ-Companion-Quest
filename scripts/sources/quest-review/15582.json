@@ -1,0 +1,87 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "Walkthrough is a stub: the page itself says it needs all dialogues, faction hits, quest reward(s), mob and object locations and the rest of the quest No hand-ins, required items, reward or faction gates are stated The NPC's dialogue says the old loom is in an 'ancient and ruined library' but names no library or zone, and says 'I am not sure where it goes from here' Related Zones and Related NPCs are blank in the infobox",
+  "override": {
+    "steps": [
+      {
+        "id": "ecade758",
+        "kind": "talk",
+        "npc": "Dionin Needlespin",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "hail Dionin Needlespin",
+        "text": "Say hail to Dionin Needlespin"
+      },
+      {
+        "id": "d607a9ed",
+        "kind": "talk",
+        "npc": "Dionin Needlespin",
+        "order": 1,
+        "part": "Walkthrough",
+        "say": "How do you mend very large items?",
+        "text": "Ask Dionin Needlespin how to mend very large items"
+      },
+      {
+        "id": "caab71cd",
+        "kind": "other",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Open the loom in Dionin Needlespin's house, which opens into a 12-slot Sewing Kit with Combine button"
+      }
+    ]
+  },
+  "page": "The Loom",
+  "pageRev": 31213,
+  "pageid": 15582,
+  "reading": {
+    "factionGates": [],
+    "handIns": [],
+    "page": "The Loom",
+    "pageRev": 31213,
+    "prereqQuests": [],
+    "problems": [
+      "Walkthrough is a stub: the page itself says it needs all dialogues, faction hits, quest reward(s), mob and object locations and the rest of the quest",
+      "No hand-ins, required items, reward or faction gates are stated",
+      "The NPC's dialogue says the old loom is in an 'ancient and ruined library' but names no library or zone, and says 'I am not sure where it goes from here'",
+      "Related Zones and Related NPCs are blank in the infobox"
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Dionin Needlespin",
+        "part": "Walkthrough",
+        "say": "hail Dionin Needlespin",
+        "text": "Say hail to Dionin Needlespin"
+      },
+      {
+        "kind": "talk",
+        "npc": "Dionin Needlespin",
+        "part": "Walkthrough",
+        "say": "How do you mend very large items?",
+        "text": "Ask Dionin Needlespin how to mend very large items"
+      },
+      {
+        "kind": "other",
+        "part": "Walkthrough",
+        "text": "Open the loom in Dionin Needlespin's house, which opens into a 12-slot Sewing Kit with Combine button"
+      }
+    ],
+    "wikiFix": "Add a Walkthrough with the full steps, hand-ins, reward and the location of the ruined library the NPC mentions"
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "0499590c50f4",
+  "signals": [
+    "walkthroughNoSteps"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Walkthrough with the full steps, hand-ins, reward and the location of the ruined library the NPC mentions"
+}

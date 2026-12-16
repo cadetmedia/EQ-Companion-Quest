@@ -1,0 +1,52 @@
+{
+  "by": "ai",
+  "minor": [
+    "the no-step fallback draws it: a step the rules lack: talk Guard Frandan (\"Hail Guard Frandan and ask what odd items are\")",
+    "the no-step fallback draws it: a step the rules lack: give Guard Frandan [Kromdul Toothpick] (\"Give Kromdul Toothpick to Guard Frandan\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Odd Items",
+  "pageRev": 31609,
+  "pageid": 15780,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Kromdul Toothpick"
+      }
+    ],
+    "page": "Odd Items",
+    "pageRev": 31609,
+    "prereqQuests": [],
+    "problems": [
+      "The page's Edit note says Guard Frandan probably takes nothing and the give may not be a quest at all; the walkthrough line 'returns nothing' is read as the give step, so the two contradict.",
+      "The giants that carry the odd items are not placed in a zone."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Guard Frandan",
+        "part": "Walkthrough",
+        "say": "what odd items",
+        "text": "Hail Guard Frandan and ask what odd items are"
+      },
+      {
+        "gives": [
+          {
+            "item": "Kromdul Toothpick"
+          }
+        ],
+        "kind": "give",
+        "npc": "Guard Frandan",
+        "part": "Walkthrough",
+        "text": "Give Kromdul Toothpick to Guard Frandan"
+      }
+    ],
+    "wikiFix": "Replace the Edit paragraph with one line saying whether Guard Frandan takes the Kromdul Toothpick, or remove the give step."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "9f1fa7f16a6c",
+  "verdict": "agrees"
+}

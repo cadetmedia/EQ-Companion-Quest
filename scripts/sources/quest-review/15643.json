@@ -1,0 +1,47 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Tonmerk Plorsin (\"Hail Tonmerk Plorsin and ask for healing\")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Heal Yourself",
+  "pageRev": 31335,
+  "pageid": 15643,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -702,
+      "y": -159
+    },
+    "handIns": [],
+    "page": "Heal Yourself",
+    "pageRev": 31335,
+    "prereqQuests": [],
+    "problems": [
+      "The infobox leaves related zones and related NPCs blank, and classes is '?'."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Tonmerk Plorsin",
+        "part": "Walkthrough",
+        "say": "I need healing.",
+        "text": "Hail Tonmerk Plorsin and ask for healing",
+        "zone": "North Qeynos"
+      },
+      {
+        "coin": "5 gold",
+        "kind": "give",
+        "npc": "Tonmerk Plorsin",
+        "part": "Walkthrough",
+        "text": "Give Tonmerk Plorsin 5 gold for the healing",
+        "zone": "North Qeynos"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "0f2ef20647c8",
+  "verdict": "agrees"
+}

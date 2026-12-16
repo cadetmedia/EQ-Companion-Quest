@@ -1,0 +1,226 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The page does not name the zones where the drolvargs are; it says 'various zones'. The page does not say what the wages are.",
+  "override": {
+    "factionGates": [
+      {
+        "standing": "Dubious",
+        "text": "He will respond to hails and give rewards at dubious faction."
+      }
+    ],
+    "steps": [
+      {
+        "gate": {
+          "standing": "Dubious",
+          "text": "He will respond to hails and give rewards at dubious faction."
+        },
+        "id": "d4323fcd",
+        "kind": "talk",
+        "note": "may be found at -3900, +2600",
+        "npc": "Captain Nealith",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Hail Captain Nealith",
+        "zone": "Firiona Vie"
+      },
+      {
+        "id": "f8115257",
+        "kind": "talk",
+        "npc": "Captain Nealith",
+        "order": 1,
+        "part": "Walkthrough",
+        "say": "I will join the defense of the outpost.",
+        "text": "Join the defense of the outpost",
+        "zone": "Firiona Vie"
+      },
+      {
+        "id": "bfbc5aba",
+        "kind": "loot",
+        "needs": [
+          {
+            "item": "a canine"
+          }
+        ],
+        "note": "identifies as 'Drolvarg Tooth'",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Collect a canine from drolvargs"
+      },
+      {
+        "gives": [
+          {
+            "count": 3,
+            "item": "a canine"
+          }
+        ],
+        "id": "7b54a378",
+        "kind": "give",
+        "npc": "Captain Nealith",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Turn in the first three canines to Captain Nealith",
+        "zone": "Firiona Vie"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Inhabitants of Firiona Vie",
+            "up": true
+          },
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "faction": "Legion of Cabilis",
+            "up": false
+          },
+          {
+            "faction": "Pirates Of Gunthak",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "a canine"
+          }
+        ],
+        "id": "420e0357",
+        "kind": "give",
+        "npc": "Captain Nealith",
+        "order": 4,
+        "part": "Walkthrough",
+        "text": "Turn in your fourth canine to Captain Nealith",
+        "zone": "Firiona Vie"
+      }
+    ]
+  },
+  "page": "Drolvarg Teeth",
+  "pageRev": 124301,
+  "pageid": 15462,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Dubious",
+        "text": "He will respond to hails and give rewards at dubious faction."
+      }
+    ],
+    "giverLoc": {
+      "x": 2600,
+      "y": -3900
+    },
+    "handIns": [
+      {
+        "item": "a canine"
+      }
+    ],
+    "page": "Drolvarg Teeth",
+    "pageRev": 124301,
+    "prereqQuests": [],
+    "problems": [
+      "The page does not name the zones where the drolvargs are; it says 'various zones'.",
+      "The page does not say what the wages are."
+    ],
+    "steps": [
+      {
+        "gate": {
+          "standing": "Dubious",
+          "text": "He will respond to hails and give rewards at dubious faction."
+        },
+        "kind": "talk",
+        "note": "may be found at -3900, +2600",
+        "npc": "Captain Nealith",
+        "part": "Walkthrough",
+        "text": "Hail Captain Nealith",
+        "zone": "Firiona Vie"
+      },
+      {
+        "kind": "talk",
+        "npc": "Captain Nealith",
+        "part": "Walkthrough",
+        "say": "I will join the defense of the outpost.",
+        "text": "Join the defense of the outpost",
+        "zone": "Firiona Vie"
+      },
+      {
+        "kind": "loot",
+        "needs": [
+          {
+            "item": "a canine"
+          }
+        ],
+        "note": "identifies as 'Drolvarg Tooth'",
+        "part": "Walkthrough",
+        "text": "Collect a canine from drolvargs"
+      },
+      {
+        "gives": [
+          {
+            "count": 3,
+            "item": "a canine"
+          }
+        ],
+        "kind": "give",
+        "npc": "Captain Nealith",
+        "part": "Walkthrough",
+        "text": "Turn in the first three canines to Captain Nealith",
+        "zone": "Firiona Vie"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Inhabitants of Firiona Vie",
+            "up": true
+          },
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "faction": "Legion of Cabilis",
+            "up": false
+          },
+          {
+            "faction": "Pirates Of Gunthak",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "a canine"
+          }
+        ],
+        "kind": "give",
+        "npc": "Captain Nealith",
+        "part": "Walkthrough",
+        "text": "Turn in your fourth canine to Captain Nealith",
+        "zone": "Firiona Vie"
+      }
+    ],
+    "wikiFix": "Name the zones where the drolvarg teeth drop and state the wages reward."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "4f78dbfb7e49",
+  "signals": [
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Name the zones where the drolvarg teeth drop and state the wages reward."
+}

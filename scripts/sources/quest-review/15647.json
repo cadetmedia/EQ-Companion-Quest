@@ -1,0 +1,175 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The Optional and Mandatory headings in the checklist are carried onto the matching steps; the walkthrough prose gives the same steps without headings.",
+  "override": {
+    "stepFacts": [
+      {
+        "id": "9d1d3bad",
+        "note": "spot 4 on map, back room",
+        "optional": true
+      },
+      {
+        "id": "6292f488",
+        "note": "Kellek is a merchant, and so will never con worse than dubious unless you attack him",
+        "optional": true
+      },
+      {
+        "id": "63642a40",
+        "note": "at /loc -1414 -937 -39 in the water off the southern cliff",
+        "optional": true
+      },
+      {
+        "id": "9157c0c7",
+        "note": "uncommon drops from A Siren Enticer or A Siren Seductress in CS; rare drops from any siren in Sirens Grotto"
+      },
+      {
+        "id": "ff8c06d9",
+        "note": "1-2 scales may be MQ'ed"
+      },
+      {
+        "id": "1e225c9c",
+        "note": "Make sure you target him while turning it in",
+        "warn": "Wenglawks will NOT assist if that giant attacks you"
+      }
+    ]
+  },
+  "page": "Mechanical Net Delivery",
+  "pageRev": 124822,
+  "pageid": 15647,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Voucher for Mechanical Net"
+      },
+      {
+        "item": "Mechanical Net"
+      },
+      {
+        "count": 3,
+        "item": "Excellent Siren Scales"
+      },
+      {
+        "item": "Giant Siren Scale Cloak"
+      }
+    ],
+    "page": "Mechanical Net Delivery",
+    "pageRev": 124822,
+    "prereqQuests": [],
+    "problems": [
+      "The Optional and Mandatory headings in the checklist are carried onto the matching steps; the walkthrough prose gives the same steps without headings."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "note": "spot 4 on map, back room",
+        "npc": "Wenglawks Kkeak",
+        "optional": true,
+        "part": "Optional",
+        "receives": [
+          "Voucher for Mechanical Net"
+        ],
+        "say": "You can trust me",
+        "text": "Say 'You can trust me' to Wenglawks Kkeak",
+        "zone": "Kael Drakkel"
+      },
+      {
+        "gives": [
+          {
+            "item": "Voucher for Mechanical Net"
+          }
+        ],
+        "kind": "give",
+        "note": "Kellek is a merchant, and so will never con worse than dubious unless you attack him",
+        "npc": "Kellek Felhammer",
+        "optional": true,
+        "part": "Optional",
+        "receives": [
+          "Mechanical Net"
+        ],
+        "text": "Hand the Voucher for Mechanical Net to Kellek Felhammer",
+        "zone": "Kael Drakkel"
+      },
+      {
+        "gives": [
+          {
+            "item": "Mechanical Net"
+          }
+        ],
+        "kind": "give",
+        "note": "at /loc -1414 -937 -39 in the water off the southern cliff",
+        "npc": "an outcast siren",
+        "optional": true,
+        "part": "Optional",
+        "receives": [
+          "Idol of Solusek Ro (Quest Version)"
+        ],
+        "text": "Hand the Mechanical Net to an outcast siren",
+        "zone": "Cobalt Scar"
+      },
+      {
+        "kind": "get",
+        "needs": [
+          {
+            "count": 3,
+            "item": "Excellent Siren Scales"
+          }
+        ],
+        "note": "uncommon drops from A Siren Enticer or A Siren Seductress in CS; rare drops from any siren in Sirens Grotto",
+        "part": "Mandatory",
+        "text": "Get three Excellent Siren Scales from sirens (not the outcast siren) in Cobalt Scar",
+        "zone": "Cobalt Scar"
+      },
+      {
+        "gives": [
+          {
+            "count": 3,
+            "item": "Excellent Siren Scales"
+          }
+        ],
+        "kind": "give",
+        "note": "1-2 scales may be MQ'ed",
+        "npc": "an outcast siren",
+        "part": "Mandatory",
+        "receives": [
+          "Giant Siren Scale Cloak"
+        ],
+        "text": "Hand 3 Excellent Siren Scales to an outcast siren",
+        "zone": "Cobalt Scar"
+      },
+      {
+        "gives": [
+          {
+            "item": "Giant Siren Scale Cloak"
+          }
+        ],
+        "kind": "give",
+        "note": "Make sure you target him while turning it in",
+        "npc": "Wenglawks Kkeak",
+        "part": "Mandatory",
+        "receives": [
+          "Wenglawks Manly Purse"
+        ],
+        "text": "Give the Giant Siren Scale Cloak to Wenglawks Kkeak",
+        "warn": "Wenglawks will NOT assist if that giant attacks you",
+        "zone": "Kael Drakkel"
+      }
+    ]
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "d526224cf32b",
+  "signals": [
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section ({{CheckboxList}}): one line per step, each naming its NPC and the items handed over (\"Give [[Item]] to [[NPC]]\")."
+}

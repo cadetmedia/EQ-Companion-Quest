@@ -1,0 +1,46 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Faydark's Champions",
+  "pageRev": 124535,
+  "pageid": 15876,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 525,
+      "y": -462
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Faydark's Champions",
+    "pageRev": 124535,
+    "prereqQuests": [],
+    "problems": [
+      "The tunic Maesyn gives ('put this on') is not named on the page.",
+      "Maesyn sends the player to Samatansyn Flamecaller and says to return later; the page gives no step for either."
+    ],
+    "steps": [
+      {
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Maesyn Trueshot",
+        "part": "Walkthrough",
+        "text": "Hand Maesyn Trueshot a tattered note",
+        "zone": "Kelethin"
+      }
+    ],
+    "wikiFix": "Name the tunic Maesyn gives, and add a step for Samatansyn Flamecaller or say that visit is optional."
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "51a77cfdd084",
+  "verdict": "agrees"
+}

@@ -1,0 +1,298 @@
+{
+  "by": "owner",
+  "note": "Owner 2026-12-04 (via the coordinator): Tylfon's 'perhaps a few less Crushbone Orcs would prove your worth. Then we shall speak.' is a real act before he talks; the AI reading of 2026-12-05 left it out as unclear. The rest is that reading's steps.",
+  "override": {
+    "giverLoc": {
+      "x": 404,
+      "y": 83
+    },
+    "handIns": [
+      {
+        "item": "Sealed Note"
+      },
+      {
+        "item": "Froglok Leg"
+      },
+      {
+        "item": "H.K. 106"
+      },
+      {
+        "item": "Eye of Stormhammer"
+      }
+    ],
+    "prereqQuests": [
+      "Clockwork Cleaner"
+    ],
+    "steps": [
+      {
+        "id": "f481b98b",
+        "kind": "talk",
+        "note": "at (83, 404, 15)",
+        "npc": "Beno Targnarle",
+        "order": 0,
+        "part": "Part 1: The Note of Release",
+        "receives": [
+          "Sealed Note"
+        ],
+        "say": "what important stormguard matter?",
+        "text": "Say 'what important stormguard matter?' to Beno Targnarle",
+        "zone": "Kaladim"
+      },
+      {
+        "id": "293540ed",
+        "kind": "travel",
+        "note": "Total cost is 42PP",
+        "order": 1,
+        "part": "Part 1: The Note of Release",
+        "role": "action",
+        "text": "Travel to Highpass Hold",
+        "zone": "High Keep"
+      },
+      {
+        "gives": [
+          {
+            "item": "Sealed Note"
+          }
+        ],
+        "id": "223a589a",
+        "kind": "give",
+        "note": "located near the bank at (3, -364, -10)",
+        "npc": "Jail Clerk Maryl",
+        "order": 2,
+        "part": "Part 1: The Note of Release",
+        "receives": [
+          "Cracked Emerald"
+        ],
+        "text": "Hand the Sealed Note to Jail Clerk Maryl",
+        "zone": "High Keep"
+      },
+      {
+        "id": "f1592afb",
+        "kind": "talk",
+        "note": "on top of one of the wall towers at (-756, -471, 112); he can also sometimes be found in Rivervale",
+        "npc": "Bronin Higginsbot",
+        "order": 3,
+        "part": "Part 2: Finding the Emerald Shard",
+        "say": "Where is the emerald shard?",
+        "text": "Say 'Where is the emerald shard?' to Bronin Higginsbot",
+        "zone": "Misty Thicket"
+      },
+      {
+        "id": "fef333d1",
+        "kind": "talk",
+        "note": "You must speak with Bronin to trigger his spawn",
+        "npc": "Bronin Higginsbot",
+        "order": 4,
+        "part": "Part 2: Finding the Emerald Shard",
+        "say": "small favor",
+        "text": "Say 'small favor' to Bronin Higginsbot",
+        "zone": "Misty Thicket"
+      },
+      {
+        "factions": [
+          {
+            "amount": -50,
+            "faction": "Frogloks of Kunark",
+            "up": false
+          }
+        ],
+        "id": "0f308572",
+        "kind": "kill",
+        "note": "beyond the wall at (862, 371, -11), patrolling the area between the Orc camp and the wall",
+        "npc": "Slaythe",
+        "order": 5,
+        "part": "Part 2: Finding the Emerald Shard",
+        "receives": [
+          "Froglok Leg"
+        ],
+        "text": "Kill Slaythe",
+        "zone": "Misty Thicket"
+      },
+      {
+        "factions": [
+          {
+            "amount": 10,
+            "faction": "DeepPockets",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Circle of Unseen Hands",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Merchants of Rivervale",
+            "up": false
+          },
+          {
+            "amount": 5,
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Carson McCabe",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Froglok Leg"
+          }
+        ],
+        "id": "c6c49379",
+        "kind": "give",
+        "npc": "Bronin Higginsbot",
+        "order": 6,
+        "part": "Part 2: Finding the Emerald Shard",
+        "receives": [
+          "H.K. 106"
+        ],
+        "text": "Hand the Froglok Leg to Bronin Higginsbot",
+        "zone": "Misty Thicket"
+      },
+      {
+        "gives": [
+          {
+            "item": "H.K. 106"
+          }
+        ],
+        "id": "5160a780",
+        "kind": "give",
+        "note": "at (-38, -331, -10) behind Bank Clerk Jaylin",
+        "npc": "Assistant Kiolna",
+        "order": 7,
+        "receives": [
+          "Emerald Shard"
+        ],
+        "text": "Give H.K. 106 to Assistant Kiolna",
+        "zone": "High Keep"
+      },
+      {
+        "id": "5dcb73ca",
+        "kind": "other",
+        "note": "Tylfon: 'perhaps a few less Crushbone Orcs would prove your worth. Then we shall speak.'",
+        "order": 8,
+        "part": "Part 4: The Gem of Tunare",
+        "role": "action",
+        "text": "Kill some Crushbone Orcs to prove your worth to Tylfon"
+      },
+      {
+        "id": "555c962b",
+        "kind": "talk",
+        "note": "guild hall is on the highest level (level 3) of Kelethin at (-479, -232, 161)",
+        "npc": "Tylfon",
+        "order": 9,
+        "part": "Part 4: The Gem of Tunare",
+        "say": "Where is the Gem of Tunare?",
+        "text": "Say 'Where is the Gem of Tunare?' to Tylfon",
+        "zone": "Kelethin"
+      },
+      {
+        "id": "0f97fdca",
+        "kind": "talk",
+        "npc": "Tylfon",
+        "order": 10,
+        "part": "Part 4: The Gem of Tunare",
+        "say": "Elmion Hendrys",
+        "text": "Say 'Elmion Hendrys' to Tylfon",
+        "zone": "Kelethin"
+      },
+      {
+        "id": "48a2067e",
+        "kind": "talk",
+        "note": "the Fabulous Four's camp at (440, 104, 76) near the lake",
+        "npc": "Elmion Hendrys",
+        "order": 11,
+        "part": "Part 5: The Second Emerald Shard",
+        "say": "Where is Faldor?",
+        "text": "Say 'Where is Faldor?' to Elmion Hendrys",
+        "zone": "Dagnor's Cauldron"
+      },
+      {
+        "id": "da46f82e",
+        "kind": "kill",
+        "note": "spawns every two hours at Crow's Tavern (-85, -134) and walks to the Qeynos Hills zone line; placeholder 'a beggar'",
+        "npc": "Faldor Hendrys",
+        "order": 12,
+        "part": "Part 5: The Second Emerald Shard",
+        "receives": [
+          "Emerald Shard"
+        ],
+        "text": "Kill Faldor Hendrys",
+        "zone": "Qeynos"
+      },
+      {
+        "id": "a152068c",
+        "kind": "craft",
+        "order": 13,
+        "part": "Part 5: The Second Emerald Shard",
+        "receives": [
+          "Eye of Stormhammer"
+        ],
+        "text": "Combine the two shards in the Cracked Emerald container"
+      },
+      {
+        "factions": [
+          {
+            "amount": 100,
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "amount": 15,
+            "faction": "Kazon Stormhammer",
+            "up": true
+          },
+          {
+            "amount": 15,
+            "faction": "Miners Guild 249",
+            "up": true
+          },
+          {
+            "amount": 25,
+            "faction": "Merchants of Kaladim",
+            "up": true
+          },
+          {
+            "amount": -25,
+            "faction": "Craknek Warriors",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Eye of Stormhammer"
+          }
+        ],
+        "id": "7e6edf73",
+        "kind": "give",
+        "npc": "Beno Targnarle",
+        "order": 14,
+        "part": "Part 6: Returning the Eye",
+        "receives": [
+          "Avenger Battle Axe"
+        ],
+        "text": "Offer the Eye of Stormhammer to Beno Targnarle",
+        "zone": "Kaladim"
+      }
+    ]
+  },
+  "page": "Eye of Stormhammer",
+  "pageRev": 200896,
+  "pageid": 15253,
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "927193d5366a",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "zone \"Kelethin\": not in our data",
+      "quest \"Clockwork Cleaner\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist line before asking Tylfon about the Gem of Tunare: Kill a few Crushbone Orcs to prove your worth to [[Tylfon]]."
+}

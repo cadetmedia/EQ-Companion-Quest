@@ -1,0 +1,134 @@
+{
+  "audit": true,
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Vira (\"Ask Vira about the shovel of Ponz and say you are interested\")",
+    "a kind refined: step \"A Ruby may be purchased from a jewelry merchant.\": kind buy against the rules' get",
+    "a kind refined: step \"A Gargoyle Eye drops from various gargoyles around\": kind loot against the rules' get",
+    "a kind refined: step \"A Shovel (identifies as \"Shovel of Earth\") drops f\": kind loot against the rules' get",
+    "a kind refined: step \"Hill Giant Toes drop from various hill giants arou\": kind loot against the rules' get",
+    "the giver position: giver at 411, 90 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Shovel Of Ponz Quest",
+  "pageRev": 200871,
+  "pageid": 15094,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": 90,
+      "y": 411
+    },
+    "handIns": [
+      {
+        "item": "Ruby"
+      },
+      {
+        "item": "Gargoyle Eye"
+      },
+      {
+        "item": "A Shovel"
+      },
+      {
+        "item": "Hill Giant Toes"
+      }
+    ],
+    "page": "Shovel Of Ponz Quest",
+    "pageRev": 200871,
+    "prereqQuests": [],
+    "problems": [
+      "A Shovel also drops from alligators in Cazic Thule (Zone); the step names Najena only.",
+      "The reward line reads 'You receive the .' with no item name; the item is the Shovel of Ponz by Vira's words."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Vira",
+        "part": "Walkthrough",
+        "say": "I am interested in the shovel.",
+        "text": "Ask Vira about the shovel of Ponz and say you are interested",
+        "zone": "Temple of Solusek Ro"
+      },
+      {
+        "kind": "buy",
+        "needs": [
+          {
+            "item": "Ruby"
+          }
+        ],
+        "part": "She wants the following four items:",
+        "text": "Buy a Ruby from a jewelry merchant"
+      },
+      {
+        "kind": "loot",
+        "needs": [
+          {
+            "item": "Gargoyle Eye"
+          }
+        ],
+        "part": "She wants the following four items:",
+        "text": "Loot a Gargoyle Eye from gargoyles around the world"
+      },
+      {
+        "kind": "loot",
+        "needs": [
+          {
+            "item": "A Shovel"
+          }
+        ],
+        "part": "She wants the following four items:",
+        "text": "Loot A Shovel (identifies as Shovel of Earth) from magicians",
+        "zone": "Najena"
+      },
+      {
+        "kind": "loot",
+        "needs": [
+          {
+            "item": "Hill Giant Toes"
+          }
+        ],
+        "part": "She wants the following four items:",
+        "text": "Loot Hill Giant Toes from hill giants around the world"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Temple Of Sol Ro",
+            "up": true
+          },
+          {
+            "faction": "Shadowed Men",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Ruby"
+          },
+          {
+            "item": "Gargoyle Eye"
+          },
+          {
+            "item": "A Shovel"
+          },
+          {
+            "item": "Hill Giant Toes"
+          }
+        ],
+        "kind": "give",
+        "npc": "Vira",
+        "part": "Hand in all four items",
+        "receives": [
+          "Shovel of Ponz"
+        ],
+        "text": "Hand Vira the Ruby, Gargoyle Eye, A Shovel and Hill Giant Toes",
+        "zone": "Temple of Solusek Ro"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "94a80f035072",
+  "verdict": "agrees"
+}

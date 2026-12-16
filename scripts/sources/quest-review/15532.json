@@ -1,0 +1,69 @@
+{
+  "by": "ai",
+  "minor": [
+    "a reward on a step: step \"Give Silver Bar to Fixxin Followig\": receives Fixxin Followigs Silvery Blades the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Werewolf Hunters",
+  "pageRev": 193070,
+  "pageid": 15532,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Silver Bar"
+      }
+    ],
+    "page": "Werewolf Hunters",
+    "pageRev": 193070,
+    "prereqQuests": [],
+    "problems": [
+      "The number of Silver Bars is not stated; a player's note under the walkthrough mentions 400 turned in, which is not written as the requirement."
+    ],
+    "steps": [
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Karana Residents",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Priests of Life",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Knights of Thunder",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Silver Bar"
+          }
+        ],
+        "kind": "give",
+        "npc": "Fixxin Followig",
+        "part": "Walkthrough",
+        "receives": [
+          "Fixxin Followigs Silvery Blades"
+        ],
+        "text": "Give Silver Bar to Fixxin Followig",
+        "zone": "North Karana"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: Give Fixxin Followig the number of Silver Bars required, stated on the same line."
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "324de4455b3b",
+  "verdict": "agrees"
+}

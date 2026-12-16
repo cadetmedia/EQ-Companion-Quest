@@ -1,0 +1,559 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "Anehan's section says to give Jusean's Report Request, but no step says where the player gets a second request (the first went to Behroe). Quinon's dialogue, faction hits and quest items are missing; the page says 'Need dialogues, faction hits, and quest items for Quinon.' The two requests identify differently (Dock Watch Report Request, North Gate Watch Report Request); read as one item name.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Jusean's Report Request"
+      },
+      {
+        "item": "Behroe's Report"
+      },
+      {
+        "item": "Anehan's Report"
+      },
+      {
+        "item": "Leanon's Report"
+      }
+    ],
+    "steps": [
+      {
+        "id": "f2653da0",
+        "kind": "talk",
+        "npc": "Jusean Evanesque",
+        "order": 0,
+        "part": "Walkthrough",
+        "receives": [
+          "Jusean's Report Request"
+        ],
+        "text": "Talk to Jusean Evanesque about the watch reports",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Jusean's Report Request"
+          }
+        ],
+        "id": "1daba8f0",
+        "kind": "give",
+        "npc": "Behroe Dlexon",
+        "order": 1,
+        "part": "Walkthrough",
+        "receives": [
+          "Behroe's Report"
+        ],
+        "text": "Give Jusean's Report Request to Behroe Dlexon",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Behroe's Report"
+          }
+        ],
+        "id": "80366b1d",
+        "kind": "give",
+        "note": "You receive 11 copper from Jusean Evanesque.",
+        "npc": "Jusean Evanesque",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Bring Behroe's Report back to Jusean Evanesque",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Jusean's Report Request"
+          }
+        ],
+        "id": "0fc81d50",
+        "kind": "give",
+        "note": "Anehan Treol wanders between the docks and the Lion's Mane Inn.",
+        "npc": "Anehan Treol",
+        "order": 3,
+        "part": "Walkthrough",
+        "receives": [
+          "Anehan's Report"
+        ],
+        "text": "Give Jusean's Report Request to Anehan Treol",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Anehan's Report"
+          }
+        ],
+        "id": "645ea0d3",
+        "kind": "give",
+        "note": "You receive 10 copper from Jusean Evanesque.",
+        "npc": "Jusean Evanesque",
+        "order": 4,
+        "part": "Walkthrough",
+        "text": "Bring Anehan's Report back to Jusean Evanesque",
+        "zone": "South Qeynos"
+      },
+      {
+        "id": "6e390c15",
+        "kind": "talk",
+        "npc": "Jusean Evanesque",
+        "order": 5,
+        "part": "Walkthrough",
+        "receives": [
+          "Jusean's Report Request"
+        ],
+        "text": "Talk to Jusean Evanesque about the North Gate reports",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Jusean's Report Request"
+          }
+        ],
+        "id": "7a1ca5d3",
+        "kind": "give",
+        "note": "Leanon is on top of the wall, looking out over the gate. You have to go up the stairs.",
+        "npc": "Leanon Ruksey",
+        "order": 6,
+        "part": "Walkthrough",
+        "receives": [
+          "Leanon's Report"
+        ],
+        "text": "Give Jusean's Report Request to Leanon Ruksey",
+        "zone": "North Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Leanon's Report"
+          }
+        ],
+        "id": "ed19c953",
+        "kind": "give",
+        "note": "You receive 10 copper from Jusean Evanesque.",
+        "npc": "Jusean Evanesque",
+        "order": 7,
+        "part": "Walkthrough",
+        "text": "Bring Leanon's Report back to Jusean Evanesque",
+        "zone": "South Qeynos"
+      }
+    ]
+  },
+  "page": "Bard Reports",
+  "pageRev": 31175,
+  "pageid": 15563,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -122.6,
+      "y": 554.97
+    },
+    "handIns": [
+      {
+        "item": "Jusean's Report Request"
+      },
+      {
+        "item": "Behroe's Report"
+      },
+      {
+        "item": "Anehan's Report"
+      },
+      {
+        "item": "Leanon's Report"
+      }
+    ],
+    "page": "Bard Reports",
+    "pageRev": 31175,
+    "prereqQuests": [],
+    "problems": [
+      "Anehan's section says to give Jusean's Report Request, but no step says where the player gets a second request (the first went to Behroe).",
+      "Quinon's dialogue, faction hits and quest items are missing; the page says 'Need dialogues, faction hits, and quest items for Quinon.'",
+      "The two requests identify differently (Dock Watch Report Request, North Gate Watch Report Request); read as one item name."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Jusean Evanesque",
+        "part": "Walkthrough",
+        "receives": [
+          "Jusean's Report Request"
+        ],
+        "text": "Talk to Jusean Evanesque about the watch reports",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Jusean's Report Request"
+          }
+        ],
+        "kind": "give",
+        "npc": "Behroe Dlexon",
+        "part": "Walkthrough",
+        "receives": [
+          "Behroe's Report"
+        ],
+        "text": "Give Jusean's Report Request to Behroe Dlexon",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Behroe's Report"
+          }
+        ],
+        "kind": "give",
+        "note": "You receive 11 copper from Jusean Evanesque.",
+        "npc": "Jusean Evanesque",
+        "part": "Walkthrough",
+        "text": "Bring Behroe's Report back to Jusean Evanesque",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Jusean's Report Request"
+          }
+        ],
+        "kind": "give",
+        "note": "Anehan Treol wanders between the docks and the Lion's Mane Inn.",
+        "npc": "Anehan Treol",
+        "part": "Walkthrough",
+        "receives": [
+          "Anehan's Report"
+        ],
+        "text": "Give Jusean's Report Request to Anehan Treol",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Anehan's Report"
+          }
+        ],
+        "kind": "give",
+        "note": "You receive 10 copper from Jusean Evanesque.",
+        "npc": "Jusean Evanesque",
+        "part": "Walkthrough",
+        "text": "Bring Anehan's Report back to Jusean Evanesque",
+        "zone": "South Qeynos"
+      },
+      {
+        "kind": "talk",
+        "npc": "Jusean Evanesque",
+        "part": "Walkthrough",
+        "receives": [
+          "Jusean's Report Request"
+        ],
+        "text": "Talk to Jusean Evanesque about the North Gate reports",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Jusean's Report Request"
+          }
+        ],
+        "kind": "give",
+        "note": "Leanon is on top of the wall, looking out over the gate. You have to go up the stairs.",
+        "npc": "Leanon Ruksey",
+        "part": "Walkthrough",
+        "receives": [
+          "Leanon's Report"
+        ],
+        "text": "Give Jusean's Report Request to Leanon Ruksey",
+        "zone": "North Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "League of Antonican Bards",
+            "up": true
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Ring of Scale",
+            "up": false
+          },
+          {
+            "faction": "Mayong Mistmoore (Faction)",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Leanon's Report"
+          }
+        ],
+        "kind": "give",
+        "note": "You receive 10 copper from Jusean Evanesque.",
+        "npc": "Jusean Evanesque",
+        "part": "Walkthrough",
+        "text": "Bring Leanon's Report back to Jusean Evanesque",
+        "zone": "South Qeynos"
+      }
+    ],
+    "wikiFix": "Add where the second Dock Watch request comes from, and a section for Quinon."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "2b00f082be7d",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"Jusean's Report Request\": not in our data",
+      "item \"Behroe's Report\": not in our data",
+      "item \"Anehan's Report\": not in our data",
+      "item \"Leanon's Report\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Add where the second Dock Watch request comes from, and a section for Quinon."
+}

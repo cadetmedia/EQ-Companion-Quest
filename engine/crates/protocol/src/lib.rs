@@ -1,0 +1,33 @@
+//! The data-server wire contract, engine side. No socket, no process, no game logic.
+//!
+//! 1. [`generated`] — the message types, generated from `protocol/schema/*.schema.json` by
+//!    `npm run gen:protocol`. Committed, pinned by a staleness test that regenerates and diffs.
+//!    Never hand-edit it.
+//! 2. [`transport`] — the seam. A [`transport::Transport`] moves whole messages; exactly one module
+//!    below it knows what a frame is, and a different wire is a sibling of that module. Nothing in
+//!    `generated`, and nothing above this crate, may learn what a frame is.
+//! 3. [`token`] — the per-launch shared secret's constant-time compare. The engine only verifies a
+//!    token; minting belongs to whoever spawns the process and hands it the secret.
+//! 4. [`cell`] and [`module_state`] — the two schema types `generated` is told to leave alone and
+//!    use these for instead.
+//!
+//! The version is fatal, not negotiable: [`generated::PROTOCOL_VERSION`] is one integer bumped on
+//! any breaking change, and a mismatch at hello closes the connection. There is no compatibility
+//! mode — both sides generate from the same committed artifact, so skew means half a build shipped.
+//! Adding a field to any request is a breaking change: the generated request types deny unknown
+//! fields, so an engine built before the field refuses every request that carries it.
+
+#![forbid(unsafe_code)]
+#![warn(missing_docs)]
+
+pub mod cell;
+pub mod generated;
+pub mod module_state;
+pub mod token;
+pub mod transport;
+
+pub use cell::Cell;
+pub use module_state::ModuleState;
+
+pub use generated::PROTOCOL_VERSION;
+pub use generated::{ClientMessage, EngineMessage, ProtocolMessage};

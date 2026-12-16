@@ -1,0 +1,200 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Theron Rolius (\"Agree to retrieve the message for Theron Rolius\")",
+    "a hail to a known NPC: a step the rules lack: talk Mojax Hikspin (\"Tell Mojax Hikspin you are from the Hall of Truth\")",
+    "where a handed item comes from: a step the rules lack: kill Duggin Scumber [Note] (\"Kill Duggin Scumber, who steals the Note\")",
+    "where a handed item comes from: a step the rules lack: get Mojax Hikspin [Note] (\"Alternate way: pick up the Note Mojax Hikspin drops at the S\")",
+    "the giver position: giver at 1100, -128 the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "note": "The factionGate is the writer's belief ('I believe ... will edit'), not confirmed on the page. The page spells the giver Theron Rollius in dialogue and Theron Rolius in its link. The Duggin Scumber and Eestyana Naestra steps give no zone. The reward is 'a random reward (see above)' and names no item. The page gives two routes to the Note, the Duggin theft and the Mojax drop, and does not say which the quest intends. The page says stacks of milk give the same faction hits, but the milk count is not stated.",
+  "override": {
+    "factionGates": [
+      {
+        "faction": "Knights of Truth",
+        "standing": "Amiable",
+        "text": "I believe (will edit if I kill enough orcs or get there) this requires amiable faction with Knights of Truth otherwise you get the following from the milk bottle hand in: 'You have yet to earn my trust.'"
+      }
+    ]
+  },
+  "page": "Paladin Message",
+  "pageRev": 178022,
+  "pageid": 15448,
+  "reading": {
+    "factionGates": [
+      {
+        "faction": "Knights of Truth",
+        "standing": "Amiable",
+        "text": "I believe (will edit if I kill enough orcs or get there) this requires amiable faction with Knights of Truth otherwise you get the following from the milk bottle hand in: 'You have yet to earn my trust.'"
+      }
+    ],
+    "giverLoc": {
+      "x": -128,
+      "y": 1100
+    },
+    "handIns": [
+      {
+        "item": "Bottle of Milk"
+      },
+      {
+        "item": "Note"
+      }
+    ],
+    "page": "Paladin Message",
+    "pageRev": 178022,
+    "prereqQuests": [],
+    "problems": [
+      "The factionGate is the writer's belief ('I believe ... will edit'), not confirmed on the page.",
+      "The page spells the giver Theron Rollius in dialogue and Theron Rolius in its link.",
+      "The Duggin Scumber and Eestyana Naestra steps give no zone.",
+      "The reward is 'a random reward (see above)' and names no item.",
+      "The page gives two routes to the Note, the Duggin theft and the Mojax drop, and does not say which the quest intends.",
+      "The page says stacks of milk give the same faction hits, but the milk count is not stated."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Theron Rolius",
+        "part": "Walkthrough",
+        "say": "I will retrieve the message for you.",
+        "text": "Agree to retrieve the message for Theron Rolius",
+        "zone": "North Freeport"
+      },
+      {
+        "kind": "talk",
+        "npc": "Mojax Hikspin",
+        "part": "Walkthrough",
+        "say": "I am from the Hall of Truth.",
+        "text": "Tell Mojax Hikspin you are from the Hall of Truth",
+        "zone": "West Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Dismal Rage",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "The Freeport Militia",
+            "up": false
+          },
+          {
+            "amount": 5,
+            "faction": "Priests of Marr",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Steel Warriors",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Bottle of Milk"
+          }
+        ],
+        "kind": "give",
+        "npc": "Mojax Hikspin",
+        "part": "Walkthrough",
+        "text": "Give a Bottle of Milk to Mojax Hikspin",
+        "zone": "West Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "faction": "The Freeport Militia",
+            "up": false
+          },
+          {
+            "faction": "Coalition of Tradefolk Underground",
+            "up": false
+          },
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Priests of Marr",
+            "up": true
+          }
+        ],
+        "kind": "kill",
+        "npc": "Duggin Scumber",
+        "part": "Walkthrough",
+        "receives": [
+          "Note"
+        ],
+        "text": "Kill Duggin Scumber, who steals the Note",
+        "warn": "Duggin Scumber is a fast runner."
+      },
+      {
+        "kind": "get",
+        "npc": "Mojax Hikspin",
+        "optional": true,
+        "part": "Walkthrough",
+        "receives": [
+          "Note"
+        ],
+        "text": "Alternate way: pick up the Note Mojax Hikspin drops at the Stone marker at (-560, 3174)"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Knights of Truth",
+            "up": true
+          },
+          {
+            "faction": "Dismal Rage",
+            "up": false
+          },
+          {
+            "faction": "The Freeport Militia",
+            "up": false
+          },
+          {
+            "faction": "Priests of Marr",
+            "up": true
+          },
+          {
+            "faction": "Steel Warriors",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Eestyana Naestra",
+        "part": "Walkthrough",
+        "text": "Give the Note to Eestyana Naestra in the Hall of Truth"
+      }
+    ],
+    "wikiFix": "State the zone for the Duggin and Eestyana steps and name the reward."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "e127219d49d2",
+  "signals": [
+    "factionWordNoGate"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "State the zone for the Duggin and Eestyana steps and name the reward."
+}

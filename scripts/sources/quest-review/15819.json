@@ -1,0 +1,164 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The walkthrough says 'high amiable faction' without naming a faction in that sentence; the Dialog and the warning name Brood of Kotiz. Amiable is the standing written. The Dialog has Keeper Rott send you to the sarnak revenants for the stem and base for Master Kyvix before the additional mission; the page does not say whether that is part of this quest, so no step is written for it.",
+  "override": {
+    "factionGates": [
+      {
+        "faction": "Brood of Kotiz",
+        "standing": "Amiable",
+        "text": "you will need high amiable faction"
+      }
+    ],
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Illegible Note"
+      }
+    ],
+    "steps": [
+      {
+        "id": "3d0ee2dd",
+        "kind": "loot",
+        "note": "the mobs who drop the quest items, A Goblin Soothsayer and Goblin Spirit Caller, do NOT improve this faction",
+        "npc": "A Goblin Soothsayer",
+        "order": 0,
+        "part": "Walkthrough",
+        "receives": [
+          "Illegible Note"
+        ],
+        "text": "Loot Illegible Note from A Goblin Soothsayer or Goblin Spirit Caller",
+        "zone": "Warsliks Woods"
+      },
+      {
+        "id": "b349c97b",
+        "kind": "talk",
+        "npc": "Keeper Rott",
+        "order": 1,
+        "part": "Dialog",
+        "say": "I am the chosen occultist",
+        "text": "Talk to Keeper Rott",
+        "zone": "West Cabilis"
+      },
+      {
+        "gives": [
+          {
+            "count": 4,
+            "item": "Illegible Note"
+          }
+        ],
+        "id": "c1e0fb72",
+        "kind": "give",
+        "note": "4 types which identify as Notepage 1-4 of Rott",
+        "npc": "Keeper Rott",
+        "order": 2,
+        "part": "Dialog",
+        "receives": [
+          "Intensify Death"
+        ],
+        "text": "Hand the four Illegible Notes to Keeper Rott",
+        "warn": "If you're are not high enough faction with Brood of Kotiz he will NOT return the 4 Illegible Notes",
+        "zone": "West Cabilis"
+      },
+      {
+        "id": "1b262c1d",
+        "kind": "other",
+        "order": 3,
+        "part": "Dialog",
+        "role": "advice",
+        "text": "Do not take a successful reply from Keeper Rott as proof your faction is high enough"
+      }
+    ]
+  },
+  "page": "Keeper Rott's Pages",
+  "pageRev": 205609,
+  "pageid": 15819,
+  "reading": {
+    "factionGates": [
+      {
+        "faction": "Brood of Kotiz",
+        "standing": "Amiable",
+        "text": "you will need high amiable faction"
+      }
+    ],
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Illegible Note"
+      }
+    ],
+    "page": "Keeper Rott's Pages",
+    "pageRev": 205609,
+    "prereqQuests": [],
+    "problems": [
+      "The walkthrough says 'high amiable faction' without naming a faction in that sentence; the Dialog and the warning name Brood of Kotiz. Amiable is the standing written.",
+      "The Dialog has Keeper Rott send you to the sarnak revenants for the stem and base for Master Kyvix before the additional mission; the page does not say whether that is part of this quest, so no step is written for it."
+    ],
+    "steps": [
+      {
+        "kind": "loot",
+        "note": "the mobs who drop the quest items, A Goblin Soothsayer and Goblin Spirit Caller, do NOT improve this faction",
+        "npc": "A Goblin Soothsayer",
+        "part": "Walkthrough",
+        "receives": [
+          "Illegible Note"
+        ],
+        "text": "Loot Illegible Note from A Goblin Soothsayer or Goblin Spirit Caller",
+        "zone": "Warsliks Woods"
+      },
+      {
+        "kind": "talk",
+        "npc": "Keeper Rott",
+        "part": "Dialog",
+        "say": "I am the chosen occultist",
+        "text": "Talk to Keeper Rott",
+        "zone": "West Cabilis"
+      },
+      {
+        "gives": [
+          {
+            "count": 4,
+            "item": "Illegible Note"
+          }
+        ],
+        "kind": "give",
+        "note": "4 types which identify as Notepage 1-4 of Rott",
+        "npc": "Keeper Rott",
+        "part": "Dialog",
+        "receives": [
+          "Intensify Death"
+        ],
+        "text": "Hand the four Illegible Notes to Keeper Rott",
+        "warn": "If you're are not high enough faction with Brood of Kotiz he will NOT return the 4 Illegible Notes",
+        "zone": "West Cabilis"
+      },
+      {
+        "kind": "other",
+        "part": "Dialog",
+        "role": "advice",
+        "text": "Do not take a successful reply from Keeper Rott as proof your faction is high enough"
+      }
+    ],
+    "wikiFix": "Add a Checklist section: loot Illegible Note from A Goblin Soothsayer or Goblin Spirit Caller; hand the four notes to Keeper Rott; name the faction in the amiable requirement."
+  },
+  "reason": "missing",
+  "reviewedAt": "2026-12-14",
+  "rulesHash": "7508fe50fbf6",
+  "signals": [
+    "uncoveredHandIn",
+    "walkthroughNoSteps",
+    "factionWordNoGate",
+    "pageChanged"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"Intensify Death\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section: loot Illegible Note from A Goblin Soothsayer or Goblin Spirit Caller; hand the four notes to Keeper Rott; name the faction in the amiable requirement."
+}

@@ -1,0 +1,82 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Mespha Tevalian (\"Say hail to Mespha Tevalian\")",
+    "a reward on a step: step \"Give a tattered note to Mespha Tevalian\": receives this robe the rules lack"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Guild Summons - Hall of Sorcery Enchanter",
+  "pageRev": 31965,
+  "pageid": 15958,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -664,
+      "y": 320
+    },
+    "handIns": [
+      {
+        "item": "a tattered note"
+      }
+    ],
+    "page": "Guild Summons - Hall of Sorcery Enchanter",
+    "pageRev": 31965,
+    "prereqQuests": [],
+    "problems": [],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Mespha Tevalian",
+        "part": "Walkthrough",
+        "say": "Hail, Mespha Tevalian",
+        "text": "Say hail to Mespha Tevalian",
+        "zone": "South Qeynos"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Order of Three",
+            "up": true
+          },
+          {
+            "faction": "Guards of Qeynos",
+            "up": true
+          },
+          {
+            "faction": "Bloodsabers",
+            "up": false
+          },
+          {
+            "faction": "Opal Dark Briar",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "a tattered note"
+          }
+        ],
+        "kind": "give",
+        "npc": "Mespha Tevalian",
+        "part": "Walkthrough",
+        "receives": [
+          "this robe"
+        ],
+        "text": "Hand a tattered note to Mespha Tevalian",
+        "zone": "South Qeynos"
+      }
+    ]
+  },
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "85c5e11cbdaa",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"this robe\": not in our data"
+    ]
+  },
+  "verdict": "agrees"
+}

@@ -1,0 +1,97 @@
+{
+  "by": "ai",
+  "minor": [
+    "a hail to a known NPC: a step the rules lack: talk Vynon Estaliun (\"Tell Vynon Estaliun you desire to face fear\")",
+    "where a handed item comes from: a step the rules lack: kill a catfisher [Fishy Cat Tail] (\"Kill a catfisher on the east side of Kerra Island to loot a \")"
+  ],
+  "models": [
+    "haiku"
+  ],
+  "page": "Catfish Tail",
+  "pageRev": 169029,
+  "pageid": 15517,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -120,
+      "y": -750
+    },
+    "handIns": [
+      {
+        "item": "Fishy Cat Tail"
+      }
+    ],
+    "page": "Catfish Tail",
+    "pageRev": 169029,
+    "prereqQuests": [],
+    "problems": [
+      "The reward is 'Take this as reward' with no item named; the walkthrough names no reward item.",
+      "Vynon says the catfisher is found at Kerra Ridge in Toxxulia Forest, but the catfisher's own note places it on Kerra Island.",
+      "The Kerra Isle faction and the Kerra Island zone are different names for the same place on the page; both are kept as written."
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Vynon Estaliun",
+        "part": "Walkthrough",
+        "say": "I desire to face fear.",
+        "text": "Tell Vynon Estaliun you desire to face fear",
+        "zone": "Erudin"
+      },
+      {
+        "factions": [
+          {
+            "amount": -1,
+            "faction": "Kerra Isle",
+            "up": false
+          }
+        ],
+        "kind": "kill",
+        "npc": "a catfisher",
+        "part": "Walkthrough",
+        "receives": [
+          "Fishy Cat Tail"
+        ],
+        "text": "Kill a catfisher on the east side of Kerra Island to loot a Fishy Cat Tail",
+        "zone": "Kerra Island"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Peace Keepers",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "High Council of Erudin",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Heretics",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Fishy Cat Tail"
+          }
+        ],
+        "kind": "give",
+        "npc": "Vynon Estaliun",
+        "part": "Walkthrough",
+        "text": "Hand in Fishy Cat Tail to Vynon Estaliun",
+        "zone": "Erudin"
+      }
+    ],
+    "wikiFix": "Add a Checklist: kill a catfisher on Kerra Island for a Fishy Cat Tail, hand it to Vynon Estaliun in Erudin, and name the reward item."
+  },
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "af99c259098c",
+  "signals": [
+    "unaccountedItems",
+    "walkthroughNoSteps"
+  ],
+  "verdict": "agrees"
+}

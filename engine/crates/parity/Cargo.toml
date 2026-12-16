@@ -1,0 +1,15 @@
+[package]
+name = "parity"
+description = "Prints (or diffs) the eqlog parser's serialized event stream for one log file (JOS-469)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqlog = { path = "../eqlog" }
+fold = { path = "../fold" }
+# The item catalog's click effects, which class detection withholds as production does (foldsink).
+knowledge = { path = "../knowledge" }
+serde_json.workspace = true

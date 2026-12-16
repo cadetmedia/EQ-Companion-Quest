@@ -1,0 +1,31 @@
+# JOS-251 — LINE ENDINGS FOR THE FILES A SCRAPER WRITES, and only those.
+#
+# This machine runs `core.autocrlf=true`, so git checks a text file out with CRLF and normalises it
+# back to LF on the way in. That works for hand-edited source. It does NOT work for a file a script
+# rewrites: `scripts/scrape-spells.ts` writes exactly the bytes the MediaWiki API returned (LF) and
+# `JSON.stringify` output (LF), so after every run the working tree holds LF where git expects
+# CRLF — and `git status` reports 1,963 modified files forever while `git diff` correctly reports
+# no change at all. That is the "stray noise in the tree" the integration rules forbid, and it is
+# worst exactly where it matters most: the whole point of the revision-keyed cache is that a
+# re-scrape produces a VISIBLY empty diff.
+#
+# `eol=lf` tells git to check these out the way the scraper writes them. The stored blobs do not
+# change (they were already LF); only the checkout does.
+scripts/sources/cache/** text eol=lf
+# Wiki pages frozen out of that cache for the parser tests (2026-12-14): checked out byte for byte as the
+# cache holds them, so a test reads the same text in every checkout.
+tests/fixtures/wiki/** text eol=lf
+src/main/data/spells.json text eol=lf
+
+# The two community tradeskill guides (scripts/community/guides-pull.mts). The last good pull is kept
+# as the bytes Google sent (CRLF CSV, a zipped .ods) with a sha256 per file in its manifest, and the
+# test fixtures are a copy of one pull: no line-ending conversion, or the hashes stop matching.
+scripts/sources/cache/guides/** -text
+tests/fixtures/guides/** -text
+src/main/data/tradeskillGuides.json text eol=lf
+# The older pulls the app keeps (shared/guideVersions.ts) are byte copies of that LF data file.
+src/main/data/guideHistory/** text eol=lf
+
+# The engine's state-journal fixture (2026-12-05): each journal line carries a fingerprint of its own
+# bytes, and the files are byte-for-byte what the engine writes, so no line-ending conversion.
+tests/fixtures/engine-state-journal/** -text

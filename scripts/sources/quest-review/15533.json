@@ -1,0 +1,201 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "'Commonlands' is not split into West or East; the start zone is West Commonlands and the related zone is East Commonlands Two quests share the Orc Pawn Pick item (this one, and Orc Pawn Picks for the Indigo Brotherhood); the disambiguation line says so The payout is 'a small amount of coin' with no stated amount; the receipt line gives 1 gold pieces",
+  "override": {
+    "giverLoc": {
+      "x": 74,
+      "y": -4
+    },
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Orc Pawn Pick"
+      }
+    ],
+    "steps": [
+      {
+        "id": "514b8e5c",
+        "kind": "talk",
+        "npc": "Guard Valon",
+        "order": 0,
+        "part": "Walkthrough",
+        "say": "assist the freeport militia",
+        "text": "Talk to Guard Valon and say 'assist the freeport militia'",
+        "zone": "West Commonlands"
+      },
+      {
+        "id": "6e1005ab",
+        "kind": "loot",
+        "order": 1,
+        "part": "Walkthrough",
+        "receives": [
+          "Orc Pawn Pick"
+        ],
+        "text": "Patrol the Commonlands and loot Orc Pawn Picks from orc pawns",
+        "zone": "East Commonlands"
+      },
+      {
+        "id": "f6785b83",
+        "kind": "other",
+        "order": 2,
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "Tip: Orc Picks are often found on merchants near the Freeport newbie area and in the Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Freeport Militia",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Knights of Truth",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Priests of Marr",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "count": 4,
+            "item": "Orc Pawn Pick"
+          }
+        ],
+        "id": "f2eaacd6",
+        "kind": "give",
+        "npc": "Guard Valon",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Hand in four Orc Pawn Picks to Guard Valon",
+        "zone": "West Commonlands"
+      },
+      {
+        "id": "d370a04f",
+        "kind": "other",
+        "order": 4,
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "Cutthroat Rings quest, once faction is high enough (a requirement for the Reserve Militia quest)"
+      }
+    ]
+  },
+  "page": "Orc Picks",
+  "pageRev": 201717,
+  "pageid": 15533,
+  "reading": {
+    "factionGates": [
+      {
+        "standing": "Dubious",
+        "text": "(LOC: -4, +74) Dubious faction is sufficient."
+      }
+    ],
+    "giverLoc": {
+      "x": 74,
+      "y": -4
+    },
+    "handIns": [
+      {
+        "count": 4,
+        "item": "Orc Pawn Pick"
+      }
+    ],
+    "page": "Orc Picks",
+    "pageRev": 201717,
+    "prereqQuests": [],
+    "problems": [
+      "'Commonlands' is not split into West or East; the start zone is West Commonlands and the related zone is East Commonlands",
+      "Two quests share the Orc Pawn Pick item (this one, and Orc Pawn Picks for the Indigo Brotherhood); the disambiguation line says so",
+      "The payout is 'a small amount of coin' with no stated amount; the receipt line gives 1 gold pieces"
+    ],
+    "steps": [
+      {
+        "kind": "talk",
+        "npc": "Guard Valon",
+        "part": "Walkthrough",
+        "say": "assist the freeport militia",
+        "text": "Talk to Guard Valon and say 'assist the freeport militia'",
+        "zone": "West Commonlands"
+      },
+      {
+        "kind": "loot",
+        "part": "Walkthrough",
+        "receives": [
+          "Orc Pawn Pick"
+        ],
+        "text": "Patrol the Commonlands and loot Orc Pawn Picks from orc pawns",
+        "zone": "East Commonlands"
+      },
+      {
+        "kind": "other",
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "Tip: Orc Picks are often found on merchants near the Freeport newbie area and in the Commonlands"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Coalition of Tradefolk Underground",
+            "up": true
+          },
+          {
+            "amount": 5,
+            "faction": "Freeport Militia",
+            "up": true
+          },
+          {
+            "amount": -1,
+            "faction": "Knights of Truth",
+            "up": false
+          },
+          {
+            "amount": -1,
+            "faction": "Priests of Marr",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "count": 4,
+            "item": "Orc Pawn Pick"
+          }
+        ],
+        "kind": "give",
+        "npc": "Guard Valon",
+        "part": "Walkthrough",
+        "text": "Hand in four Orc Pawn Picks to Guard Valon",
+        "zone": "West Commonlands"
+      },
+      {
+        "kind": "other",
+        "part": "Walkthrough",
+        "role": "advice",
+        "text": "Cutthroat Rings quest, once faction is high enough (a requirement for the Reserve Militia quest)"
+      }
+    ],
+    "wikiFix": "Add a Checklist section with the talk to Guard Valon, the patrol for Orc Pawn Picks, and the four-pick turn-in."
+  },
+  "reason": "ambiguous",
+  "reviewedAt": "2026-12-05",
+  "rulesHash": "e8117b1c033e",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section with the talk to Guard Valon, the patrol for Orc Pawn Picks, and the four-pick turn-in."
+}

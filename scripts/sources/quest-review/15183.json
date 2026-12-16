@@ -1,0 +1,396 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku",
+    "sonnet"
+  ],
+  "note": "Walkthrough steps are prose; the Step 5 turn-in says 'these four items' without naming them, read as the four items of Steps 1 to 4. The parser kept only the kills.",
+  "override": {
+    "handIns": [
+      {
+        "item": "Farsight Crystal"
+      },
+      {
+        "item": "Pouch of Dust"
+      },
+      {
+        "item": "Tsu Shaman Powder"
+      },
+      {
+        "item": "Strathbone Silk"
+      }
+    ],
+    "spellings": [
+      {
+        "kind": "npc",
+        "means": "Strathbone spider",
+        "page": "strathebone spider"
+      }
+    ],
+    "steps": [
+      {
+        "id": "719c77df",
+        "kind": "travel",
+        "order": 0,
+        "role": "action",
+        "text": "Go to the Sarnak Fort at -2000, +2000",
+        "zone": "Lake of Ill Omen"
+      },
+      {
+        "id": "72ccada2",
+        "kind": "kill",
+        "note": "Any sarnak can spawn A Sarnak revealer",
+        "npc": "A Sarnak revealer",
+        "order": 1,
+        "receives": [
+          "Farsight Crystal"
+        ],
+        "text": "Kill A Sarnak revealer",
+        "zone": "Lake of Ill Omen"
+      },
+      {
+        "id": "b37bd028",
+        "kind": "other",
+        "note": "Sarnak Fort is a heavily camped location",
+        "optional": true,
+        "order": 2,
+        "role": "advice",
+        "text": "Do a camp check and ask the group at the Sarnak Fort if you can loot a Crystal"
+      },
+      {
+        "id": "b9a51140",
+        "kind": "travel",
+        "note": "The position marked as 1 on the map does not spawn \"a sarnak partisan\" at all",
+        "order": 3,
+        "role": "action",
+        "text": "Go to either of the marked spots on the map",
+        "zone": "Frontier Mountains"
+      },
+      {
+        "id": "ac5a01c8",
+        "kind": "kill",
+        "note": "It does not drop every time, so keep killing them until you get it",
+        "npc": "A sarnak partisan",
+        "order": 4,
+        "receives": [
+          "Pouch of Dust"
+        ],
+        "text": "Kill A sarnak partisan",
+        "warn": "Sarnak Partisans cast blind",
+        "zone": "Frontier Mountains"
+      },
+      {
+        "id": "b26b2c29",
+        "kind": "kill",
+        "note": "Other sarknak types can also spawn there",
+        "optional": true,
+        "order": 5,
+        "receives": [
+          "Pouch of Dust"
+        ],
+        "text": "Loot Pouch of Dust"
+      },
+      {
+        "id": "b3648d47",
+        "kind": "kill",
+        "npc": "Froglok Tsu Shaman",
+        "order": 6,
+        "receives": [
+          "Tsu Shaman Powder"
+        ],
+        "text": "Kill Froglok Tsu Shaman and loot Tsu Shaman Powder",
+        "zone": "Firiona Vie"
+      },
+      {
+        "id": "45c6a0e9",
+        "kind": "kill",
+        "npc": "strathbone spider",
+        "order": 7,
+        "receives": [
+          "Strathbone Silk"
+        ],
+        "text": "Kill strathbone spider and loot Strathbone Silk",
+        "warn": "The spiders are casters",
+        "zone": "Kaesora"
+      },
+      {
+        "id": "c5bbafcb",
+        "kind": "other",
+        "note": "Hop over the pit and wait for roamers to come by",
+        "optional": true,
+        "order": 8,
+        "role": "advice",
+        "text": "Take the first left from the entrance of Kaesora and go into the hole"
+      },
+      {
+        "id": "94be493b",
+        "kind": "talk",
+        "npc": "Shrub Marwood",
+        "order": 9,
+        "text": "Find Shrub Marwood in the eastern hideout of the Firiona Vie outpost",
+        "zone": "Firiona Vie"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Inhabitants of Firiona Vie",
+            "up": true
+          },
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "faction": "Legion of Cabilis",
+            "up": false
+          },
+          {
+            "faction": "Pirates of Gunthak",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Farsight Crystal"
+          },
+          {
+            "item": "Pouch of Dust"
+          },
+          {
+            "item": "Tsu Shaman Powder"
+          },
+          {
+            "item": "Strathbone Silk"
+          }
+        ],
+        "id": "a333527a",
+        "kind": "give",
+        "note": "Scribe this spell into your spellbook and its name will change to Beguile Plants",
+        "npc": "Shrub Marwood",
+        "order": 10,
+        "receives": [
+          "Fertile Crop"
+        ],
+        "text": "Turn these four items in to Shrub Marwood",
+        "zone": "Firiona Vie"
+      },
+      {
+        "id": "5e303031",
+        "kind": "other",
+        "optional": true,
+        "order": 11,
+        "role": "advice",
+        "text": "Note the Fertile Crop scroll cannot be traded or sold"
+      }
+    ]
+  },
+  "page": "Beguile Plants Quest",
+  "pageRev": 30415,
+  "pageid": 15183,
+  "reading": {
+    "factionGates": [],
+    "handIns": [
+      {
+        "item": "Farsight Crystal"
+      },
+      {
+        "item": "Pouch of Dust"
+      },
+      {
+        "item": "Tsu Shaman Powder"
+      },
+      {
+        "item": "Strathbone Silk"
+      }
+    ],
+    "page": "Beguile Plants Quest",
+    "pageRev": 30415,
+    "prereqQuests": [],
+    "problems": [
+      "The Step 5 turn-in says 'these four items' and names none; the four are read as Farsight Crystal, Pouch of Dust, Tsu Shaman Powder and Strathbone Silk from Steps 1 to 4.",
+      "Infobox Minimum Level is 35+, but the walkthrough says it can be done at level 29 with one partner, or solo at level 34.",
+      "The map with the marked spots (1 and the unnumbered spot) is not in the wikitext, so the spot positions cannot be read.",
+      "EDIT 2's Overthere Outpost spawn names no mob and no zone; the Frontier Mountains zone is not stated for it.",
+      "The infobox writes strathebone spider and Step 4 writes strathbone spider; the infobox spelling is listed in spellings, the step keeps the page's spelling."
+    ],
+    "spellings": [
+      {
+        "kind": "npc",
+        "means": "Strathbone spider",
+        "page": "strathebone spider"
+      }
+    ],
+    "steps": [
+      {
+        "kind": "travel",
+        "part": "Step 1",
+        "role": "action",
+        "text": "Go to the Sarnak Fort at -2000, +2000",
+        "zone": "Lake of Ill Omen"
+      },
+      {
+        "kind": "kill",
+        "note": "Any sarnak can spawn A Sarnak revealer",
+        "npc": "A Sarnak revealer",
+        "part": "Step 1",
+        "receives": [
+          "Farsight Crystal"
+        ],
+        "text": "Kill A Sarnak revealer",
+        "zone": "Lake of Ill Omen"
+      },
+      {
+        "kind": "other",
+        "note": "Sarnak Fort is a heavily camped location",
+        "optional": true,
+        "part": "Step 1",
+        "role": "advice",
+        "text": "Do a camp check and ask the group at the Sarnak Fort if you can loot a Crystal"
+      },
+      {
+        "kind": "travel",
+        "note": "The position marked as 1 (on map) DOES NOT spawn the \"a sarnak partisan\" at all.",
+        "part": "Step 2",
+        "role": "action",
+        "text": "Go to one of the marked spots on the map",
+        "zone": "Frontier Mountains"
+      },
+      {
+        "kind": "kill",
+        "note": "It does not drop every time, so keep killing them until you get it",
+        "npc": "A sarnak partisan",
+        "part": "Step 2",
+        "receives": [
+          "Pouch of Dust"
+        ],
+        "text": "Kill Sarnaks until A sarnak partisan spawns, then kill the Partisans",
+        "warn": "Be aware that Sarnak Partisans cast blind",
+        "zone": "Frontier Mountains"
+      },
+      {
+        "kind": "kill",
+        "note": "Other sarknak types can also spawn there",
+        "optional": true,
+        "part": "Step 2",
+        "receives": [
+          "Pouch of Dust"
+        ],
+        "text": "Kill the static spawn just north of the Overthere Outpost"
+      },
+      {
+        "kind": "kill",
+        "npc": "Froglok Tsu Shaman",
+        "part": "Step 3",
+        "receives": [
+          "Tsu Shaman Powder"
+        ],
+        "text": "Kill Froglok Tsu Shamans",
+        "zone": "Firiona Vie"
+      },
+      {
+        "kind": "kill",
+        "npc": "strathbone spider",
+        "part": "Step 4",
+        "receives": [
+          "Strathbone Silk"
+        ],
+        "text": "Kill strathbone spiders in Kaesora, Droga or Nurga",
+        "warn": "Be aware that the spiders are casters",
+        "zone": "Kaesora"
+      },
+      {
+        "kind": "other",
+        "note": "Hop over the pit and wait for roamers to come by",
+        "optional": true,
+        "part": "Step 4",
+        "role": "advice",
+        "text": "Use the hole past the first left from the Kaesora entrance"
+      },
+      {
+        "kind": "talk",
+        "npc": "Shrub Marwood",
+        "part": "Step 5",
+        "text": "Find Shrub Marwood in the eastern hideout of the Firiona Vie outpost",
+        "zone": "Firiona Vie"
+      },
+      {
+        "factions": [
+          {
+            "faction": "Inhabitants of Firiona Vie",
+            "up": true
+          },
+          {
+            "faction": "Emerald Warriors",
+            "up": true
+          },
+          {
+            "faction": "Storm Guard",
+            "up": true
+          },
+          {
+            "faction": "Legion of Cabilis",
+            "up": false
+          },
+          {
+            "faction": "Pirates of Gunthak",
+            "up": false
+          }
+        ],
+        "gives": [
+          {
+            "item": "Farsight Crystal"
+          },
+          {
+            "item": "Pouch of Dust"
+          },
+          {
+            "item": "Tsu Shaman Powder"
+          },
+          {
+            "item": "Strathbone Silk"
+          }
+        ],
+        "kind": "give",
+        "note": "Scribe this spell into your spellbook and its name will change to Beguile Plants",
+        "npc": "Shrub Marwood",
+        "part": "Step 5",
+        "receives": [
+          "Fertile Crop"
+        ],
+        "text": "Turn these four items in to Shrub Marwood",
+        "zone": "Firiona Vie"
+      },
+      {
+        "kind": "other",
+        "note": "the scroll is no drop so can't be traded or sold",
+        "optional": true,
+        "part": "Step 5",
+        "role": "advice",
+        "text": "Note the Fertile Crop scroll cannot be traded or sold"
+      }
+    ],
+    "wikiFix": "Name the four items in the Step 5 turn-in line (Farsight Crystal, Pouch of Dust, Tsu Shaman Powder, Strathbone Silk) instead of 'these four items'."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "ruled": [
+    "steps: step \"Loot Pouch of Dust\": kind kill against the rules' loot"
+  ],
+  "rulesHash": "f7b758fa9116",
+  "signals": [
+    "factionHitNoStep"
+  ],
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": [
+      "item \"Fertile Crop\": not in our data"
+    ]
+  },
+  "verdict": "override",
+  "wikiFix": "Add a Checklist section and name the four items in the Step 5 turn-in (Farsight Crystal, Pouch of Dust, Tsu Shaman Powder, Strathbone Silk) instead of 'these four items'."
+}

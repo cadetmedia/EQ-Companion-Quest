@@ -1,0 +1,161 @@
+{
+  "by": "ai",
+  "models": [
+    "haiku"
+  ],
+  "note": "The reward list names no items, only 'very rare, vendors for 9g' three times. Chef Dooga's location is written 'location +200, -240' with no /loc label, so the /loc order is assumed.",
+  "override": {
+    "giverLoc": {
+      "x": -240,
+      "y": 200
+    },
+    "steps": [
+      {
+        "id": "80c71ad2",
+        "kind": "travel",
+        "npc": "Chef Dooga",
+        "order": 0,
+        "part": "Walkthrough",
+        "text": "Find Chef Dooga in the Oggok tavern Meet and Drink Tew Bie",
+        "zone": "Oggok"
+      },
+      {
+        "id": "d6ab4d6f",
+        "kind": "talk",
+        "npc": "Chef Dooga",
+        "order": 1,
+        "receives": [
+          "Preserved Leg"
+        ],
+        "say": "I will deliver froglok legs",
+        "text": "Say \"I will deliver froglok legs\" to Chef Dooga",
+        "zone": "Oggok"
+      },
+      {
+        "id": "c6cc7d8f",
+        "kind": "travel",
+        "npc": "The Gobbler",
+        "order": 2,
+        "part": "Walkthrough",
+        "text": "Head to Neriak Foreign Quarter and find The Gobbler on the west side of the southern section",
+        "zone": "Neriak Foreign Quarter"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Neriak Ogre",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Preserved Leg"
+          }
+        ],
+        "id": "fff6a5e6",
+        "kind": "give",
+        "npc": "The Gobbler",
+        "order": 3,
+        "part": "Walkthrough",
+        "text": "Turn in Preserved Leg to The Gobbler",
+        "zone": "Neriak Foreign Quarter"
+      },
+      {
+        "id": "31d9a5e7",
+        "kind": "get",
+        "npc": "The Gobbler",
+        "order": 4,
+        "part": "Walkthrough",
+        "text": "Receive 1-5 gold from The Gobbler and possibly one reward",
+        "zone": "Neriak Foreign Quarter"
+      }
+    ]
+  },
+  "page": "Preserved Meat Delivery",
+  "pageRev": 178936,
+  "pageid": 15342,
+  "reading": {
+    "factionGates": [],
+    "giverLoc": {
+      "x": -240,
+      "y": 200
+    },
+    "handIns": [
+      {
+        "item": "Preserved Leg"
+      }
+    ],
+    "page": "Preserved Meat Delivery",
+    "pageRev": 178936,
+    "prereqQuests": [],
+    "problems": [
+      "The reward list names no items, only 'very rare, vendors for 9g' three times.",
+      "Chef Dooga's location is written 'location +200, -240' with no /loc label, so the /loc order is assumed."
+    ],
+    "steps": [
+      {
+        "kind": "travel",
+        "npc": "Chef Dooga",
+        "part": "Walkthrough",
+        "text": "Find Chef Dooga in the Oggok tavern Meet and Drink Tew Bie",
+        "zone": "Oggok"
+      },
+      {
+        "kind": "talk",
+        "npc": "Chef Dooga",
+        "part": "Walkthrough",
+        "receives": [
+          "Preserved Leg"
+        ],
+        "say": "I will deliver froglok legs",
+        "text": "Say 'I will deliver froglok legs' to Chef Dooga",
+        "zone": "Oggok"
+      },
+      {
+        "kind": "travel",
+        "npc": "The Gobbler",
+        "part": "Walkthrough",
+        "text": "Head to Neriak Foreign Quarter and find The Gobbler on the west side of the southern section",
+        "zone": "Neriak Foreign Quarter"
+      },
+      {
+        "factions": [
+          {
+            "amount": 5,
+            "faction": "Neriak Ogre",
+            "up": true
+          }
+        ],
+        "gives": [
+          {
+            "item": "Preserved Leg"
+          }
+        ],
+        "kind": "give",
+        "npc": "The Gobbler",
+        "part": "Walkthrough",
+        "text": "Turn in Preserved Leg to The Gobbler",
+        "zone": "Neriak Foreign Quarter"
+      },
+      {
+        "kind": "get",
+        "npc": "The Gobbler",
+        "part": "Walkthrough",
+        "text": "Receive 1-5 gold from The Gobbler and possibly one reward",
+        "zone": "Neriak Foreign Quarter"
+      }
+    ],
+    "wikiFix": "Name the reward items in the reward list and label the Chef Dooga location as /loc."
+  },
+  "reason": "prose",
+  "reviewedAt": "2026-12-12",
+  "rulesHash": "48bdeef47b22",
+  "validation": {
+    "ok": true,
+    "unmatched": [],
+    "unresolved": []
+  },
+  "verdict": "override",
+  "wikiFix": "Name the reward items in the reward list and label the Chef Dooga location as /loc."
+}
