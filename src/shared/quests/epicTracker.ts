@@ -31,6 +31,7 @@ export interface EpicRow {
   action: string
   zone: string
   loc: string
+  locationSource?: 'quest step' | 'NPC catalog'
   note: string
   warn: string
   commands: string[]
@@ -57,6 +58,7 @@ export interface Epic {
   ready: EpicRow[]
   finished: boolean
   note: string
+  source?: { pageRev?: number; reviewRev?: number; stepsFrom?: string }
 }
 
 // December 9–15 Legends hotfixes and wiki revisions 208964, 209319 and 207185.
@@ -207,7 +209,9 @@ function rowPlace(n: QuestGraphNode, { step, parent }: RowSteps, data: EpicData)
   const npcZone = info?.zones?.[0]
   const place = step?.zone ?? n.zone ?? npcZone ?? (n.quest ? data.byPage.get(n.quest)?.startZone : undefined)
   const zone = zoneDisplay(place ?? fallbackZone(n, parent)) ?? ''
-  return { zone, loc: rowLocation(zone, step, info) }
+  const loc = rowLocation(zone, step, info)
+  const locationSource = loc ? (step?.loc ? 'quest step' : 'NPC catalog') : undefined
+  return { zone, loc, locationSource } as const
 }
 
 function rowLocation(zone: string, step: QuestStep | undefined, info: QuestNpcIndex[string] | undefined): string {
@@ -245,7 +249,7 @@ function optionalRow(n: QuestGraphNode, { step, parent }: RowSteps): boolean {
 
 function describe(n: QuestGraphNode, steps: RowSteps, graph: QuestGraph, { data, evidence }: EpicContext): EpicRow {
   const { step } = steps
-  const { zone, loc } = rowPlace(n, steps, data)
+  const { zone, loc, locationSource } = rowPlace(n, steps, data)
   const action = actionText(n, step)
   const isRoot = graph.roots.includes(n.key)
   const drops = dropsFor(n, data, zone)
@@ -255,7 +259,7 @@ function describe(n: QuestGraphNode, steps: RowSteps, graph: QuestGraph, { data,
     supplies.push({ name, label: name, have: evidence.held[questCountKey(name)] ?? 0, need: 2 })
   }
   return {
-    node: n, done: closed(n), action, zone: zone || (drops.find(d => d.zone)?.zone ?? ''), loc,
+    node: n, done: closed(n), action, zone: zone || (drops.find(d => d.zone)?.zone ?? ''), loc, locationSource,
     note: rowNotes(n, action, step), warn: words([n.warn, step?.warn, ...(n.pageWarns ?? [])]),
     commands: questNodeSays(n), supplies, drops,
     optional: optionalRow(n, steps),
@@ -320,7 +324,8 @@ function summarize(entry: typeof EPICS[number], ctx: EpicContext) {
     (r.node.kind !== 'hand' && r.node.kind !== 'combine' || r.supplies.every(i => i.have >= i.need)))
   const next = pending[0]
   const epic: Epic = { code, name, reward, page, sections, next, finished, ready,
-    done: required.length - pending.length, total: required.length, note: tips[code] ?? '' }
+    done: required.length - pending.length, total: required.length, note: tips[code] ?? '',
+    source: { pageRev: data.details[page].pageRev, reviewRev: data.details[page].reviewRev, stepsFrom: data.details[page].stepsFrom } }
   const read = graphEvidenceRead(graph, evidence, questCountKey)
   // Supplementary inputs (including the two alternate Warrior forms) also invalidate a cached view.
   const extra = new Set(rows.flatMap(r => r.supplies.map(s => questCountKey(s.name))))
