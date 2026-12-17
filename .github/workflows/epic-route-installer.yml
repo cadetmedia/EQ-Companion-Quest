@@ -9,7 +9,41 @@ concurrency:
   group: epic-route-test-installer
   cancel-in-progress: true
 jobs:
+  full-quality:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx --test tests/combinedEpicRoute.test.mts tests/epicTracker.test.mts tests/zoneTravel.test.mts tests/travelRoute.test.mts
+      - run: npm run typecheck
+  full-lint:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: node_modules/.cache/eslint
+          key: epic-lint-${{ runner.os }}-${{ hashFiles('package-lock.json', 'eslint.config.*', 'tsconfig*.json') }}-${{ github.sha }}
+          restore-keys: |
+            epic-lint-${{ runner.os }}-${{ hashFiles('package-lock.json', 'eslint.config.*', 'tsconfig*.json') }}-
+      - run: npm run lint -- --cache-strategy content
   installer:
+    needs: [full-quality, full-lint]
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
@@ -39,7 +73,7 @@ jobs:
         run: ./scripts/quest/check-installer.ps1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: epic-route-test-installer
+          name: epic-route-test-installer-${{ github.sha }}
           path: quest-artifacts/*
           if-no-files-found: error
           retention-days: 14
