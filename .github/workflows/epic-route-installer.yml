@@ -1,5 +1,5 @@
 name: Epic route test installer
-# Verification checkpoint: scoped semver security remediation, 2026-12-17
+# Verification checkpoint: verified tar 8.0.2 integration, 2026-12-17
 on:
   push:
     branches: ['feature/combined-epic-route']
