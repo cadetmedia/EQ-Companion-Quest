@@ -1,3 +1,5 @@
+import { epicNpcGuide } from '../src/shared/quests/epicNpcGuide'
+import { epicDataIssues, epicSourceSummary } from '../src/shared/quests/epicVerification'
 import { epicZoneObjectives } from '../src/shared/quests/epicZoneObjectives'
 import { epicSharedItems } from '../src/shared/quests/epicSharedItems'
 import { epicPrerequisites, epicPrerequisiteIndex } from '../src/shared/quests/epicPrerequisites'
@@ -242,4 +244,43 @@ test('shared item ledger excludes completed, optional and producer rows', () => 
   const variants = [pending, { ...pending, node: { ...pending.node, key: 'done' }, done: true }, { ...pending, node: { ...pending.node, key: 'optional' }, optional: true }, { ...pending, node: { ...pending.node, key: 'producer', kind: 'item' as const } }]
   const ledger = epicSharedItems([{ ...monk, finished: false, sections: [{ title: 'Test', rows: variants, total: 4, done: 1 }] }])
   assert.equal(ledger[0].required, 1)
+})
+
+test('NPC guidance preserves exact dialogue and does not invent coordinates', () => {
+  const row = rows(withItems('MNK')).find(r => r.commands.length > 0)
+  assert.ok(row)
+  const guide = epicNpcGuide(row)
+  assert.deepEqual(guide.commands.map(c => c.command), row.commands.map(c => '/say ' + c))
+  const missing = epicNpcGuide({ ...row, loc: '', locationSource: undefined })
+  assert.equal(missing.location, '')
+  assert.match(missing.locationTip, /not listed/)
+})
+
+test('NPC coordinates retain provenance across real epic rows', () => {
+  const all = read(data, initial, empty)
+  const located = all.flatMap(rows).filter(r => r.loc)
+  assert.ok(located.length > 0)
+  assert.ok(located.every(r => r.locationSource === 'quest step' || r.locationSource === 'NPC catalog'))
+  for (const e of all) assert.equal(e.source?.pageRev, data.details[e.page].pageRev)
+})
+
+test('data review flags gaps and single-source drops without changing progress', () => {
+  const monk = withItems('MNK')
+  const row = rows(monk)[0]
+  const uncertain = { ...row, done: false, optional: false, zone: '', loc: '', drops: [{ mob: 'Test NPC', zone: '', item: 'Test item', uncertain: true }] }
+  const epic = { ...monk, sections: [{ title: 'Test', rows: [uncertain], total: 1, done: 0 }] }
+  const result = epicDataIssues([epic])
+  assert.equal(result.length, 1)
+  assert.ok(result[0].issues.includes('Zone not listed'))
+  assert.ok(result[0].issues.includes('Single-source drop report'))
+  assert.equal(uncertain.done, false)
+  const completed = { ...epic, sections: [{ ...epic.sections[0], rows: [{ ...uncertain, done: true }] }] }
+  assert.deepEqual(epicDataIssues([completed]), [])
+  assert.equal(epicDataIssues([completed], true).length, 1)
+})
+
+test('source summary distinguishes recorded revisions from missing metadata', () => {
+  const epic = withItems('MNK')
+  assert.match(epicSourceSummary({ ...epic, source: { pageRev: 123, reviewRev: 122 } }), /123.*122/)
+  assert.match(epicSourceSummary({ ...epic, source: undefined }), /not recorded/)
 })
