@@ -146,7 +146,7 @@ test('epic targets exclude held drops and finished routes while chapter position
 test('combined route uses live epic graphs for three classes and accounts for every unfinished required row', () => {
   const all = read(data, initial, empty)
   const selected = ['PAL', 'MNK', 'ENC']
-  const plan = combinedEpicRoute(all, selected, new Map(), [], 'Skyfire Mountains', { classes: ['PAL','MNK','ENC'], level: 50 })
+  const plan = combinedEpicRoute(all, selected, { graph: new Map(), ports: [], origin: 'Skyfire Mountains', reach: { classes: ['PAL','MNK','ENC'], level: 50 } })
   const outstanding = all.filter(e => selected.includes(e.code) && !e.finished).flatMap(e =>
     rows(e).filter(r => !r.done && !r.optional).map(r => e.code + ':' + r.node.key))
   const objectives = [...plan.stops.flatMap(s => s.objectives), ...plan.blocked, ...plan.unplaced]
@@ -155,8 +155,8 @@ test('combined route uses live epic graphs for three classes and accounts for ev
 
 test('combined route recognizes the real Monk Skyfire farming step and completed epic', () => {
   const monk = withItems('MNK', 'Robe of the Whistling Fists')
-  const p = combinedEpicRoute([monk], ['MNK'], new Map(), [], 'Skyfire Mountains', { classes: ['PAL','MNK','ENC'], level: 50 })
+  const p = combinedEpicRoute([monk], ['MNK'], { graph: new Map(), ports: [], origin: 'Skyfire Mountains', reach: { classes: ['PAL','MNK','ENC'], level: 50 } })
   assert.ok(p.stops.some(s => s.objectives.some(o => o.row === monk.next)), 'Immortals should be a reachable current objective')
   const finished = withItems('MNK', 'Celestial Fists +10')
-  assert.deepEqual(combinedEpicRoute([finished], ['MNK'], new Map(), [], 'Skyfire Mountains', { classes: ['PAL','MNK','ENC'], level: 50 }), { stops: [], blocked: [], unplaced: [] })
+  assert.deepEqual(combinedEpicRoute([finished], ['MNK'], { graph: new Map(), ports: [], origin: 'Skyfire Mountains', reach: { classes: ['PAL','MNK','ENC'], level: 50 } }), { stops: [], blocked: [], unplaced: [] })
 })
