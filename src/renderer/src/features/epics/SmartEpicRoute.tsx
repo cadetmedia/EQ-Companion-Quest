@@ -1,3 +1,4 @@
+import { EpicNpcGuide } from './EpicNpcGuide'
 import { EpicPrerequisiteDetails } from './EpicPrerequisiteDetails'
 import { useEffect, useMemo, useState, type JSX } from 'react'
 import type { BoardProps } from './EpicBoard'
@@ -59,6 +60,7 @@ function RouteStop({ stop, index, board, select }: { stop: EpicStop; index: numb
           {row.warn && <div className="ep-warning">{row.warn}</div>}
           {row.note && <div className="ep-note">{row.note}</div>}
           <EpicPrerequisiteDetails row={row} board={board} />
+          <EpicNpcGuide row={row} board={board} />
         </div>)}
       </section>
 }
