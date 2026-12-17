@@ -1,3 +1,4 @@
+import { EpicPrerequisiteDetails } from './EpicPrerequisiteDetails'
 import { useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react'
 import { useHistoryState } from '../../lib/useViewHistory'
 import type { Epic, EpicRow } from '../../../../shared/quests/epicTracker'
@@ -65,6 +66,7 @@ function Action({ row: r, p, expanded = false }: { row: EpicRow; p: BoardProps; 
     <strong>{r.action}</strong>
     <Place row={r} p={p} />
     <Supplies row={r} p={p} />
+    <EpicPrerequisiteDetails row={r} board={p} />
     {r.node.fetch && !r.done && <div className="ep-warning">Retrieve stored items before the exchange.</div>}
     {r.warn && <div className="ep-warning">{r.warn}</div>}
     {r.commands.length > 0 && <div className="ep-commands">{r.commands.map((c,i) => <code key={i}>/say {c}</code>)}</div>}
