@@ -1,5 +1,5 @@
 // Read-only prerequisite analysis. The graph owns completion; never persist inferred ticks here.
-import type { EpicRow } from './epicTracker'
+import type { Epic, EpicRow } from './epicTracker'
 import type { QuestGraphNode } from './questGraphTypes'
 import { questRequiredKids } from './questState'
 import { questNodeLog } from './questNodeLog'
@@ -52,7 +52,7 @@ function extraRequirements(row: EpicRow): EpicRequirement[] {
   const out: EpicRequirement[] = []
   if (n.kind === 'hand' || n.kind === 'combine') {
     for (const [i, s] of row.supplies.entries()) {
-      out.push({ key: 'supply:' + i, label: s.label, state: s.have >= s.need ? 'met' : 'missing', detail: `${s.have} / ${s.need} owned` })
+      out.push({ key: 'supply:' + String(i), label: s.label, state: s.have >= s.need ? 'met' : 'missing', detail: `${s.have} / ${s.need} owned` })
     }
   }
   if (n.fetch) out.push({ key: 'storage', label: questFetchWords(n.fetch), state: 'retrieve', detail: 'Owned does not mean carried.' })
@@ -71,4 +71,11 @@ export function epicPrerequisites(row: EpicRow, byKey: ReadonlyMap<string, Quest
 
 export function epicPrerequisiteIndex(rows: readonly EpicRow[]): ReadonlyMap<string, QuestGraphNode> {
   return new Map(rows.map(r => [r.node.key, r.node]))
+}
+
+/** Find the owning route in the shared view layer, never merge across classes. */
+export function epicPrerequisitesForRow(row: EpicRow, epics: readonly Epic[], tick?: boolean): EpicPrerequisites {
+  const epic = epics.find(e => e.sections.some(s => s.rows.includes(row)))
+  const rows = epic?.sections.flatMap(s => s.rows) ?? []
+  return epicPrerequisites(row, epicPrerequisiteIndex(rows), tick)
 }
