@@ -1,5 +1,5 @@
 name: Epic route test installer
-# Verification checkpoint: Batch B (features 1–6), 2026-12-17
+# Verification checkpoint: Batch B lint correction and dependency audit, 2026-12-17
 on:
   push:
     branches: ['feature/combined-epic-route']
@@ -24,6 +24,39 @@ jobs:
       - run: npm ci
       - run: node --import tsx --test tests/combinedEpicRoute.test.mts tests/epicTracker.test.mts tests/zoneTravel.test.mts tests/travelRoute.test.mts
       - run: npm run typecheck
+  dependency-audit:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - name: Inspect all npm dependencies and production-only dependencies
+        shell: pwsh
+        run: |
+          foreach ($scope in @('all', 'production')) {
+            $argsList = @('audit', '--json')
+            if ($scope -eq 'production') { $argsList += '--omit=dev' }
+            $raw = npm @argsList
+            $exit = $LASTEXITCODE
+            $raw | Set-Content -Encoding utf8 "audit-$scope.json"
+            $report = Get-Content "audit-$scope.json" -Raw | ConvertFrom-Json
+            if ($report.error -or -not $report.metadata.vulnerabilities) { throw "Audit unavailable for $scope" }
+            Write-Host "Audit scope: $scope; npm exit code: $exit"
+            $report.metadata.vulnerabilities | ConvertTo-Json -Compress | Write-Host
+            $report.vulnerabilities | ConvertTo-Json -Depth 20 | Write-Host
+          }
+          exit 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dependency-audit-${{ github.sha }}
+          path: audit-*.json
+          if-no-files-found: error
+          retention-days: 14
   full-lint:
     runs-on: windows-latest
     timeout-minutes: 30
@@ -44,7 +77,7 @@ jobs:
             epic-lint-${{ runner.os }}-${{ hashFiles('package-lock.json', 'eslint.config.*', 'tsconfig*.json') }}-
       - run: npm run lint -- --cache-strategy content
   installer:
-    needs: [full-quality, full-lint]
+    needs: [full-quality, full-lint, dependency-audit]
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
