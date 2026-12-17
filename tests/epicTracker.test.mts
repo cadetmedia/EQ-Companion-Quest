@@ -1,3 +1,4 @@
+import { epicPrerequisites, epicPrerequisiteIndex } from '../src/shared/quests/epicPrerequisites'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -159,4 +160,37 @@ test('combined route recognizes the real Monk Skyfire farming step and completed
   assert.ok(p.stops.some(s => s.objectives.some(o => o.row === monk.next)), 'Immortals should be a reachable current objective')
   const finished = withItems('MNK', 'Celestial Fists +10')
   assert.deepEqual(combinedEpicRoute([finished], ['MNK'], { graph: new Map(), ports: [], origin: 'Skyfire Mountains', reach: { classes: ['PAL','MNK','ENC'], level: 50 } }), { stops: [], blocked: [], unplaced: [] })
+})
+
+test('prerequisite explanation recognizes held intermediate reward and manual override', () => {
+  const monk = withItems('MNK', 'Robe of the Whistling Fists')
+  const all = rows(monk)
+  const index = epicPrerequisiteIndex(all)
+  const held = all.find(r => r.done && r.node.why === 'held')
+  assert.ok(held)
+  assert.match(epicPrerequisites(held, index).evidence, /Held/)
+  assert.match(epicPrerequisites(held, index, false).evidence, /not done/)
+  assert.equal(epicPrerequisites(held, index).blocked, false)
+})
+
+test('prerequisite explanation reports missing quantities and stored inputs', () => {
+  const monk = withItems('MNK')
+  const hand = rows(monk).find(r => r.node.kind === 'hand' && r.supplies.length > 0)
+  assert.ok(hand)
+  const row = { ...hand, done: false, node: { ...hand.node, fetch: 'bank' as const }, supplies: [{ name: 'A Metal Pipe', label: 'A Metal Pipe', have: 1, need: 2 }] }
+  const result = epicPrerequisites(row, epicPrerequisiteIndex(rows(monk)))
+  assert.ok(result.blocked)
+  assert.ok(result.requirements.some(r => r.state === 'missing' && r.detail === '1 / 2 owned'))
+  assert.ok(result.requirements.some(r => r.state === 'retrieve' && /bank/.test(r.label)))
+})
+
+test('prerequisite explanation distinguishes incomplete spawn from unknown graph edge', () => {
+  const monk = withItems('MNK')
+  const base = rows(monk)[0]
+  const trigger = { ...base, done: false, node: { ...base.node, key: 'trigger', state: 'todo' as const } }
+  const target = { ...base, done: false, node: { ...base.node, key: 'target', kids: [], spawnedBy: ['trigger', 'unknown'] } }
+  const result = epicPrerequisites(target, epicPrerequisiteIndex([target, trigger]))
+  assert.ok(result.blocked)
+  assert.ok(result.requirements.some(r => r.key === 'trigger' && r.state === 'missing'))
+  assert.ok(result.requirements.some(r => r.key === 'unknown' && r.state === 'unknown'))
 })
