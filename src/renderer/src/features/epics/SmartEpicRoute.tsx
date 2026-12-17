@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type JSX } from 'react'
 import type { BoardProps } from './EpicBoard'
 import type { Epic } from '../../../../shared/quests/epicTracker'
-import { combinedEpicRoute } from '../../../../shared/quests/combinedEpicRoute'
+import { combinedEpicRoute, type EpicItinerary, type EpicStop } from '../../../../shared/quests/combinedEpicRoute'
 import { resolveZone, type ZonePort } from '../../../../shared/zoneTravel'
 import { seamWord } from '../../../../shared/travelRoute'
 import { useZoneGraph } from '../maps/useZoneTravel'
@@ -12,14 +12,14 @@ const emptyGraph = new Map()
 
 export function SmartEpicRoute({ board, select }: { board: BoardProps; select: (epic: Epic) => void }): JSX.Element {
   const [choice, setChoice] = useState<string[] | null>(null)
-  const selected = choice ?? [...board.mine]
+  const selected = choice ?? board.mine
   const [origin, setOrigin] = useState('')
   const [allowGroup, setAllowGroup] = useState(false)
   const [ports, setPorts] = useState<ZonePort[] | null>(null)
   const graph = useZoneGraph()
   const reach = useRouteReach()
   useEffect(() => watchZonePorts(setPorts), [])
-  const plan = useMemo(() => combinedEpicRoute(board.epics, selected, graph ?? emptyGraph, ports ?? [], origin, reach, allowGroup),
+  const plan = useMemo(() => combinedEpicRoute(board.epics, selected, { graph: graph ?? emptyGraph, ports: ports ?? [], origin, reach, allowGroup }),
     [board.epics, selected, graph, ports, origin, reach, allowGroup])
   const validOrigin = resolveZone(origin)
   return <section className="ep-section" data-testid="epic-smart-route">
@@ -42,8 +42,13 @@ export function SmartEpicRoute({ board, select }: { board: BoardProps; select: (
     {!graph && <p>Zone connections unavailable or loading. Unverified walking routes will not be suggested.</p>}
     {ports === null && <p role="status">Reading available ports…</p>}
     {board.loading || !board.served ? <p role="status">Waiting for character progress…</p> : !selected.length ? <p>Select at least one class.</p> : !validOrigin ? <p>Enter your starting zone to calculate the route.</p> : <>
-      <p>{plan.stops.length} reachable stops · {plan.unplaced.length} objectives without a verified route · {plan.blocked.length} not ready</p>
-      {plan.stops.map((stop, index) => <section className="ep-section" key={stop.zone}>
+      <RouteResults plan={plan} board={board} select={select} />
+    </>}
+  </section>
+}
+
+function RouteStop({ stop, index, board, select }: { stop: EpicStop; index: number; board: BoardProps; select: (epic: Epic) => void }): JSX.Element {
+  return <section className="ep-section">
         <h4>{index + 1}. <button onClick={() => board.zone(resolveZone(stop.zone)?.name ?? stop.zone)}>{resolveZone(stop.zone)?.name ?? stop.zone}</button></h4>
         <div className="ep-note">{stop.leg.port ? 'Port to ' + stop.leg.port.zoneName + ' (' + stop.leg.port.spell + ')' : stop.leg.path.length ? 'Travel' : 'Already here'}
           {stop.leg.path.map((step, i) => <span key={i}> → {seamWord(step.kind)} <button onClick={() => board.zone(step.name)}>{step.name}</button></span>)}</div>
@@ -53,7 +58,13 @@ export function SmartEpicRoute({ board, select }: { board: BoardProps; select: (
           {row.warn && <div className="ep-warning">{row.warn}</div>}
           {row.note && <div className="ep-note">{row.note}</div>}
         </div>)}
-      </section>)}
+      </section>
+}
+
+function RouteResults({ plan, board, select }: { plan: EpicItinerary; board: BoardProps; select: (epic: Epic) => void }): JSX.Element {
+  return <>
+      <p>{plan.stops.length} reachable stops · {plan.unplaced.length} objectives without a verified route · {plan.blocked.length} not ready</p>
+      {plan.stops.map((stop, index) => <RouteStop key={stop.zone} stop={stop} index={index} board={board} select={select} />)}
       {plan.unplaced.length > 0 && <details><summary>Objectives without a verified route ({plan.unplaced.length})</summary>
         {plan.unplaced.map(({epic,row}) => <p key={epic.code + row.node.key}><button onClick={() => select(epic)}>{epic.name}</button> · {row.action} · {row.zone || 'Unknown zone'}</p>)}
       </details>}
@@ -61,6 +72,5 @@ export function SmartEpicRoute({ board, select }: { board: BoardProps; select: (
         {plan.blocked.map(({epic,row}) => <p key={epic.code + row.node.key}><button onClick={() => select(epic)}>{epic.name}</button> · {row.action}</p>)}
       </details>}
       {!plan.stops.length && !plan.unplaced.length && !plan.blocked.length && <p>No remaining required objectives for these epics.</p>}
-    </>}
-  </section>
+  </>
 }
