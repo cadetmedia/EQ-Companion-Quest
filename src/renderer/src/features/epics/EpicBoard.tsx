@@ -6,6 +6,7 @@ import { questDoneBox } from '../../../../shared/quests/questNodeLog'
 import { ticksFull } from '../../../../shared/quests/questProgressStore'
 import type { QuestProgressState } from '../../../../shared/quests/types'
 import './epics.css'
+import { SmartEpicRoute } from './SmartEpicRoute'
 
 export interface BoardProps {
   epics: Epic[]
@@ -193,11 +194,13 @@ export function EpicBoard(p: BoardProps): JSX.Element {
   const [filter, setFilter] = useHistoryState<Selection>('epics', 'filter', 'All')
   const [search, setSearch] = useHistoryState('epics', 'query', '')
   const [targets, setTargets] = useHistoryState('epics', 'targets', false)
+  const [smart, setSmart] = useState(false)
   const [active, setActive] = useHistoryState('epics', 'class', '')
   const selected = p.epics.find(e => e.code === active)
   const { list, completed } = epicList(p.epics, { filter, search, mine: p.mine, pins: p.progress.pins })
   const top = useRef<HTMLDivElement>(null)
   const select = (e?: Epic) => {
+    setSmart(false)
     setActive(e?.code ?? '')
     top.current?.scrollIntoView({ block: 'start' })
   }
@@ -208,9 +211,10 @@ export function EpicBoard(p: BoardProps): JSX.Element {
       <div className="ep-line ep-controls">
         <input type="search" aria-label="Search epics" placeholder="Class or reward" value={search} onChange={e => setSearch(e.target.value)} />
         {(['All','My classes','Starred','In progress','Ready'] as const).map(f => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}
-        <button aria-pressed={targets} onClick={() => setTargets(!targets)}>{targets ? 'Show epics' : 'Targets by zone'}</button>
+        <button aria-pressed={smart} onClick={() => setSmart(!smart)}>Smart Route</button>
+        <button aria-pressed={!smart && targets} onClick={() => { setSmart(false); setTargets(!targets) }}>{targets ? 'Show epics' : 'Targets by zone'}</button>
       </div>
-      {!list.length ? <p>No epics match. Try All or clear your search.</p> : targets ? <Targets p={p} list={list} select={select} /> :
+      {smart ? <SmartEpicRoute board={p} select={select} /> : !list.length ? <p>No epics match. Try All or clear your search.</p> : targets ? <Targets p={p} list={list} select={select} /> :
         list.map(e => <div className="ep-index" key={e.code} data-testid={'epic-' + e.code}>
           <Star p={p} e={e} />
           <button className="ep-entry" onClick={() => select(e)}>
