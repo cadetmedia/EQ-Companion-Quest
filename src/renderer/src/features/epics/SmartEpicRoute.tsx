@@ -1,3 +1,4 @@
+import { EpicPrerequisiteDetails } from './EpicPrerequisiteDetails'
 import { useEffect, useMemo, useState, type JSX } from 'react'
 import type { BoardProps } from './EpicBoard'
 import type { Epic } from '../../../../shared/quests/epicTracker'
@@ -57,6 +58,7 @@ function RouteStop({ stop, index, board, select }: { stop: EpicStop; index: numb
           {row.loc && <span> · /loc {row.loc}</span>}
           {row.warn && <div className="ep-warning">{row.warn}</div>}
           {row.note && <div className="ep-note">{row.note}</div>}
+          <EpicPrerequisiteDetails row={row} board={board} />
         </div>)}
       </section>
 }
@@ -69,7 +71,7 @@ function RouteResults({ plan, board, select }: { plan: EpicItinerary; board: Boa
         {plan.unplaced.map(({epic,row}) => <p key={epic.code + row.node.key}><button onClick={() => select(epic)}>{epic.name}</button> · {row.action} · {row.zone || 'Unknown zone'}</p>)}
       </details>}
       {plan.blocked.length > 0 && <details><summary>Not ready ({plan.blocked.length})</summary>
-        {plan.blocked.map(({epic,row}) => <p key={epic.code + row.node.key}><button onClick={() => select(epic)}>{epic.name}</button> · {row.action}</p>)}
+        {plan.blocked.map(({epic,row}) => <div key={epic.code + row.node.key}><button onClick={() => select(epic)}>{epic.name}</button> · {row.action}<EpicPrerequisiteDetails row={row} board={board} /></div>)}
       </details>}
       {!plan.stops.length && !plan.unplaced.length && !plan.blocked.length && <p>No remaining required objectives for these epics.</p>}
   </>
