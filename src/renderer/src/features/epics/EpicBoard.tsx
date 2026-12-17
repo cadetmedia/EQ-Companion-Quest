@@ -8,6 +8,7 @@ import { ticksFull } from '../../../../shared/quests/questProgressStore'
 import type { QuestProgressState } from '../../../../shared/quests/types'
 import './epics.css'
 import { SmartEpicRoute } from './SmartEpicRoute'
+import { EpicZoneObjectives } from './EpicZoneObjectives'
 
 export interface BoardProps {
   epics: Epic[]
@@ -197,12 +198,14 @@ export function EpicBoard(p: BoardProps): JSX.Element {
   const [search, setSearch] = useHistoryState('epics', 'query', '')
   const [targets, setTargets] = useHistoryState('epics', 'targets', false)
   const [smart, setSmart] = useState(false)
+  const [zones, setZones] = useState(false)
   const [active, setActive] = useHistoryState('epics', 'class', '')
   const selected = p.epics.find(e => e.code === active)
   const { list, completed } = epicList(p.epics, { filter, search, mine: p.mine, pins: p.progress.pins })
   const top = useRef<HTMLDivElement>(null)
   const select = (e?: Epic) => {
     setSmart(false)
+    setZones(false)
     setActive(e?.code ?? '')
     top.current?.scrollIntoView({ block: 'start' })
   }
@@ -213,10 +216,11 @@ export function EpicBoard(p: BoardProps): JSX.Element {
       <div className="ep-line ep-controls">
         <input type="search" aria-label="Search epics" placeholder="Class or reward" value={search} onChange={e => setSearch(e.target.value)} />
         {(['All','My classes','Starred','In progress','Ready'] as const).map(f => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}
-        <button aria-pressed={smart} onClick={() => setSmart(!smart)}>Smart Route</button>
-        <button aria-pressed={!smart && targets} onClick={() => { setSmart(false); setTargets(!targets) }}>{targets ? 'Show epics' : 'Targets by zone'}</button>
+        <button aria-pressed={smart} onClick={() => { setZones(false); setSmart(!smart) }}>Smart Route</button>
+        <button aria-pressed={zones} onClick={() => { setSmart(false); setTargets(false); setZones(!zones) }}>Objectives by zone</button>
+        <button aria-pressed={!smart && !zones && targets} onClick={() => { setSmart(false); setZones(false); setTargets(!targets) }}>{targets ? 'Show epics' : 'Targets by zone'}</button>
       </div>
-      {smart ? <SmartEpicRoute board={p} select={select} /> : !list.length ? <p>No epics match. Try All or clear your search.</p> : targets ? <Targets p={p} list={list} select={select} /> :
+      {smart ? <SmartEpicRoute board={p} select={select} /> : zones ? <EpicZoneObjectives board={p} list={list} select={select} /> : !list.length ? <p>No epics match. Try All or clear your search.</p> : targets ? <Targets p={p} list={list} select={select} /> :
         list.map(e => <div className="ep-index" key={e.code} data-testid={'epic-' + e.code}>
           <Star p={p} e={e} />
           <button className="ep-entry" onClick={() => select(e)}>
