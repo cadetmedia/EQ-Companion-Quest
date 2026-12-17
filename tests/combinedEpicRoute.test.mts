@@ -36,7 +36,7 @@ test('combines selected classes at one stop and prioritizes the starting zone', 
   const b = epic('MNK', [row('mnk', 'ecommons')])
   const c = epic('ENC', [row('enc', 'West Freeport')])
   const d = epic('WIZ', [row('other', 'West Freeport')])
-  const p = combinedEpicRoute([a,b,c,d], ['PAL','MNK','ENC'], chain, [], 'Befallen', reach)
+  const p = combinedEpicRoute([a,b,c,d], ['PAL','MNK','ENC'], { graph: chain, ports: [], origin: 'Befallen', reach: reach })
   assert.deepEqual(p.stops.map(s => s.zone), ['befallen','ecommons','freportw'])
   assert.deepEqual(keys(p), ['local','pal','mnk','enc'])
   assert.equal(p.stops[0].leg.cost, 0)
@@ -50,20 +50,20 @@ test('completed and optional steps are excluded; unmet dependencies and spawn tr
   const hand = row('hand', 'East Commonlands', { kind: 'hand', kids: ['farm'], kidCounts: [1] })
   const spawn = row('spawn', 'East Commonlands', { kind: 'kill', spawnedBy: ['farm'] })
   const e = epic('MNK', [done,opt,farm,hand,spawn])
-  const p = combinedEpicRoute([e], ['MNK'], chain, [], 'Befallen', reach)
+  const p = combinedEpicRoute([e], ['MNK'], { graph: chain, ports: [], origin: 'Befallen', reach: reach })
   assert.deepEqual(keys(p), ['farm'])
   assert.deepEqual(p.blocked.map(o => o.row.node.key), ['hand','spawn'])
   const advanced = { ...farm, done: true }
   const nextHand = { ...hand, node: { ...hand.node, state: 'ready' as const } }
   const after = epic('MNK', [done,opt,advanced,nextHand,spawn], [nextHand])
-  assert.deepEqual(keys(combinedEpicRoute([after], ['MNK'], chain, [], 'Befallen', reach)), ['hand','spawn'])
+  assert.deepEqual(keys(combinedEpicRoute([after], ['MNK'], { graph: chain, ports: [], origin: 'Befallen', reach: reach })), ['hand','spawn'])
 })
 
 test('existing graph readiness allows a ready hand-in despite an optional alternative', () => {
   const optional = { ...row('alternative', 'Befallen'), optional: true }
   const hand = row('exchange', 'West Commonlands', { kind: 'hand', kids: ['alternative'], kidCounts: [0], state: 'ready' })
   const e = epic('PAL', [optional,hand], [hand])
-  assert.deepEqual(keys(combinedEpicRoute([e], ['PAL'], chain, [], 'Befallen', reach)), ['exchange'])
+  assert.deepEqual(keys(combinedEpicRoute([e], ['PAL'], { graph: chain, ports: [], origin: 'Befallen', reach: reach })), ['exchange'])
 })
 
 test('one-way portals cannot be reversed', () => {
@@ -74,16 +74,16 @@ test('one-way portals cannot be reversed', () => {
 
 test('unreachable or unknown zones remain unplaced, not fabricated', () => {
   const e = epic('ENC', [row('known', 'Befallen'), row('remote', 'West Freeport'), row('unknown', 'not a zone')])
-  const p = combinedEpicRoute([e], ['ENC'], new Map(), [], 'Befallen', reach)
+  const p = combinedEpicRoute([e], ['ENC'], { graph: new Map(), ports: [], origin: 'Befallen', reach: reach })
   assert.deepEqual(keys(p), ['known'])
   assert.deepEqual(p.unplaced.map(o => o.row.node.key).sort(), ['remote','unknown'])
-  const invalid = combinedEpicRoute([e], ['ENC'], chain, [wizard], 'not a zone', { classes: ['WIZ'], level: 50 })
+  const invalid = combinedEpicRoute([e], ['ENC'], { graph: chain, ports: [wizard], origin: 'not a zone', reach: { classes: ['WIZ'], level: 50 } })
   assert.equal(invalid.stops.length, 0)
 })
 
 test('ports honor class, caster level and group-port opt-in', () => {
   const e = epic('ENC', [row('remote', 'West Freeport')])
-  const run = (who: RouteReach, allowGroup = false) => combinedEpicRoute([e], ['ENC'], new Map(), [wizard], 'Befallen', who, allowGroup)
+  const run = (who: RouteReach, allowGroup = false) => combinedEpicRoute([e], ['ENC'], { graph: new Map(), ports: [wizard], origin: 'Befallen', reach: who, allowGroup: allowGroup })
   assert.equal(run(reach).stops.length, 0)
   assert.equal(run({ classes: ['WIZ'], level: 20 }).stops.length, 0)
   assert.equal(run({ classes: ['WIZ'], level: 50 }).stops[0].leg.port?.spell, wizard.spell)
@@ -93,7 +93,7 @@ test('ports honor class, caster level and group-port opt-in', () => {
 test('item ports require ownership, class and level, and do not assume repeated consumables', () => {
   const e = epic('MNK', [row('remote', 'West Freeport')])
   const item: ZonePort = { ...wizard, via: 'item', item: 'Test clicky', classes: ['RNG'], reqLevel: 45, group: false }
-  const run = (who: RouteReach, p = item) => combinedEpicRoute([e], ['MNK'], new Map(), [p], 'Befallen', who)
+  const run = (who: RouteReach, p = item) => combinedEpicRoute([e], ['MNK'], { graph: new Map(), ports: [p], origin: 'Befallen', reach: who })
   assert.equal(run({ ...reach, owned: () => true }).stops.length, 0)
   assert.equal(run({ classes: ['RNG'], level: 40, owned: () => true }).stops.length, 0)
   assert.equal(run({ classes: ['RNG'], level: 50, owned: () => false }).stops.length, 0)
@@ -103,6 +103,6 @@ test('item ports require ownership, class and level, and do not assume repeated 
 
 test('finished epics and empty class selections contribute no route', () => {
   const e = epic('PAL', [{ ...row('done', 'Befallen'), done: true }])
-  assert.deepEqual(combinedEpicRoute([e], ['PAL'], chain, [], 'Befallen', reach), { stops: [], unplaced: [], blocked: [] })
-  assert.deepEqual(combinedEpicRoute([epic('MNK',[row('x','Befallen')])], [], chain, [], 'Befallen', reach), { stops: [], unplaced: [], blocked: [] })
+  assert.deepEqual(combinedEpicRoute([e], ['PAL'], { graph: chain, ports: [], origin: 'Befallen', reach: reach }), { stops: [], unplaced: [], blocked: [] })
+  assert.deepEqual(combinedEpicRoute([epic('MNK',[row('x','Befallen')])], [], { graph: chain, ports: [], origin: 'Befallen', reach: reach }), { stops: [], unplaced: [], blocked: [] })
 })
