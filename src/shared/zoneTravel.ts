@@ -505,3 +505,9 @@ export function landings(routes: readonly PortRoute[]): Landing[] {
   }
   return out
 }
+
+/** Shortest witnessed route from origin to destination, respecting one-way exits and era. */
+export function zonePath(graph: ZoneGraph, origin: ZoneShort, destination: ZoneShort, opts: SearchOptions = {}): RouteStep[] | null {
+  const { parents } = walkFrom(undirected(graph), destination, opts)
+  return parents.has(origin) ? pathBack(parents, origin) : null
+}
