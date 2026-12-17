@@ -2,8 +2,13 @@ name: Epic route feature checks
 on:
   push:
     branches: ['feature/combined-epic-route']
+    paths-ignore:
+      - '.github/workflows/epic-route-installer.yml'
 permissions:
   contents: read
+concurrency:
+  group: epic-route-check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: windows-latest
@@ -12,6 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 24
@@ -19,5 +25,20 @@ jobs:
       - run: npm ci
       - run: node --import tsx --test tests/combinedEpicRoute.test.mts tests/epicTracker.test.mts tests/zoneTravel.test.mts tests/travelRoute.test.mts
       - run: npm run typecheck
-      - run: npm run lint
-        if: success() || failure()
+      - name: Lint changed source files
+        shell: pwsh
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          $files = @(git diff --name-only --diff-filter=ACMR $env:BEFORE HEAD)
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot resolve changed files' }
+          if ($files | Where-Object { $_ -match '(^|/)(eslint[^/]*|tsconfig[^/]*|package(-lock)?\.json)$' }) {
+            npm run lint
+            exit $LASTEXITCODE
+          }
+          $source = @($files | Where-Object { $_ -match '\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$' -and (Test-Path -LiteralPath $_ -PathType Leaf) })
+          if ($source.Count -gt 0) {
+            npx --no-install eslint -- @source
+            exit $LASTEXITCODE
+          }
+          Write-Host 'No changed JavaScript or TypeScript files'
