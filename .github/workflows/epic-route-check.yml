@@ -1,0 +1,23 @@
+name: Epic route feature checks
+on:
+  push:
+    branches: ['feature/combined-epic-route']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx --test tests/combinedEpicRoute.test.mts tests/epicTracker.test.mts tests/zoneTravel.test.mts tests/travelRoute.test.mts
+      - run: npm run typecheck
+      - run: npm run lint
+        if: success() || failure()
