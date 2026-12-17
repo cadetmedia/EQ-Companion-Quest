@@ -390,9 +390,13 @@ export function questOtherWayKeys(n: Pick<QuestGraphNode, 'kids'> & Partial<Pick
  *  step hands over (yields it, or hands it over first and gets it back: Blessed Oil's key, Monk Epic's Trunt's Head);
  *  inside an optional run (the page's "(Optional)" part) every kid still counts. Another way to an item a sibling kid
  *  gives (`questOtherWayKeys`) never counts. */
-export function readyPass(n: QuestGraphNode, kids: readonly QuestGraphNode[], spawners: readonly QuestGraphNode[] = []): void {
+export function questRequiredKids(n: QuestGraphNode, kids: readonly QuestGraphNode[]): QuestGraphNode[] {
   const other = questOtherWayKeys(n, (key) => kids.find((k) => k.key === key))
-  const needed = kids.filter((k) => !other.has(k.key) && (k.optional !== true || n.optional === true || feedsHandIn(k, n)))
+  return kids.filter((k) => !other.has(k.key) && (k.optional !== true || n.optional === true || feedsHandIn(k, n)))
+}
+
+export function readyPass(n: QuestGraphNode, kids: readonly QuestGraphNode[], spawners: readonly QuestGraphNode[] = []): void {
+  const needed = questRequiredKids(n, kids)
   n.missing = needed.filter((k) => k.state === 'todo').length
   if (n.state !== 'todo' || !READY_KINDS.has(n.kind) || !kids.length) return
   if (needed.every((k) => SATISFIED.has(k.state)) && spawners.every((k) => SATISFIED.has(k.state))) {
