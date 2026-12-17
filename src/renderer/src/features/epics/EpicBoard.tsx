@@ -1,3 +1,5 @@
+import { EpicNpcGuide } from './EpicNpcGuide'
+import { EpicVerification } from './EpicVerification'
 import { EpicPrerequisiteDetails } from './EpicPrerequisiteDetails'
 import { useEffect, useMemo, useRef, useState, type JSX, type ReactNode } from 'react'
 import { useHistoryState } from '../../lib/useViewHistory'
@@ -69,6 +71,7 @@ function Action({ row: r, p, expanded = false }: { row: EpicRow; p: BoardProps; 
     <Place row={r} p={p} />
     <Supplies row={r} p={p} />
     <EpicPrerequisiteDetails row={r} board={p} />
+    <EpicNpcGuide row={r} board={p} />
     {r.node.fetch && !r.done && <div className="ep-warning">Retrieve stored items before the exchange.</div>}
     {r.warn && <div className="ep-warning">{r.warn}</div>}
     {r.commands.length > 0 && <div className="ep-commands">{r.commands.map((c,i) => <code key={i}>/say {c}</code>)}</div>}
@@ -198,7 +201,7 @@ export function EpicBoard(p: BoardProps): JSX.Element {
   const [filter, setFilter] = useHistoryState<Selection>('epics', 'filter', 'All')
   const [search, setSearch] = useHistoryState('epics', 'query', '')
   const [targets, setTargets] = useHistoryState('epics', 'targets', false)
-  const [view, setView] = useState<'epics' | 'smart' | 'zones' | 'items'>('epics')
+  const [view, setView] = useState<'epics' | 'smart' | 'zones' | 'items' | 'review'>('epics')
   const [active, setActive] = useHistoryState('epics', 'class', '')
   const selected = p.epics.find(e => e.code === active)
   const { list, completed } = epicList(p.epics, { filter, search, mine: p.mine, pins: p.progress.pins })
@@ -218,9 +221,10 @@ export function EpicBoard(p: BoardProps): JSX.Element {
         <button aria-pressed={view === 'smart'} onClick={() => setView(view === 'smart' ? 'epics' : 'smart')}>Smart Route</button>
         <button aria-pressed={view === 'zones'} onClick={() => setView(view === 'zones' ? 'epics' : 'zones')}>Objectives by zone</button>
         <button aria-pressed={view === 'items'} onClick={() => setView(view === 'items' ? 'epics' : 'items')}>Shared items</button>
+        <button aria-pressed={view === 'review'} onClick={() => setView(view === 'review' ? 'epics' : 'review')}>Data review</button>
         <button aria-pressed={view === 'epics' && targets} onClick={() => { setView('epics'); setTargets(view !== 'epics' || !targets) }}>{targets ? 'Show epics' : 'Targets by zone'}</button>
       </div>
-      {view === 'smart' ? <SmartEpicRoute board={p} select={select} /> : view === 'zones' ? <EpicZoneObjectives board={p} list={list} select={select} /> : view === 'items' ? <EpicSharedItems board={p} list={list} /> : !list.length ? <p>No epics match. Try All or clear your search.</p> : targets ? <Targets p={p} list={list} select={select} /> :
+      {view === 'smart' ? <SmartEpicRoute board={p} select={select} /> : view === 'zones' ? <EpicZoneObjectives board={p} list={list} select={select} /> : view === 'items' ? <EpicSharedItems board={p} list={list} /> : view === 'review' ? <EpicVerification board={p} list={list} select={select} /> : !list.length ? <p>No epics match. Try All or clear your search.</p> : targets ? <Targets p={p} list={list} select={select} /> :
         list.map(e => <div className="ep-index" key={e.code} data-testid={'epic-' + e.code}>
           <Star p={p} e={e} />
           <button className="ep-entry" onClick={() => select(e)}>
