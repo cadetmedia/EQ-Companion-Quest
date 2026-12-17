@@ -22,6 +22,10 @@ function objectiveStatus(epic: Epic, row: EpicRow, index: ReturnType<typeof epic
 
 export interface ZoneObjectiveOptions { query?: string; includeOptional?: boolean; includeComplete?: boolean }
 
+function includeObjective(row: EpicRow, options: ZoneObjectiveOptions): boolean {
+  return (options.includeComplete === true || !row.done) && (options.includeOptional === true || !row.optional)
+}
+
 export function epicZoneObjectives(epics: readonly Epic[], options: ZoneObjectiveOptions = {}): ZoneObjectiveGroup[] {
   const groups = new Map<string, ZoneObjectiveGroup>()
   const needle = (options.query ?? '').trim().toLowerCase()
@@ -29,7 +33,7 @@ export function epicZoneObjectives(epics: readonly Epic[], options: ZoneObjectiv
     const rows = epic.sections.flatMap(s => s.rows)
     const index = epicPrerequisiteIndex(rows)
     for (const row of rows) {
-      if ((!options.includeComplete && row.done) || (!options.includeOptional && row.optional)) continue
+      if (!includeObjective(row, options)) continue
       const zone = resolveZone(row.zone)?.name ?? (row.zone.trim() || 'Unknown zone')
       if (![zone, epic.name, row.action, ...row.drops.map(d => d.mob)].join(' ').toLowerCase().includes(needle)) continue
       const group = groups.get(zone) ?? { zone, objectives: [] }
