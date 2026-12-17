@@ -1,5 +1,5 @@
 name: Epic route test installer
-# Verification checkpoint: Batch A (features 1–4), 2026-12-17
+# Verification checkpoint: Batch A lint corrections, 2026-12-17
 on:
   push:
     branches: ['feature/combined-epic-route']
