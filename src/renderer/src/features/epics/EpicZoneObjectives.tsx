@@ -1,3 +1,4 @@
+import { EpicNpcGuide } from './EpicNpcGuide'
 import { useMemo, useState, type JSX } from 'react'
 import type { Epic } from '../../../../shared/quests/epicTracker'
 import { epicZoneObjectives } from '../../../../shared/quests/epicZoneObjectives'
@@ -25,6 +26,7 @@ export function EpicZoneObjectives({ board, list, select }: { board: BoardProps;
         <div className="ep-line"><button onClick={() => select(epic)}>{epic.name}</button><strong>{row.action}</strong><span>{status}</span></div>
         {row.loc && <div>/loc {row.loc}</div>}
         <EpicPrerequisiteDetails row={row} board={board} />
+          <EpicNpcGuide row={row} board={board} />
       </div>)}
     </details>)}
   </section>
