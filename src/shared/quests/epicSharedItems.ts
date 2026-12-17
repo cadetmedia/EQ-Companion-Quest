@@ -44,12 +44,10 @@ export function epicSharedItems(epics: readonly Epic[], query = ''): SharedEpicI
   for (const epic of epics) {
     if (epic.finished) continue
     const seen = new Set<string>()
-    for (const section of epic.sections) {
-      for (const row of section.rows) {
-        if (seen.has(row.node.key)) continue
-        seen.add(row.node.key)
-        addRow(items, epic, row)
-      }
+    for (const row of epic.sections.flatMap(section => section.rows)) {
+      if (seen.has(row.node.key)) continue
+      seen.add(row.node.key)
+      addRow(items, epic, row)
     }
   }
   const needle = query.trim().toLowerCase()
