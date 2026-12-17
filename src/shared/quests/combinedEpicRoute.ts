@@ -1,5 +1,6 @@
 import type { Epic, EpicRow } from './epicTracker'
 import { resolveZone, zoneInEra, zonePath, nearestPorts, type ZoneGraph, type ZonePort, type RouteStep } from '../zoneTravel'
+import { questOtherWayKeys } from './questState'
 import { itemPortReasons, type RouteReach } from '../travelRoute'
 
 export interface EpicObjective { epic: Epic; row: EpicRow }
@@ -29,9 +30,13 @@ export function combinedEpicRoute(epics: readonly Epic[], selected: readonly str
       if (row.done || row.optional) continue
       const objective = { epic, row }
       // Use the graph's readiness and explicit inputs, not the guide's textual order.
-      if (!epic.ready.includes(row) || row.node.fetch || row.node.missing > 0 ||
-        row.node.kids.some(k => !byKey.get(k)?.done) ||
-        row.node.kind === 'gate' || row.node.kind === 'coin') {
+      const n = row.node
+      const alternate = questOtherWayKeys(n, k => byKey.get(k)?.node)
+      const prerequisites = n.kids.every(k => alternate.has(k) || byKey.get(k)?.done === true)
+      const spawners = (n.spawnedBy ?? []).every(k => byKey.get(k)?.done === true)
+      const leaf = n.kids.length === 0 && ['item', 'kill', 'talk', 'other'].includes(n.kind)
+      if ((!epic.ready.includes(row) && !leaf) || n.fetch || n.more || !prerequisites || !spawners ||
+        n.kind === 'gate' || n.kind === 'coin') {
         blocked.push(objective)
         continue
       }
