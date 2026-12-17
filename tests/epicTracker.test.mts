@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import type { QuestData } from '../src/shared/types'
 import { loadQuestPack } from '../src/shared/quests/questPackCodec'
 import { addBeastlord, EPICS } from '../src/shared/quests/epicRoutes'
+import { combinedEpicRoute } from '../src/shared/quests/combinedEpicRoute'
 import { epicList, epicStages, epicTargets } from '../src/shared/quests/epicBoard'
 import { epicReader, type Epic } from '../src/shared/quests/epicTracker'
 import { questCountKey } from '../src/shared/quests/questEvidence'
@@ -140,4 +141,22 @@ test('epic targets exclude held drops and finished routes while chapter position
   assert.equal(hidden.current, epicStages(advanced, false).current)
   assert.equal(hidden.sections.length, advanced.sections.length)
   assert.ok(hidden.sections.every(section => section.rows.every(row => !row.done)))
+})
+
+test('combined route uses live epic graphs for three classes and accounts for every unfinished required row', () => {
+  const all = read(data, initial, empty)
+  const selected = ['PAL', 'MNK', 'ENC']
+  const plan = combinedEpicRoute(all, selected, new Map(), [], 'Skyfire Mountains', { classes: ['PAL','MNK','ENC'], level: 50 })
+  const outstanding = all.filter(e => selected.includes(e.code) && !e.finished).flatMap(e =>
+    rows(e).filter(r => !r.done && !r.optional).map(r => e.code + ':' + r.node.key))
+  const objectives = [...plan.stops.flatMap(s => s.objectives), ...plan.blocked, ...plan.unplaced]
+  assert.deepEqual(objectives.map(o => o.epic.code + ':' + o.row.node.key).sort(), outstanding.sort())
+})
+
+test('combined route recognizes the real Monk Skyfire farming step and completed epic', () => {
+  const monk = withItems('MNK', 'Robe of the Whistling Fists')
+  const p = combinedEpicRoute([monk], ['MNK'], new Map(), [], 'Skyfire Mountains', { classes: ['PAL','MNK','ENC'], level: 50 })
+  assert.ok(p.stops.some(s => s.objectives.some(o => o.row === monk.next)), 'Immortals should be a reachable current objective')
+  const finished = withItems('MNK', 'Celestial Fists +10')
+  assert.deepEqual(combinedEpicRoute([finished], ['MNK'], new Map(), [], 'Skyfire Mountains', { classes: ['PAL','MNK','ENC'], level: 50 }), { stops: [], blocked: [], unplaced: [] })
 })
