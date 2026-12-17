@@ -1,3 +1,5 @@
+import { epicZoneObjectives } from '../src/shared/quests/epicZoneObjectives'
+import { epicSharedItems } from '../src/shared/quests/epicSharedItems'
 import { epicPrerequisites, epicPrerequisiteIndex } from '../src/shared/quests/epicPrerequisites'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -193,4 +195,51 @@ test('prerequisite explanation distinguishes incomplete spawn from unknown graph
   assert.ok(result.blocked)
   assert.ok(result.requirements.some(r => r.key === 'trigger' && r.state === 'missing'))
   assert.ok(result.requirements.some(r => r.key === 'unknown' && r.state === 'unknown'))
+})
+
+test('zone objectives include non-drop actions and keep each class independent', () => {
+  const selected = read(data, initial, empty).filter(e => ['PAL', 'MNK', 'ENC'].includes(e.code))
+  const groups = epicZoneObjectives(selected)
+  const objectives = groups.flatMap(g => g.objectives)
+  assert.equal(objectives.length, selected.flatMap(e => rows(e).filter(r => !r.done && !r.optional)).length)
+  assert.ok(objectives.some(o => o.row.node.kind === 'hand'))
+  assert.ok(objectives.every(o => !o.row.done && !o.row.optional))
+  assert.ok(groups.every(g => g.zone.length > 0))
+  assert.ok(epicZoneObjectives(selected, { query: 'Skyfire' }).some(g => g.zone === 'Skyfire Mountains'))
+})
+
+test('zone objectives omit completed epic steps by default and can reveal them', () => {
+  const monk = withItems('MNK', 'Celestial Fists +10')
+  assert.deepEqual(epicZoneObjectives([monk]), [])
+  assert.ok(epicZoneObjectives([monk], { includeComplete: true }).flatMap(g => g.objectives).every(o => o.status === 'Complete'))
+})
+
+test('shared item ledger counts duplicate pipe requirements once and shares inventory across classes', () => {
+  const monk = withItems('MNK')
+  const hand = rows(monk).find(r => r.node.kind === 'hand')
+  assert.ok(hand)
+  const supplies = [{ name: 'A Metal Pipe', label: 'A Metal Pipe', have: 1, need: 2 }]
+  const first = { ...hand, done: false, optional: false, supplies: [...supplies, ...supplies] }
+  const second = { ...first, node: { ...first.node, key: 'other-class-input' }, supplies: [{ ...supplies[0], need: 1 }] }
+  const make = (code: typeof monk.code, name: string, r: typeof first) => ({ ...monk, code, name, finished: false, sections: [{ title: 'Test', rows: [r], total: 1, done: 0 }] })
+  const a = make('MNK', 'Monk', first)
+  const b = make('PAL', 'Paladin', second)
+  const ledger = epicSharedItems([a,b])
+  assert.equal(ledger.length, 1)
+  assert.equal(ledger[0].required, 3)
+  assert.equal(ledger[0].owned, 1)
+  assert.equal(ledger[0].missing, 2)
+  assert.equal(ledger[0].uses.length, 2)
+  assert.equal(epicSharedItems([{ ...a, finished: true }, b])[0].required, 1)
+})
+
+test('shared item ledger excludes completed, optional and producer rows', () => {
+  const monk = withItems('MNK')
+  const base = rows(monk).find(r => r.node.kind === 'hand')
+  assert.ok(base)
+  const supply = [{ name: 'Test item', label: 'Test item', have: 0, need: 1 }]
+  const pending = { ...base, done: false, optional: false, supplies: supply }
+  const variants = [pending, { ...pending, node: { ...pending.node, key: 'done' }, done: true }, { ...pending, node: { ...pending.node, key: 'optional' }, optional: true }, { ...pending, node: { ...pending.node, key: 'producer', kind: 'item' as const } }]
+  const ledger = epicSharedItems([{ ...monk, finished: false, sections: [{ title: 'Test', rows: variants, total: 4, done: 1 }] }])
+  assert.equal(ledger[0].required, 1)
 })
