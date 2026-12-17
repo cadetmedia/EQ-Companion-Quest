@@ -210,8 +210,12 @@ function rowPlace(n: QuestGraphNode, { step, parent }: RowSteps, data: EpicData)
   const place = step?.zone ?? n.zone ?? npcZone ?? (n.quest ? data.byPage.get(n.quest)?.startZone : undefined)
   const zone = zoneDisplay(place ?? fallbackZone(n, parent)) ?? ''
   const loc = rowLocation(zone, step, info)
-  const locationSource = loc ? (step?.loc ? 'quest step' : 'NPC catalog') : undefined
-  return { zone, loc, locationSource } as const
+  return { zone, loc, locationSource: coordinateSource(loc, step) } as const
+}
+
+function coordinateSource(loc: string, step: QuestStep | undefined): EpicRow['locationSource'] {
+  if (!loc) return undefined
+  return step?.loc ? 'quest step' : 'NPC catalog'
 }
 
 function rowLocation(zone: string, step: QuestStep | undefined, info: QuestNpcIndex[string] | undefined): string {
