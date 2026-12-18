@@ -1,0 +1,77 @@
+name: Evaluate css-what security upgrade
+on:
+  push:
+    branches: ['security/css-what-evaluation']
+    paths: ['.github/workflows/css-what-security-evaluation.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: npm
+      - name: Resolve candidate without running dependency scripts
+        shell: pwsh
+        run: |
+          npm pkg set 'overrides.css-what=8.1.0'
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot set candidate overrides' }
+          npm install --package-lock-only --ignore-scripts --no-audit
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot resolve candidate' }
+          git diff --stat
+          git diff -- package.json package-lock.json
+      - name: Audit candidate
+        shell: pwsh
+        run: |
+          $raw = npm audit --json
+          $raw | Set-Content -Encoding utf8 css-what-audit.json
+          $report = Get-Content css-what-audit.json -Raw | ConvertFrom-Json
+          if ($report.error -or -not $report.metadata.vulnerabilities) { throw 'Audit unavailable' }
+          $report.metadata.vulnerabilities | ConvertTo-Json -Compress | Write-Host
+          $report.vulnerabilities.PSObject.Properties.Name | Write-Host
+          if ($report.metadata.vulnerabilities.total -ne 0) { throw 'Candidate still has npm audit findings' }
+          npm audit --omit=dev --audit-level=low
+          if ($LASTEXITCODE -ne 0) { throw 'Production audit failed' }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: css-what-candidate-lockfiles
+          path: |
+            package.json
+            package-lock.json
+            css-what-audit.json
+          retention-days: 14
+          if-no-files-found: error
+      - run: npm ci
+      - run: npm run deps:electron
+      - name: Exercise wiki scraping and quest parsing against local fixtures
+        run: node --import tsx --test tests/scrapeQuests.test.mts tests/scrapeItems.test.mts tests/scrapeMobs.test.mts tests/scrapeSpells.test.mts tests/scrapePosky.test.mts tests/scrapeRespawns.test.mts tests/questPageParse.test.mts tests/questPackSteps.test.mts tests/questPackSay.test.mts tests/questPackResolve.test.mts tests/wikiText.test.mts tests/wikiTemplates.test.mts
+      - run: npm run typecheck
+      - run: npm run lint -- --no-cache
+      - run: node --import tsx --test tests/combinedEpicRoute.test.mts tests/epicTracker.test.mts tests/questInventory.test.mts tests/zoneTravel.test.mts tests/travelRoute.test.mts tests/security.test.mts
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            engine/target
+          key: quest-windows-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}
+      - run: npm run build:engine
+      - run: npm run build
+      - run: npx --no-install electron-builder --win --x64 --publish never
+      - name: Verify candidate installer and launch
+        shell: pwsh
+        run: ./scripts/quest/check-installer.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: css-what-candidate-test-installer
+          path: quest-artifacts/*
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
