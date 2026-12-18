@@ -26,7 +26,7 @@ async function main() {
     const button = (name: string) => board.getByRole('button', { name, exact: true })
     const expand = async (loc: Locator) => {
       await loc.waitFor({ timeout: 30000 })
-      await loc.locator('summary').click()
+      if (await loc.getAttribute('open') === null) await loc.locator(':scope > summary').click()
       await loc.scrollIntoViewIfNeeded()
     }
     await shot('01-dashboard')
