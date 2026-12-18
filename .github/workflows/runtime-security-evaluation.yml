@@ -52,15 +52,27 @@ jobs:
       - name: Verify downloaded Electron runtime versions
         shell: pwsh
         run: |
-          $env:ELECTRON_RUN_AS_NODE = '1'
+          $probe = Join-Path $env:RUNNER_TEMP 'eq-runtime-probe.cjs'
+          $report = Join-Path (Get-Location).Path 'runtime-versions.json'
+          @'
+          const { app } = require('electron');
+          const fs = require('node:fs');
+          app.whenReady().then(() => {
+            fs.writeFileSync(process.env.EQ_RUNTIME_REPORT, JSON.stringify(process.versions));
+            app.exit(0);
+          }).catch(error => { console.error(error); app.exit(1); });
+          '@ | Set-Content -Encoding utf8 $probe
+          $env:EQ_RUNTIME_REPORT = $report
+          $exe = (Resolve-Path '.\node_modules\electron\dist\electron.exe').Path
+          $proc = Start-Process -FilePath $exe -ArgumentList ('"' + $probe + '"') -PassThru
           try {
-            $raw = & .\node_modules\electron\dist\electron.exe -p 'JSON.stringify(process.versions)'
-            if ($LASTEXITCODE -ne 0) { throw 'Electron version probe failed' }
-            $raw | Set-Content -Encoding utf8 runtime-versions.json
-            $v = $raw | ConvertFrom-Json
+            if (!$proc.WaitForExit(60000)) { $proc.Kill(); throw 'Electron runtime probe timed out' }
+            if ($proc.ExitCode -ne 0 -or !(Test-Path $report)) { throw "Electron runtime probe failed: exit $($proc.ExitCode)" }
+            $raw = Get-Content $report -Raw
             $raw | Write-Host
+            $v = $raw | ConvertFrom-Json
             if ($v.electron -ne '45.8.1' -or $v.node -ne '24.24.0' -or $v.chrome -ne '156.0.8078.157') { throw 'Unexpected runtime versions' }
-          } finally { Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue }
+          } finally { Remove-Item Env:EQ_RUNTIME_REPORT -ErrorAction SilentlyContinue }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: runtime-version-report
