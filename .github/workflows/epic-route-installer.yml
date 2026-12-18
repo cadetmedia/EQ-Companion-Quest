@@ -1,5 +1,5 @@
 name: Epic route test installer
-# Verification checkpoint: verified Electron 45.8.1 integration, 2026-12-18
+# Verification checkpoint: verified Serde 1.0.230 integration, 2026-12-18
 on:
   push:
     branches: ['feature/combined-epic-route']
