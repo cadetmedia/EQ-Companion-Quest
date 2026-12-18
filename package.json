@@ -104,7 +104,12 @@
       "semver": "7.8.6"
     },
     "app-builder-lib": {
-      "semver": "7.8.6"
+      "semver": "7.8.6",
+      "minimatch": "11.0.11"
+    },
+    "glob": "14.0.6",
+    "@electron/universal": {
+      "minimatch": "11.0.11"
     }
   }
 }
