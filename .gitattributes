@@ -29,3 +29,7 @@ src/main/data/guideHistory/** text eol=lf
 # The engine's state-journal fixture (2026-12-05): each journal line carries a fingerprint of its own
 # bytes, and the files are byte-for-byte what the engine writes, so no line-ending conversion.
 tests/fixtures/engine-state-journal/** -text
+
+# Raw client export fixtures retain the CRLF format their characterization tests verify.
+tests/fixtures/Primitive_freeport-Achievements.txt text eol=crlf
+tests/fixtures/Drywrought_oggok-WAR-Factions.txt text eol=crlf

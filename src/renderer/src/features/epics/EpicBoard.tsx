@@ -120,7 +120,7 @@ function Targets({ list, p, select }: { list: Epic[]; p: BoardProps; select?: (e
         <td>{d.zone ? <button onClick={() => p.zone(d.zone)}>{d.zone}</button> : 'Unlisted'}</td>
         <td><button onClick={() => p.mob(d.mob)}>{d.mob}</button>{d.uncertain && <small>Single source report</small>}</td>
         <td>{supply ? <button onClick={() => p.item(supply.name)}>{item}</button> : item}{optional && <small>Optional</small>}</td>
-        <td>{supply ? `${supply.have} / ${supply.need}` : '—'}</td>
+        <td>{supply ? `${supply.have} / ${supply.need}` : '-'}</td>
         {select && <td><button onClick={() => select(e)}>{e.name}</button></td>}
       </tr>)}</tbody>
     </table></div>}

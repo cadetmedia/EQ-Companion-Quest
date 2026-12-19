@@ -110,7 +110,8 @@ test('THE SHIPPED PATH IS THE PROBED PATH — composed, not restated', () => {
   const shipped = `RES/${to}/${filter}`
   const [firstPackagedCandidate] = engineBinaryCandidates({
     appPath: '',
-    resourcesPath: 'RES'
+    resourcesPath: 'RES',
+    binName: 'engined.exe'
   })
   assert.equal(
     shipped,
@@ -119,7 +120,7 @@ test('THE SHIPPED PATH IS THE PROBED PATH — composed, not restated', () => {
       'packaged candidates — a mismatch here is a packaged app that silently runs with no engine'
   )
   // …and the name is the resolver's own constant rather than a second spelling of it.
-  assert.equal(filter, ENGINE_BIN_NAME)
+  assert.equal(filter, 'engined.exe', 'the Windows installer must package the Windows engine')
 })
 
 test('the binary comes out of cargo`s RELEASE directory, and only the binary does', () => {

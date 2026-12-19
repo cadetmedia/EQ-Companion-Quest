@@ -30,10 +30,11 @@
  */
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { SPELL_CORRECTIONS } from '../src/main/data/spellCorrections'
 import { SPELL_REMOVALS_ROWS } from '../src/main/data/spellRemovals'
 
-const ROOT = join(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..')
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const SIDECAR = join(ROOT, 'engine', 'crates', 'eqlog', 'data', 'spell-overlay.json')
 
 /** The correction fields the Rust parser's `field_of` knows. See the header's `effects` note. */

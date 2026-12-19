@@ -34,7 +34,7 @@ import type { RotateResult } from './rotate'
 
 /** The name in a log's file name (`eqlog_<Name>_<server>.txt`), or the file name when it is not one. */
 export function nameOfLog(path: string): string {
-  const file = basename(path)
+  const file = basename(path.replace(/\\/g, '/'))
   return /^eqlog_(.+)_[^_]+\.txt$/i.exec(file)?.[1] ?? file
 }
 

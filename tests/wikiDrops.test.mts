@@ -194,7 +194,7 @@ test("THE CLIENT ASKS action=eqldrops FOR ONE NPC, names the fork, is counted as
     assert.equal(u.searchParams.get('limit'), '500')
     assert.equal(u.searchParams.get('format'), 'json')
     assert.equal(u.searchParams.get('formatversion'), '2')
-    assert.match(seen[0].ua ?? '', /kaltinril\/everquest-companion/)
+    assert.match(seen[0].ua ?? '', /cadetmedia\/EQ-Companion-Quest/)
     assert.deepEqual(slept, [WIKI_REQUEST_GAP_MS], 'the second request waited the full gap (agent/WIKI.md: 1 request per second)')
     assert.match(wikiUsageSummary() ?? '', /wiki drops 2/)
   } finally {

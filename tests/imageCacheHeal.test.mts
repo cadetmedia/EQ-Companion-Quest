@@ -340,7 +340,11 @@ test('THE WIRING: the read failure evicts, and never reaches the error sink', ()
   // order is the pin: evict, then decide whether to say anything.
   const src = readFileSync(join(TEST_ROOT, 'src/main/imageCache.ts'), 'utf8')
   // The catch does one thing and files nothing.
-  const readCatch = src.slice(src.indexOf('const bytes = await readFile(path)'), src.indexOf('return null\n  }'))
+  const readStart = src.indexOf('const bytes = await readFile(path)')
+  assert.ok(readStart >= 0, 'the disk read still exists')
+  const readEnd = src.indexOf('return null\n  }', readStart)
+  assert.ok(readEnd > readStart, 'the disk reader has its own bounded failure return')
+  const readCatch = src.slice(readStart, readEnd)
   assert.match(readCatch, /await healUnreadableEntry\(path, err, repair, warn\)/)
   assert.doesNotMatch(readCatch, /onError\(/, 'a self-healed read never files an error')
   // …and that one thing is: evict (userData only), then decide whether to say anything.

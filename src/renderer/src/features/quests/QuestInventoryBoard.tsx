@@ -102,7 +102,7 @@ export function QuestInventoryBoard(p: Props): JSX.Element {
       {!!p.holdings.length && <InventoryFilters p={p} view={view} />}
       <details className="qi-help"><summary>How priorities and cleanup suggestions work</summary>
         <p>The export lists items and slots. Companion checks its item database for Quest flags and also includes known quest ingredients, rewards and prerequisites. Use the checkbox to see only explicit flags.</p>
-        <p>Epic quests take priority across all classes. Starred or planned quests, raid and Sky quests, and level 45+ quests are high priority. Levels 21–44 are useful. The most important known use wins.</p>
+        <p>Epic quests take priority across all classes. Starred or planned quests, raid and Sky quests, and level 45+ quests are high priority. Levels 21-44 are useful. The most important known use wins.</p>
         <p>Consider deletion only for later-era uses or quests at level 20 or below that you outlevel by at least 20 levels. Check future plans, faction, trade value and other characters first. Quest information may be incomplete. Nothing is deleted here.</p>
       </details>
       {filtered.length ? <div className="qi-scroll"><table><thead><tr>

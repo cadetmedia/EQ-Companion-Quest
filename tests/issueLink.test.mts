@@ -34,7 +34,7 @@ test('a prefilled link keeps its text and is still allowed', () => {
   const opened = allowedExternalUrl(url)
   assert.ok(opened !== null, 'the checker refused the prefilled link')
   const read = new URL(opened)
-  assert.equal(read.pathname, '/kaltinril/everquest-companion/issues/new')
+  assert.equal(read.pathname, '/cadetmedia/EQ-Companion-Quest/issues/new')
   assert.equal(read.searchParams.get('title'), 'Engine fault: absent')
   assert.equal(read.searchParams.get('body'), 'engine-fault: absent\n\nWhat happened & when?\n')
 })
