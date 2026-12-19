@@ -1,8 +1,8 @@
 # Quest Edition 1.0.2 release verification
 
-This is a verification record for the candidate, not a claim that the release is published.
+Version **1.0.2** is publicly released. This records its production tests, installed update verification and public asset checks.
 
-## Candidate behavior
+## Released behavior
 
 Open **Overlays → Epic Tracker** to track one or more class epics in a dedicated window alongside the general Quests overlay. The overlay reuses the Quests overlay controls, copying actions and character-specific quest progress seam, with the corrected Epic 1.0 route reader.
 
@@ -30,7 +30,7 @@ The publication request must identify a successful `quest-windows.yml` productio
 
 The controlled upgrade gate downloads the public 1.0.1 installer and checks its pinned SHA-256 (`c3a364013bd71470cea14c34c16a070cec701431b9d80de49a60d2ca59eea7bf`). It installs that binary on a fresh hosted Windows runner, seeds valid character-specific quest progress, inventory and overlay preferences, and launches the installed app with Playwright. The test confirms the original packaged feed, redirects only its in-memory updater provider to a loopback server serving the exact production candidate manifest/installer, then invokes the original check and install IPC doors. It requires downloaded/ready status, updater-driven app exit, the installed executable's candidate version and unchanged sentinel progress/settings. The installed app files and its packaged update configuration are not edited. This is a real installed-app updater integration test against a controlled feed; it does not establish public post-publication availability by itself.
 
-The verified production source, build runs, test totals and installer digest are recorded below. Publication and public asset verification are the final gates.
+The verified production source, build runs, test totals and installer digest are recorded below. Publication and public asset verification passed.
 
 ## Remaining live checks
 
@@ -66,4 +66,16 @@ The first updater harness used an asynchronous browser wait predicate, which ret
 | Dedicated Epic Tracker implementation | Complete |
 | Overlay functionality and synchronization testing | Passed, including inventory, character switching and restart persistence |
 | Final installer and automatic update verification | Production Windows run passed |
-| Public release | Pending guarded publication and public asset verification |
+| Public release | Published via run 50544340297; public assets match the tested production artifact |
+
+## Public release verification
+
+- [Public release: EQ Companion Quest Edition 1.0.2](https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable).
+- [Direct Windows installer](https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/EQ-Companion-Quest-Setup-1.0.2.exe).
+- [Successful guarded publication, run 50544340297](https://github.com/cadetmedia/EQ-Companion-Quest/actions/runs/50544340297), requested by commit `609197c52d64278da85a3c060f507ac046316b65`.
+- Publication reinstalled the tested installer and verified a visible, responsive native main window titled **EQ Companion Quest Edition** before uploading.
+- Unauthenticated public downloads of the installer, blockmap, `quest.yml` and `SHA256SUMS.txt` were each byte-for-byte identical to production run 50542486750's tested artifact.
+- Public `quest.yml` advertises **1.0.2**, the correct Quest installer path and matching SHA-512. The original installed 1.0.1 configuration was verified to use this repository's `quest-stable/quest.yml` feed exclusively.
+- This complements the successful real installed 1.0.1 controlled-feed download and installation test; no live EverQuest gameplay was performed.
+
+The production npm audit reported zero vulnerabilities. Cargo audit loaded 1,663 RustSec advisories and scanned 142 locked application dependencies without findings. Installing the audit tool itself emitted yanked-package warnings from the tool's own locked build dependencies; those bootstrap warnings were separate from the successful application audit.

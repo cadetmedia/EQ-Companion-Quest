@@ -2,7 +2,7 @@
 
 Track **all 16 Epic 1.0 quests** and find out what the items in your bags and bank are used for in EverQuest Legends.
 
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-64--bit-207346?style=for-the-badge&logo=windows)](https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/EQ-Companion-Quest-Setup-1.0.1.exe)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-64--bit-207346?style=for-the-badge&logo=windows)](https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/EQ-Companion-Quest-Setup-1.0.2.exe)
 
 [Release notes and SHA-256 checksum](https://github.com/cadetmedia/EQ-Companion-Quest/releases/tag/quest-stable) · [Installation guide](docs/INSTALL.md) · [License](licenses/LICENSING.md)
 
@@ -11,6 +11,10 @@ For Windows 10 or 11, 64-bit. This unsigned installer creates a separate app. Ex
 ## Start tracking quests
 
 Open **Research → Epic 1.0** in the left sidebar, directly below **Plane of Sky** and above **Quests**. Choose **My classes** to narrow the list, or click a star to keep a favorite at the top.
+
+Open **Overlays → Epic Tracker** to follow one or several class epics in a separate window while playing. It can run alongside the Quests overlay, with independent window settings, progress, item counts, waypoint and dialogue copying, and completion synchronized with the main tracker.
+
+Version **1.0.2** also fixes sidebar navigation so a newly selected page replaces the previous page.
 
 [![Quest Edition with Epic 1.0 selected between Plane of Sky and Quests. Each class shows its reward, progress and next step.](docs/screenshots/epic-1.0.png)](docs/screenshots/epic-1.0.png)
 
