@@ -99,7 +99,7 @@ async function manual(page: Page, epic: Page): Promise<void> {
   await page.click('[data-testid="nav-epics"]')
   await page.waitForSelector('[data-testid="epic-board"]', { timeout: 60_000 })
   const paladin = page.locator('[data-testid="epic-PAL"] progress')
-  const done = Number(await paladin.getAttribute('value'))
+  const done = await settle(async () => Number(await paladin.getAttribute('value')), value => value > 0, { timeoutMs: 15_000 })
   check('the main Epic Tracker reads the overlay completion', done > 0, String(done))
 }
 
@@ -134,7 +134,8 @@ async function main(): Promise<void> {
     await settings(epic, quests)
     // Selecting a class is driven through the real checkbox, never a fabricated payload.
     await epic.waitForSelector('[data-testid="epic-overlay-class-PAL"]', { timeout: 60_000 })
-    for (const choice of await epic.locator('[data-testid^="epic-overlay-class-"]:checked').all()) await choice.uncheck()
+    const checkedIds = await epic.locator('[data-testid^="epic-overlay-class-"]:checked').evaluateAll(els => els.map(el => el.getAttribute('data-testid')!))
+    for (const id of checkedIds) await epic.getByTestId(id).uncheck()
     await epic.locator('[data-testid="epic-overlay-class-PAL"]').check()
     await settle(() => stored(epic, EPIC_OVERLAY_KEY), s => {
       const payload = parseQuestOverlay(s)
