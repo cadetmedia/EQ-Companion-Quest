@@ -117,6 +117,10 @@ jobs:
 
           Run the Setup file to install. Open Research → Epic 1.0 or Research → Quests → Quest items to get started. This edition has separate shortcuts, settings and updates from the AI and Community editions.
 
+          Open **Overlays → Epic Tracker** to track one or more class epics in a separate window alongside Quests, with progress, item quantities, NPC guidance and synchronized completion.
+
+          Epic 1.0 also includes Smart Route, prerequisites, objectives by zone, shared items, dialogue guidance and data review. Sidebar navigation now replaces the previous page when switching views, including Loot → Epics.
+
           The installer is unsigned. Windows may show an unknown publisher warning. Verify the SHA-256 hash against [SHA256SUMS.txt]($url/SHA256SUMS.txt) before running it.
 
           [Source for this build](https://github.com/$GH_REPO/tree/$SOURCE_SHA) · [License](https://github.com/$GH_REPO/blob/$SOURCE_SHA/LICENSE)

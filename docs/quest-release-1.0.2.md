@@ -30,8 +30,40 @@ The publication request must identify a successful `quest-windows.yml` productio
 
 The controlled upgrade gate downloads the public 1.0.1 installer and checks its pinned SHA-256 (`c3a364013bd71470cea14c34c16a070cec701431b9d80de49a60d2ca59eea7bf`). It installs that binary on a fresh hosted Windows runner, seeds valid character-specific quest progress, inventory and overlay preferences, and launches the installed app with Playwright. The test confirms the original packaged feed, redirects only its in-memory updater provider to a loopback server serving the exact production candidate manifest/installer, then invokes the original check and install IPC doors. It requires downloaded/ready status, updater-driven app exit, the installed executable's candidate version and unchanged sentinel progress/settings. The installed app files and its packaged update configuration are not edited. This is a real installed-app updater integration test against a controlled feed; it does not establish public post-publication availability by itself.
 
-Pending release record: candidate commit, production check/build run URLs, exact audit/test totals, publication run, public installer checksum and the controlled installed 1.0.1 upgrade result.
+The verified production source, build runs, test totals and installer digest are recorded below. Publication and public asset verification are the final gates.
 
 ## Remaining live checks
 
 No live EverQuest Legends gameplay has been performed by this automation. The owner will verify actual gameplay after publication. No automatic download/install upgrade should be claimed solely from a clean installer launch, manifest inspection or a source-level updater test.
+
+## Production verification record
+
+- Version: **1.0.2**.
+- Built production source: `d556b7ab18b535004606779b20ccc4b2a27f5042`.
+- [Production Windows verification, run 50542486750](https://github.com/cadetmedia/EQ-Companion-Quest/actions/runs/50542486750): **passed**.
+- [Production checks and audits, run 50542486697](https://github.com/cadetmedia/EQ-Companion-Quest/actions/runs/50542486697): **passed**, including typechecking, full lint, production npm audit and Rust audit.
+- Windows full unit suite: **11,900 passed, 0 failed, 41 skipped** (11,941 total).
+- Electron: **7/7 specs passed on the first run; 0 retries/flakes**. Includes dedicated Epic Tracker, navigation replacement, Quests, quest next steps, Sky quests, overlay synchronization and Overlays preferences.
+- Installed public 1.0.1: fresh manifest and installer requests observed; downloaded installer SHA-512 matched the exact production candidate; real update installation to 1.0.2 and preserved per-character ticks, plan, pins, inventory and overlay settings passed.
+- Local copy: `release/1.0.2/EQ-Companion-Quest-Setup-1.0.2.exe`, **141,678,075 bytes**.
+- Installer SHA-256: `cc1a9b6998d18ef01be19f7894207763eb7baa80e9313af41efb8d6f2f061824`.
+- Local artifact checks: installer SHA-256, manifest SHA-512, version, path and blockmap presence passed.
+
+The navigation defect came from a duplicate React sibling key: the always-mounted Epic gate shared the active page's character key. A minimal reproduction using the installed React/Electron runtime retained both Loot and Epics before the fix and only Epics after giving its gate a unique key. The full application regression requires prior-page DOM removal across repeated sidebar transitions.
+
+The first updater harness used an asynchronous browser wait predicate, which returned before the download finished. The corrected harness polls the original update-status IPC from Node, requires the actual downloaded event and staged bytes, and preserves both network assertions. A separate real-updater reproduction also confirmed that cached files can legitimately emit ready without a new installer request; the controlled gate therefore starts only the Quest updater cache empty on its disposable Windows runner.
+
+## Milestone dashboard
+
+| Milestone | Evidence/status |
+| --- | --- |
+| Original epic features | Preserved; epic and full regression suites passed |
+| Security and dependency cleanup | Production npm audit: zero vulnerabilities; Rust audit: no findings in 142 locked dependencies |
+| Electron and Rust verification | Production engine build and Electron suites passed |
+| Previous installer verification | Historical runs 50388140569, 50391655239 and 50410138515 confirmed successful |
+| Existing UI approval | Owner-approved layout preserved; new overlay reuses Quests controls |
+| Overlay source inspection | Complete |
+| Dedicated Epic Tracker implementation | Complete |
+| Overlay functionality and synchronization testing | Passed, including inventory, character switching and restart persistence |
+| Final installer and automatic update verification | Production Windows run passed |
+| Public release | Pending guarded publication and public asset verification |
