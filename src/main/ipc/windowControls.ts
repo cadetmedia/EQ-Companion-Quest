@@ -1,3 +1,4 @@
+import { usesOwnOverlayAppearance } from '../../shared/overlayAppearance'
 // IPC: everything the renderer says ABOUT WINDOWS — the frameless title-bar controls, the
 // floating overlays' open/config/click-through state, the cross-window deep link, and the
 // renderer's own error reports.
@@ -148,11 +149,12 @@ export function announceOverlayBgAlpha(prefs: OverlayBgAlphaPrefs = getOverlayBg
  * EMPTY remainder means two completely different things — nothing left to store, versus a patch
  * that was empty to begin with.
  */
-function routeSharedOverlayFields(p: Partial<OverlayConfig>): {
+function routeSharedOverlayFields(p: Partial<OverlayConfig>, kind: OverlayKind): {
   rest: Partial<OverlayConfig>
   routed: boolean
 } {
   const rest = { ...p }
+  if (usesOwnOverlayAppearance(kind)) return { rest, routed: false }
   let routed = false
   if (p.textScale !== undefined && !getOverlayTextSize().independent) {
     broadcastOverlayTextSize(setOverlayTextSize({ shared: p.textScale }))
@@ -281,7 +283,7 @@ export function registerWindowIpc(): void {
     // Either way the per-kind value survives what the other mode does to it, which is the promise
     // both switches make: sync for a week, unsync, and your fight meter is 150% and faint again.
     const p = patch ?? {}
-    const { rest, routed } = routeSharedOverlayFields(p)
+    const { rest, routed } = routeSharedOverlayFields(p, kind)
     // Whatever ELSE the patch carried is still this kind's own business. `rest` is almost always
     // EMPTY (a stepper or a slider sends one field) and an empty write is not a no-op here: every
     // write merges over `getOverlayConfig`, which clamps an absent field to its default — so

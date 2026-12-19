@@ -32,7 +32,7 @@ jobs:
       - name: Test quest progress, items, navigation and install identity
         run: >-
           node --import tsx --test
-          tests/epicOverlay.test.mts tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts
+          tests/epicOverlay.test.mts tests/epicOverlayAppearance.test.mts tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts
           tests/communityIdentity.test.mts tests/appUserModelId.test.mts
           tests/itemLookup.test.mts tests/itemMarks.test.mts tests/itemTradeskills.test.mts
           tests/useNotablePickups.test.mts tests/questPackPlugin.test.mts

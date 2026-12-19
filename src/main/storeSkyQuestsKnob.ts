@@ -16,7 +16,7 @@ export function applySkyQuestsKnob(kind: OverlayKind, next: OverlayConfig): void
 export function applyQuestOverlayKnobs(kind: OverlayKind, next: OverlayConfig): void {
   const o: unknown = next.questOverlay
   delete next.questOverlay
-  if (kind !== 'quests' || typeof o !== 'object' || o === null) return
+  if ((kind !== 'quests' && kind !== 'epic') || typeof o !== 'object' || o === null) return
   const { sort, ready, focus, status, here, collapsed, revealed } = o as Record<string, unknown>
   const pages = (v: unknown): string[] => (Array.isArray(v) ? v.filter((p): p is string => typeof p === 'string' && p !== '').slice(0, 100) : [])
   next.questOverlay = {

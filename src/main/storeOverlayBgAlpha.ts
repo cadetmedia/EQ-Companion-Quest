@@ -1,3 +1,4 @@
+import { usesOwnOverlayAppearance } from '../shared/overlayAppearance'
 // storeOverlayBgAlpha.ts — the persisted half of "one overlay transparency, or twelve" (JOS-407).
 //
 // A SIXTH MODULE THROUGH THE `settingsStore` DOOR, beside storeOverlayTextSize.ts and for its
@@ -38,7 +39,7 @@ import {
  */
 function deriveFromKinds(): OverlayBgAlphaPrefs {
   const all = settingsStore.get('overlays') ?? {}
-  return deriveBgAlphaPrefs(OVERLAY_KINDS.map((kind) => all[kind]?.bgAlpha))
+  return deriveBgAlphaPrefs(OVERLAY_KINDS.filter(k => !usesOwnOverlayAppearance(k)).map((kind) => all[kind]?.bgAlpha))
 }
 
 /**
@@ -96,6 +97,7 @@ export function setOverlayBgAlpha(patch: unknown): OverlayBgAlphaPrefs {
  * The writes go through the ordinary accessor, which fills the rest of each config from its own
  * defaults — assembling a config literal here would be a second opinion about what an overlay is.
  */
+// Epic appearance is always independent, so a global opt-in must preserve its values.
 function seedOnFirstOptIn(shared: number): void {
-  for (const kind of OVERLAY_KINDS) setOverlayConfig(kind, { bgAlpha: shared })
+  for (const kind of OVERLAY_KINDS.filter(k => !usesOwnOverlayAppearance(k))) setOverlayConfig(kind, { bgAlpha: shared })
 }

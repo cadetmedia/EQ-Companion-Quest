@@ -231,7 +231,7 @@ function storedOverlayBounds(kind: OverlayKind, b: Rectangle): Rectangle {
  *  JOS-405 switch is on. The single decider is `effectiveOverlayTextScale`; nothing here has a
  *  second opinion about it. */
 function stripTextScale(kind: OverlayKind): number {
-  return effectiveOverlayTextScale(getOverlayTextSize(), getOverlayConfig(kind).textScale)
+  return effectiveOverlayTextScale(getOverlayTextSize(), getOverlayConfig(kind).textScale, kind)
 }
 
 /**

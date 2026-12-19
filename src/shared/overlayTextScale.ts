@@ -1,3 +1,6 @@
+import type { OverlayKind } from './types'
+import { usesOwnOverlayAppearance } from './overlayAppearance'
+
 // overlayTextScale.ts — the floating overlays' TEXT SIZE, as four numbers and one clamp.
 //
 // Owner feedback 2026-08-05: "text size scaling for overlays. we are old folks now." It scales an
@@ -134,9 +137,10 @@ export function mergeOverlayTextSize(
  */
 export function effectiveOverlayTextScale(
   prefs: OverlayTextSizePrefs,
-  kindTextScale: unknown
+  kindTextScale: unknown,
+  kind?: OverlayKind
 ): number {
-  return prefs.independent ? clampTextScale(kindTextScale) : clampTextScale(prefs.shared)
+  return prefs.independent || usesOwnOverlayAppearance(kind) ? clampTextScale(kindTextScale) : clampTextScale(prefs.shared)
 }
 
 /**

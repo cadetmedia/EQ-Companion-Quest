@@ -235,7 +235,7 @@ test('OPTING IN RESIZES NOTHING, once ever — and the flag is what makes it onc
     /if \(next\.independent && cur\.seeded !== true\) \{\s*\n\s*seedOnFirstOptIn\(cur\.shared\)\s*\n\s*next\.seeded = true/,
     'the first opt-in seeds from the shared size and records that it happened'
   )
-  assert.match(store, /for \(const kind of OVERLAY_KINDS\) setOverlayConfig\(kind, \{ textScale: shared \}\)/)
+  assert.match(store, /for \(const kind of OVERLAY_KINDS\.filter\(k => !usesOwnOverlayAppearance\(k\)\)\) setOverlayConfig\(kind, \{ textScale: shared \}\)/)
   // AND IT IS NOT THE FAN-OUT COMING BACK: the retired one wrote twelve kinds on every PRESS,
   // which is what flattened the values and left nothing to unsync to. This is one opt-in.
   assert.doesNotMatch(store, /textScale: p\.textScale/, 'no press path writes a per-kind value here')
@@ -324,7 +324,7 @@ test('the derivation is WRITTEN BACK, so it happens once', () => {
     /if \(storedSharedTextScale\(raw\) !== null\) return normalizeOverlayTextSize\(raw\)[\s\S]*?settingsStore\.set\('overlayTextSize', next\)/,
     'an absent shared size derives and persists; a present one is read straight back'
   )
-  assert.match(store, /deriveSharedTextScale\(Object\.values\(all\)\.map\(\(cfg\) => cfg\?\.textScale\)\)/,
+  assert.match(store, /deriveSharedTextScale\(OVERLAY_KINDS\.filter\(k => !usesOwnOverlayAppearance\(k\)\)\.map\(k => all\[k\]\?\.textScale\)\)/,
     'and it derives from the per-kind values, which is the only place the answer exists')
 })
 
@@ -335,12 +335,12 @@ test('EXACTLY ONE function decides what a window draws at, and every surface ask
   // existing), and Preferences' rows resolve it the same way so a disabled row cannot state a
   // different number from the window beside it.
   const chrome = code('../src/renderer/src/overlay/useOverlayChrome.ts')
-  assert.match(chrome, /effectiveOverlayTextScale\(textSize, cfg\?\.textScale\)/)
+  assert.match(chrome, /effectiveOverlayTextScale\(textSize, cfg\?\.textScale, window\.eqOverlay\.kind\)/)
   // The twelve-row list moved to its own file in JOS-407 (each row carries a size AND a
   // transparency, so it belongs to neither setting alone) and then INTO the one Overlays card in
   // JOS-408, which also owns the single switch both halves now read.
   const rows = code('../src/renderer/src/features/preferences/OverlaysAppearanceSetting.tsx')
-  assert.match(rows, /effectiveOverlayTextScale\(size, scales\[kind\]\)/)
+  assert.match(rows, /effectiveOverlayTextScale\(size, scales\[kind\], kind\)/)
   // …and nobody re-derives it with a ternary of their own.
   for (const path of [...Object.values(SURFACES), FLOOR, SCALE]) {
     assert.doesNotMatch(code(path), /independent\s*\?/, `${path} decides the rule for itself`)

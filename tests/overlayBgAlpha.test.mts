@@ -272,7 +272,7 @@ test('THE DERIVATION ASKS EVERY KIND, INCLUDING THE ABSENT ONES', () => {
   // `OVERLAY_KINDS` rather than `Object.keys(overlays)`: a kind with no stored config is a window
   // drawing at 0.72, so it is a vote and not a missing ballot. Asking only the kinds that happen
   // to have a row would call a one-faint-window store unanimous and repaint eleven windows.
-  assert.match(store, /OVERLAY_KINDS\.map\(\(kind\) => all\[kind\]\?\.bgAlpha\)/)
+  assert.match(store, /OVERLAY_KINDS\.filter\(k => !usesOwnOverlayAppearance\(k\)\)\.map\(\(kind\) => all\[kind\]\?\.bgAlpha\)/)
   // …and it is WRITTEN BACK, which is what makes it a migration rather than a computation.
   assert.match(
     store,
@@ -285,7 +285,7 @@ test('OPTING IN RE-PAINTS NOTHING, once ever — and the flag is what makes it o
   assert.match(store, /if \(next\.independent && cur\.seeded !== true\) \{[\s\S]*?seedOnFirstOptIn\(cur\.shared\)/)
   // EVERY kind, not "the ones with no value": any drag or lock has already materialized a
   // `bgAlpha`, so a seed keyed on absence would skip exactly the windows somebody had moved.
-  assert.match(store, /for \(const kind of OVERLAY_KINDS\) setOverlayConfig\(kind, \{ bgAlpha: shared \}\)/)
+  assert.match(store, /for \(const kind of OVERLAY_KINDS\.filter\(k => !usesOwnOverlayAppearance\(k\)\)\) setOverlayConfig\(kind, \{ bgAlpha: shared \}\)/)
 })
 
 test('A SYNCED DRAG IS A ROUTE, NOT A FAN-OUT — and the per-kind value survives it', () => {
@@ -318,11 +318,11 @@ test('A SETTINGS IMPORT THAT WROTE TRANSPARENCY TELLS EVERY WINDOW, as the slide
 
 test('EXACTLY ONE function decides what a window paints with, and every surface asks it', () => {
   const chrome = src('../src/renderer/src/overlay/useOverlayChrome.ts')
-  assert.match(chrome, /effectiveOverlayBgAlpha\(bgPrefs, cfg\?\.bgAlpha\)/)
+  assert.match(chrome, /effectiveOverlayBgAlpha\(bgPrefs, cfg\?\.bgAlpha, window\.eqOverlay\.kind\)/)
   // The twelve rows moved AGAIN in JOS-408, into the one Overlays card that now holds both
   // settings and the single switch over them. Same call, same rule, one file fewer.
   const rows = src('../src/renderer/src/features/preferences/OverlaysAppearanceSetting.tsx')
-  assert.match(rows, /effectiveOverlayBgAlpha\(alpha, alphas\[kind\]\)/)
+  assert.match(rows, /effectiveOverlayBgAlpha\(alpha, alphas\[kind\], kind\)/)
   // …and the surfaces that PAINT with it do not re-derive the rule with a ternary of their own.
   for (const path of [
     '../src/renderer/src/overlay/OverlayMeter.tsx',

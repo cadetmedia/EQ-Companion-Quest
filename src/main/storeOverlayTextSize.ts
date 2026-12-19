@@ -1,3 +1,4 @@
+import { usesOwnOverlayAppearance } from '../shared/overlayAppearance'
 // storeOverlayTextSize.ts — the persisted half of "one overlay size, or twelve" (JOS-405).
 //
 // A FIFTH MODULE THROUGH THE `settingsStore` DOOR (uiScale.ts was the first, storeRespawn.ts the
@@ -41,7 +42,7 @@ import {
  */
 function deriveFromKinds(): number {
   const all = settingsStore.get('overlays') ?? {}
-  return deriveSharedTextScale(Object.values(all).map((cfg) => cfg?.textScale))
+  return deriveSharedTextScale(OVERLAY_KINDS.filter(k => !usesOwnOverlayAppearance(k)).map(k => all[k]?.textScale))
 }
 
 /**
@@ -99,6 +100,7 @@ export function setOverlayTextSize(patch: unknown): OverlayTextSizePrefs {
  * The writes go through the ordinary accessor, which fills the rest of each config from its own
  * defaults — assembling a config literal here would be a second opinion about what an overlay is.
  */
+// Epic appearance is always independent, so a global opt-in must preserve its values.
 function seedOnFirstOptIn(shared: number): void {
-  for (const kind of OVERLAY_KINDS) setOverlayConfig(kind, { textScale: shared })
+  for (const kind of OVERLAY_KINDS.filter(k => !usesOwnOverlayAppearance(k))) setOverlayConfig(kind, { textScale: shared })
 }

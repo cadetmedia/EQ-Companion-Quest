@@ -1,3 +1,6 @@
+import type { OverlayKind } from './types'
+import { usesOwnOverlayAppearance } from './overlayAppearance'
+
 // overlayBgAlpha.ts — the floating overlays' BACKGROUND TRANSPARENCY, as four numbers and one clamp.
 //
 // Owner ask 2026-08-17, the day JOS-405 shipped the overlays' text size into Preferences: do the
@@ -176,8 +179,8 @@ export function mergeOverlayBgAlpha(
  * per-kind field is consulted ONLY while the switch is on — which is the same sentence as "the
  * per-kind values survive being ignored", written as code rather than as a promise.
  */
-export function effectiveOverlayBgAlpha(prefs: OverlayBgAlphaPrefs, kindBgAlpha: unknown): number {
-  return prefs.independent ? clampBgAlpha(kindBgAlpha) : clampBgAlpha(prefs.shared)
+export function effectiveOverlayBgAlpha(prefs: OverlayBgAlphaPrefs, kindBgAlpha: unknown, kind?: OverlayKind): number {
+  return prefs.independent || usesOwnOverlayAppearance(kind) ? clampBgAlpha(kindBgAlpha) : clampBgAlpha(prefs.shared)
 }
 
 /**

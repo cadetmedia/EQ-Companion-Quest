@@ -1,4 +1,4 @@
-import type { CSSProperties, JSX } from 'react'
+import { useState, type CSSProperties, type JSX } from 'react'
 import { EPIC_OVERLAY_SELECTION_KEY, EPIC_OVERLAY_SUMMARY_KEY } from '@shared/quests/epicOverlay'
 import type { QuestOverlayPayload } from '@shared/quests/questOverlay'
 import { useSharedStorage } from './useSharedStorage'
@@ -27,29 +27,34 @@ function parse(raw: string | null): Summary {
   }
 }
 
-function select(selected: string[], code: string): void {
+function select(selected: string[], code: string): string[] | null {
   const next = selected.includes(code) ? selected.filter(c => c !== code) : [...selected, code]
   try {
     localStorage.setItem(EPIC_OVERLAY_SELECTION_KEY, JSON.stringify(next))
+    return next
   } catch {
-    // The publisher's acknowledged selection stays visible if storage is unavailable.
+    // Keep the acknowledged choice if storage is unavailable.
+    return null
   }
 }
 
 export function EpicOverlayControls({ interactive, noDrag }: { interactive: boolean; noDrag: CSSProperties }): JSX.Element {
   const summary = useSharedStorage(EPIC_OVERLAY_SUMMARY_KEY, parse, EMPTY)
+  // A local choice is already persisted; acknowledge the click immediately while main rebuilds.
+  const [choice, setChoice] = useState<string[] | null>(null)
+  const selected = choice ?? summary.selected
   return (
     <div style={{ ...noDrag, padding: '4px 8px', fontSize: 10.5, maxHeight: 110, overflowY: 'auto' }} data-testid="epic-overlay-selection">
       {interactive && <div style={{ color: 'rgba(255,255,255,0.5)' }}>Track class epics</div>}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px 8px' }}>
-        {summary.epics.filter(e => interactive || summary.selected.includes(e.code)).map(e => (
+        {summary.epics.filter(e => interactive || selected.includes(e.code)).map(e => (
           <label key={e.code} style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-            {interactive && <input type="checkbox" data-testid={`epic-overlay-class-${e.code}`} checked={summary.selected.includes(e.code)} onChange={() => select(summary.selected, e.code)} />}
+            {interactive && <input type="checkbox" data-testid={`epic-overlay-class-${e.code}`} checked={selected.includes(e.code)} onChange={() => { const next = select(selected, e.code); if (next) setChoice(next) }} />}
             <span data-testid={`epic-overlay-progress-${e.code}`}>{e.code} {e.done}/{e.total} ({e.total > 0 ? Math.round(e.done / e.total * 100) : 0}%){e.finished ? ' · Complete' : ''}</span>
           </label>
         ))}
       </div>
-      {summary.epics.length > 0 && summary.selected.length === 0 && <div>Select a class epic to see its objectives.</div>}
+      {summary.epics.length > 0 && selected.length === 0 && <div>Select a class epic to see its objectives.</div>}
     </div>
   )
 }

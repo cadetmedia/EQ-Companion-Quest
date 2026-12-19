@@ -1,3 +1,4 @@
+import { usesOwnOverlayAppearance } from '@shared/overlayAppearance'
 // useOverlayChrome — the window plumbing every overlay KIND shares, in one place.
 //
 // All five overlays (damage fight/overall, healing fight/overall, event log) are the same
@@ -180,8 +181,8 @@ export function useOverlayChrome(): OverlayChrome {
   const drill = cfg?.drill ?? null
   // ONE FUNCTION DECIDES EACH OF THESE, and it is not this file (shared/overlayTextScale.ts,
   // shared/overlayBgAlpha.ts).
-  const textScale = effectiveOverlayTextScale(textSize, cfg?.textScale)
-  const bgAlpha = effectiveOverlayBgAlpha(bgPrefs, cfg?.bgAlpha)
+  const textScale = effectiveOverlayTextScale(textSize, cfg?.textScale, window.eqOverlay.kind)
+  const bgAlpha = effectiveOverlayBgAlpha(bgPrefs, cfg?.bgAlpha, window.eqOverlay.kind)
 
   /**
    * THE LOCK CHANGING IS A RESET, HOWEVER IT CHANGED.
@@ -210,14 +211,14 @@ export function useOverlayChrome(): OverlayChrome {
     // that reads the preference and never the config line above. Without this, A+ would do nothing
     // visible until main's broadcast came back, which is the one thing a reading-distance control
     // must not feel like. Main's answer arrives moments later and overwrites it, as always.
-    if (p.textScale !== undefined && !textSize.independent) {
+    if (p.textScale !== undefined && !textSize.independent && !usesOwnOverlayAppearance(window.eqOverlay.kind)) {
       const shared = clampTextScale(p.textScale)
       setTextSize((t) => (t.independent ? t : { ...t, shared }))
     }
     // …and a `bg` DRAG the same way (JOS-407). It matters more here than it does one field over:
     // a slider the user is dragging must track the cursor, and a shade that only landed once main
     // answered would lag every pixel of the drag behind the pointer.
-    if (p.bgAlpha !== undefined && !bgPrefs.independent) {
+    if (p.bgAlpha !== undefined && !bgPrefs.independent && !usesOwnOverlayAppearance(window.eqOverlay.kind)) {
       const shared = clampBgAlpha(p.bgAlpha)
       setBgPrefs((b) => (b.independent ? b : { ...b, shared }))
     }

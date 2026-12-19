@@ -378,8 +378,8 @@ function PerOverlayRows({
       {OVERLAY_LABEL_ORDER.map((kind) => {
         // IN FORCE, never remembered — the one rule the rows keep from the retired list. Under this
         // switch that is the kind's own value, which is also what the window is drawing.
-        const scale = effectiveOverlayTextScale(size, scales[kind])
-        const a = effectiveOverlayBgAlpha(alpha, alphas[kind])
+        const scale = effectiveOverlayTextScale(size, scales[kind], kind)
+        const a = effectiveOverlayBgAlpha(alpha, alphas[kind], kind)
         return (
           <Box key={kind}>
             {kind === OVERLAY_STRIP_KINDS[0] && (

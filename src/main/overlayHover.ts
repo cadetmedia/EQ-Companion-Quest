@@ -167,7 +167,7 @@ function zonesFor(kind: OverlayKind, w: BrowserWindow | null): ZoneRect[] {
   // The page's own zoom, so a CSS-px strip is a DIP strip — overlayHotZone.ts's `zoom` note.
   const bounds = w.getBounds()
   const zoom = w.webContents.getZoomFactor()
-  const textScale = effectiveOverlayTextScale(getOverlayTextSize(), getOverlayConfig(kind).textScale)
+  const textScale = effectiveOverlayTextScale(getOverlayTextSize(), getOverlayConfig(kind).textScale, kind)
   return [...overlayHotZones(kind, bounds, zoom, textScale), ...markZonesOn(kind, bounds, zoom)].map(toPhysical)
 }
 
