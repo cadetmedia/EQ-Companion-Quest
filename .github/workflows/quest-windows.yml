@@ -6,6 +6,7 @@ on:
       - '.github/workflows/quest-windows.yml'
       - 'scripts/quest/**'
       - 'src/**'
+      - 'tests/**'
       - 'build/**'
       - 'engine/**'
       - 'electron-builder.yml'
