@@ -24,6 +24,15 @@ function Stop-QuestProcess {
 }
 Start-Sleep 2
 Stop-QuestProcess
+# An updater is allowed to re-emit ready from a verified pending cache. This gate must
+# prove a new network download, so start only Quest Edition's updater cache empty.
+$updateCache = "$env:LOCALAPPDATA\eq-companion-quest-updater"
+if (Test-Path $updateCache) {
+  Write-Host 'Quest updater cache before the controlled download:'
+  Get-ChildItem -LiteralPath $updateCache -Recurse -File | Select-Object FullName, Length | Format-Table | Out-String | Write-Host
+  Remove-Item -LiteralPath $updateCache -Recurse -Force
+}
+if (Test-Path $updateCache) { throw 'Quest updater cache did not clear' }
 New-Item -ItemType Directory -Force -Path $settingsDir | Out-Null
 $settings = Join-Path $settingsDir 'everquest-companion-progress.json'
 @'
