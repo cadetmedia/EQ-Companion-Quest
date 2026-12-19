@@ -338,7 +338,7 @@ test('THE WIRING: the read failure evicts, and never reaches the error sink', ()
   // A SOURCE PIN for the one thing a staged failure cannot show — a successful unlink of an entry
   // whose READ failed (no plain file can be made to fail a read on demand from inside Node). The
   // order is the pin: evict, then decide whether to say anything.
-  const src = readFileSync(join(TEST_ROOT, 'src/main/imageCache.ts'), 'utf8')
+  const src = readFileSync(join(TEST_ROOT, 'src/main/imageCache.ts'), 'utf8').replace(/\r\n/g, '\n')
   // The catch does one thing and files nothing.
   const readStart = src.indexOf('const bytes = await readFile(path)')
   assert.ok(readStart >= 0, 'the disk read still exists')
