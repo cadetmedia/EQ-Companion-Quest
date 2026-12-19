@@ -4,15 +4,15 @@ Requested by the owner on 2026-12-19 for Quest Edition 1.0.2. The release remain
 
 | Request | Status |
 | --- | --- |
-| Independent Epic Tracker overlay menu entry, simultaneous with Quests | In development |
-| Select one or more class epics and use corrected epicReader routes | In development |
-| Accurate required-step progress, next objectives and completed state | In development |
-| Inventory quantities, NPCs, verified zones/coordinates and dialogue | In development |
-| Reuse waypoint and /say copying and manual quest progress seam | In development |
-| React to inventory, quest progress and character changes without leaking progress | In development |
-| Reuse Ready, Focus, zone, Status and Next controls and existing styling | In development |
-| Independent position, dimensions, visibility, opacity, font and lock preferences surviving restart | In development |
-| Missing data, loading and closing handled without errors or excessive work | In development |
+| Independent Epic Tracker overlay menu entry, simultaneous with Quests | Implemented; automated Windows validation pending |
+| Select one or more class epics and use corrected epicReader routes | Implemented; automated Windows validation pending |
+| Accurate required-step progress, next objectives and completed state | Implemented; automated Windows validation pending |
+| Inventory quantities, NPCs, verified zones/coordinates and dialogue | Implemented; automated Windows validation pending |
+| Reuse waypoint and /say copying and manual quest progress seam | Implemented; automated Windows validation pending |
+| React to inventory, quest progress and character changes without leaking progress | Implemented; automated Windows validation pending |
+| Reuse Ready, Focus, zone, Status and Next controls and existing styling | Implemented; automated Windows validation pending |
+| Independent position, dimensions, visibility, opacity, font and lock preferences surviving restart | Implemented; automated Windows validation pending |
+| Missing data, loading and closing handled without errors or excessive work | Implemented; automated Windows validation pending |
 | Preserve six implemented epic features and approved UI | Required regression gate |
 | Typecheck, full lint, unit regression and Electron e2e | Required release gate |
 | Production npm audit and Rust audit | Required release gate |

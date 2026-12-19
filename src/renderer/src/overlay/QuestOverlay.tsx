@@ -296,6 +296,8 @@ function useNoStaleFocus(): void {
 }
 
 
+const NoControls = (): null => null
+
 function overlayVariant(epic: boolean) {
   return epic ? {
     key: EPIC_OVERLAY_KEY, testId: 'epic-overlay', tag: 'EPIC',
@@ -306,7 +308,7 @@ function overlayVariant(epic: boolean) {
     key: QUEST_OVERLAY_KEY, testId: 'quest-overlay', tag: 'QUEST',
     title: (sort: QuestOverlaySort) => sort === 'zone' ? 'Quests by zone' : 'Next quest steps',
     tailTitle: 'Open steps of your Quests tab plan',
-    Controls: () => null
+    Controls: NoControls
   }
 }
 

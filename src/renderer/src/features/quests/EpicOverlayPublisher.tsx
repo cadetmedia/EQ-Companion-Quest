@@ -15,12 +15,14 @@ function write(key: string, raw: string): void {
   try { if (localStorage.getItem(key) !== raw) localStorage.setItem(key, raw) } catch { /* Keep the last readable payload. */ }
 }
 
+const readSelection = (raw: string | null): string | null => raw
+
 function Feed({ who }: { who: CharacterRef }) {
   const data = useQuestData()
   const prog = useQuestTabProgress(data)
   const read = useMemo(() => epicReader(), [])
   const mine = useCurrentClasses()
-  const selectedRaw = useSharedStorage(EPIC_OVERLAY_SELECTION_KEY, (raw) => raw, null)
+  const selectedRaw = useSharedStorage(EPIC_OVERLAY_SELECTION_KEY, readSelection, null)
   const selected = epicOverlaySelection(selectedRaw, mine)
   const epics = read(data, prog.progress, prog.evidence)
   const [recent, setRecent] = useState<readonly string[]>([])
