@@ -1,7 +1,7 @@
 name: Quest Edition checks
 on:
   push:
-    branches: [main_community]
+    branches: [main_community, feature/epic-tracker-overlay]
     paths:
       - 'src/**'
       - 'tests/**'

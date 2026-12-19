@@ -1,7 +1,7 @@
 name: Quest Edition Windows installer
 on:
   push:
-    branches: [main_community]
+    branches: [main_community, feature/epic-tracker-overlay]
     paths:
       - '.github/workflows/quest-windows.yml'
       - 'scripts/quest/**'
