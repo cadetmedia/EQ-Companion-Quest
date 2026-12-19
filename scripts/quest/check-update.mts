@@ -5,7 +5,19 @@ import { createReadStream, readFileSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 import { basename, join, resolve } from 'node:path'
-import { _electron } from 'playwright-core'
+import { _electron, type Page } from 'playwright-core'
+
+async function waitForDownload(page: Page, expected: string): Promise<void> {
+  const deadline = Date.now() + 180_000
+  while (Date.now() < deadline) {
+    const status = await page.evaluate(() =>
+      (window as unknown as { eq: { getUpdateStatus: () => Promise<{ state: string; version?: string }> } }).eq.getUpdateStatus())
+    if (status.state === 'error') throw new Error(JSON.stringify(status))
+    if (status.state === 'ready' && status.version === expected) return
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+  throw new Error(`Installed updater did not finish downloading ${expected} within 180 seconds`)
+}
 
 if (process.platform !== 'win32') throw new Error('The installed updater check requires Windows')
 const [installedExe, candidateDir] = process.argv.slice(2)
@@ -52,11 +64,7 @@ try {
   const page = await app.firstWindow()
   await page.waitForFunction(() => typeof (window as unknown as { eq?: { checkForUpdates?: unknown } }).eq?.checkForUpdates === 'function')
   await page.evaluate(() => (window as unknown as { eq: { checkForUpdates: () => Promise<unknown> } }).eq.checkForUpdates())
-  await page.waitForFunction(async expected => {
-    const status = await (window as unknown as { eq: { getUpdateStatus: () => Promise<{ state: string; version?: string }> } }).eq.getUpdateStatus()
-    if (status.state === 'error') throw new Error(JSON.stringify(status))
-    return status.state === 'ready' && status.version === expected
-  }, version, { timeout: 180_000 })
+  await waitForDownload(page, version)
   const downloaded = await diagnostics.jsonValue()
   console.log(`[update-feed] ready=${JSON.stringify(downloaded)} requests=${JSON.stringify(requests)}`)
   assert.equal(downloaded.version, version, 'the downloaded event names the candidate')
