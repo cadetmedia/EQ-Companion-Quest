@@ -48,7 +48,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Controlled installed 1.0.1 updater check faile
 $changed = $false
 for ($i = 0; $i -lt 90; $i++) {
   Start-Sleep 2
-  if ((Get-Item "$dest\EQ Companion Quest Edition.exe" -ErrorAction SilentlyContinue).VersionInfo.ProductVersion -eq $version) { $changed = $true; break }
+  $info = (Get-Item "$dest\EQ Companion Quest Edition.exe" -ErrorAction SilentlyContinue).VersionInfo
+  # Windows resources carry four numeric version components, including a CI build number.
+  if ($info -and "$($info.ProductMajorPart).$($info.ProductMinorPart).$($info.ProductBuildPart)" -eq $version) { $changed = $true; break }
 }
 if (!$changed) { throw "The updater did not install $version" }
 Start-Sleep 5

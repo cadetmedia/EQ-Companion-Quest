@@ -88,10 +88,10 @@ async function guidance(app: ElectronApplication, epic: Page): Promise<void> {
 }
 
 async function manual(page: Page, epic: Page): Promise<void> {
-  await epic.waitForSelector(`${DONE}:not(:disabled)`, { timeout: 60_000 })
+  await epic.waitForSelector(`${DONE}:not(:disabled):not(:checked)`, { timeout: 60_000 })
   const before = await getProgress(page)
   const keysBefore = Object.keys(before.ticks)
-  await epic.locator(`${DONE}:not(:disabled)`).first().click()
+  await epic.locator(`${DONE}:not(:disabled):not(:checked)`).first().click()
   const after = await settle(() => getProgress(page), p => Object.entries(p.ticks).some(([k, v]) => v === true && !keysBefore.includes(k)), { timeoutMs: 15_000 })
   check('manual Done crosses back to the main window progress store', Object.entries(after.ticks).some(([k, v]) => v === true && !keysBefore.includes(k)))
   await page.click('[data-testid="nav-epics"]')
@@ -99,6 +99,19 @@ async function manual(page: Page, epic: Page): Promise<void> {
   const paladin = page.locator('[data-testid="epic-PAL"] progress')
   const done = Number(await paladin.getAttribute('value'))
   check('the main Epic Tracker reads the overlay completion', done > 0, String(done))
+}
+
+async function sameCharacterRebuild(page: Page, epic: Page, path: string): Promise<void> {
+  const before = await getProgress(page)
+  await switchTo(page, path)
+  await settle(() => stored(epic, EPIC_OVERLAY_KEY), raw => {
+    const payload = parseQuestOverlay(raw)
+    return payload.loaded && payload.rows.some(r => r.box !== null && !r.box.disabled)
+  }, { timeoutMs: 20_000 })
+  await manual(page, epic)
+  const after = await getProgress(page)
+  check('manual completion still synchronizes after rebuilding the same character',
+    Object.entries(after.ticks).some(([key, value]) => value === true && before.ticks[key] !== true))
 }
 
 async function main(): Promise<void> {
@@ -128,6 +141,7 @@ async function main(): Promise<void> {
     check('a selected epic publishes objectives without adding general quests to the plan', (await countOf(epic, ROW)) > 0 && (await getProgress(page)).plan.length === 0)
     await guidance(rig.app, epic)
     await manual(page, epic)
+    await sameCharacterRebuild(page, epic, log.logPath)
     const primitiveTicks = (await getProgress(page)).ticks
     await switchTo(page, log.others.Other)
     const fresh = await settle(() => getProgress(page), p => Object.keys(p.ticks).length === 0, { timeoutMs: 20_000 })

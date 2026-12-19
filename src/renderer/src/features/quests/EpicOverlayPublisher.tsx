@@ -65,12 +65,16 @@ function Feed({ who }: { who: CharacterRef }) {
 
 export default function EpicOverlayPublisher() {
   const [who, setWho] = useState<CharacterRef | null | undefined>(undefined)
+  // A world rebuild can keep the same character (for example reselecting its log).
+  // Each rebuild must replace the feed whose tick listener was invalidated immediately.
+  const [generation, setGeneration] = useState(0)
   useEffect(() => {
     let alive = true
     let changed = false
     void window.eq.getCharacter().then(c => { if (alive && !changed) setWho(c) })
     const off = window.eq.onCharacter(c => {
       changed = true
+      setGeneration(n => n + 1)
       write(EPIC_OVERLAY_KEY, JSON.stringify(buildQuestOverlayPayload({ loaded: false, noCharacter: c === null, plan: 0, rows: [] })))
       write(EPIC_OVERLAY_SUMMARY_KEY, JSON.stringify({ epics: [], selected: [] }))
       setWho(c)
@@ -83,5 +87,5 @@ export default function EpicOverlayPublisher() {
       write(EPIC_OVERLAY_SUMMARY_KEY, JSON.stringify({ epics: [], selected: [] }))
     }
   }, [who])
-  return who ? <Feed key={`${who.name}|${who.server}`} who={who} /> : null
+  return who ? <Feed key={`${who.name}|${who.server}|${generation}`} who={who} /> : null
 }

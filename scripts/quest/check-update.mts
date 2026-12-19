@@ -33,9 +33,9 @@ const app = await _electron.launch({ executablePath: installedExe, timeout: 60_0
 try {
   await app.evaluate(({ app: application }, url) => {
     if (application.getVersion() !== '1.0.1') throw new Error('Expected the public 1.0.1 application')
-    // Playwright evaluates this callback inside the installed app's Node main context.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const req = (require('node:module') as typeof import('node:module')).createRequire(`${application.getAppPath()}/package.json`)
+    // Node's built-in loader is available in ordinary main-context evaluation; debugger-only
+    // require is not (Playwright enables that command-line API only for its own bootstrap).
+    const req = process.getBuiltinModule('node:module').createRequire(`${application.getAppPath()}/package.json`)
     const config = (req('node:fs') as typeof import('node:fs')).readFileSync(`${process.resourcesPath}/app-update.yml`, 'utf8')
     if (!config.includes('url: https://github.com/cadetmedia/EQ-Companion-Quest/releases/download/quest-stable/') || !config.includes('channel: quest')) throw new Error('Installed 1.0.1 has the wrong update feed')
     const updater = (req('electron-updater') as typeof import('electron-updater')).autoUpdater
