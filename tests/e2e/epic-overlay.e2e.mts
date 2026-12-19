@@ -118,6 +118,12 @@ async function sameCharacterRebuild(page: Page, epic: Page, path: string): Promi
     Object.entries(after.ticks).some(([key, value]) => value === true && before.ticks[key] !== true))
 }
 
+function paladinFinished(raw: string): boolean {
+  const summary = JSON.parse(raw) as { epics: { code: string; done: number; total: number; finished: boolean }[] }
+  const epic = summary.epics.find(e => e.code === 'PAL')
+  return epic?.finished === true && epic.done === epic.total
+}
+
 async function main(): Promise<void> {
   buildIfStale()
   const userData = makeUserData()
@@ -159,9 +165,7 @@ async function main(): Promise<void> {
       const summary = JSON.parse(s || '{"epics":[]}') as { epics: { code: string; finished: boolean }[] }
       return summary.epics.some(e => e.code === 'PAL' && e.finished)
     }, { timeoutMs: 30_000 })
-    const finalSummary = JSON.parse(completed) as { epics: { code: string; done: number; total: number; finished: boolean }[] }
-    const finalPaladin = finalSummary.epics.find(e => e.code === 'PAL')
-    check('a watched inventory reward completes the epic automatically', finalPaladin?.finished === true && finalPaladin.done === finalPaladin.total)
+    check('a watched inventory reward completes the epic automatically', paladinFinished(completed))
     check('inventory detection never adds manual checks', JSON.stringify((await getProgress(page)).ticks) === JSON.stringify(primitiveTicks))
     await toggle(page, 'quests')
     await settle(() => Promise.resolve(quests.isClosed()), b => b, { timeoutMs: 10_000 })
