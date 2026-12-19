@@ -96,3 +96,13 @@ test('every overlay kind is named, and the Preferences list is all twelve', () =
   // is about what the window IS.
   assert.ok(OVERLAY_STRIP_KINDS.includes('conCard'))
 })
+
+test('Epic Tracker has its own menu identity beside general Quests', () => {
+  assert.ok(OVERLAY_KINDS.includes('epic'))
+  assert.equal(OVERLAY_KIND_LABEL.epic, 'Epic Tracker')
+  assert.equal(OVERLAY_KIND_LABEL.quests, 'Quests')
+  assert.ok(OVERLAY_LABEL_ORDER.includes('epic'))
+  const menu = src('../src/renderer/src/components/OverlayToggleList.tsx')
+  assert.match(menu, /\['epic', /)
+  assert.match(menu, /\['quests', /)
+})

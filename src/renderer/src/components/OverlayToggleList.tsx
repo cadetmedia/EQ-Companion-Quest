@@ -64,6 +64,7 @@ export const OVERLAY_MENU_ROWS: readonly (readonly [OverlayKind, string])[] = [
   ['skyQuests', 'Starred Plane of Sky quests and the items they need'],
   // The quest overlay (owner, 2026-12-02, plan D30).
   ['quests', 'Next steps of your Quests tab plan, with their marks'],
+  ['epic', 'Class epic progress, required items and next objectives'],
   // The Dungeon Crawl kill tracker (owner, 2026-12-04).
   ['crawl', 'Dungeon Crawl kills out of the count it needs'],
   ['xp', 'XP per hour, next level, motes per hour'],

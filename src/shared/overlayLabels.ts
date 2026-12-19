@@ -40,6 +40,7 @@ export const OVERLAY_KIND_LABEL: Record<OverlayKind, string> = {
   zoneLoot: 'Zone & loot',
   spellSet: 'Spell set (beta)',
   quests: 'Quests',
+  epic: 'Epic Tracker',
   crawl: 'Dungeon Crawl'
 }
 
@@ -72,6 +73,7 @@ export const OVERLAY_LABEL_ORDER: readonly OverlayKind[] = [
   'zoneLoot',
   'spellSet',
   'quests',
+  'epic',
   'crawl',
   'toast',
   'alertBanner',

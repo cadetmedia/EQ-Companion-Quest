@@ -98,6 +98,7 @@ const SURFACES: Partial<Record<OverlayKind, React.ComponentType>> = {
   zoneLoot: ZoneLootOverlay,
   spellSet: SpellSetOverlay,
   quests: QuestOverlay,
+  epic: () => <QuestOverlay epic />,
   crawl: CrawlOverlay
 }
 

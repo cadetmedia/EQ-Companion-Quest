@@ -18,6 +18,8 @@
 // MUI-FREE, plain divs and inline styles, like every file in this bundle.
 
 import { type JSX, useEffect, useMemo, useState } from 'react'
+import { EPIC_OVERLAY_KEY, EPIC_OVERLAY_TICK_KEY } from '@shared/quests/epicOverlay'
+import { EpicOverlayControls, epicOverlayEmptyText } from './EpicOverlayControls'
 import { BG_ALPHA_MAX, BG_ALPHA_MIN, BG_ALPHA_STEP } from '@shared/overlayBgAlpha'
 import { QUEST_MARK_COLORS_KEY, readMarkColors, type QuestMarkColors } from '@shared/quests/questLegend'
 import {
@@ -67,11 +69,11 @@ const SEG_ACCENT = { color: ACCENT, bg: ACCENT_BG }
 const DEFAULT_COLORS = readMarkColors(null)
 
 /** Ask the main window to tick (or untick) a row; it checks the row's own Done box first. */
-function requestTick(row: QuestOverlayRow): void {
+function requestTick(row: QuestOverlayRow, epic = false, character?: string): void {
   const raw = questOverlayTickRequest(row, Date.now())
   if (raw === null) return
   try {
-    localStorage.setItem(QUEST_OVERLAY_TICK_KEY, raw)
+    localStorage.setItem(epic ? EPIC_OVERLAY_TICK_KEY : QUEST_OVERLAY_TICK_KEY, epic ? JSON.stringify({ ...JSON.parse(raw) as object, character }) : raw)
   } catch {
     // Storage refused: nothing is ticked, and the box stays as the rows say.
   }
@@ -181,6 +183,8 @@ function FootLine({ text, testId }: { text: string | undefined; testId: string }
 
 interface ListProps {
   payload: QuestOverlayPayload
+  onTick: (row: QuestOverlayRow) => void
+  epic: boolean
   view: QuestOverlayViewT
   tree: QuestOverlayTreeViewT | null
   sort: QuestOverlaySort
@@ -200,6 +204,7 @@ interface ListProps {
 function emptyLine(p: ListProps): string {
   const shown = p.tree === null ? p.view.shown : p.tree.shown
   if (p.here !== undefined && p.payload.loaded && p.payload.rows.length > 0 && shown === 0) return questHereEmptyText(p.here, p.payload.rows)
+  if (p.epic) return epicOverlayEmptyText(p.payload, shown)
   return questOverlayEmptyText({ loaded: p.payload.loaded, noCharacter: p.payload.noCharacter === true, plan: p.payload.plan, rows: p.payload.rows.length, shown })
 }
 
@@ -215,7 +220,7 @@ function QuestList(p: ListProps): JSX.Element {
         </div>
       )}
       {tree !== null ? (
-        <QuestTreeList lines={tree.lines} {...(tree.next === undefined ? {} : { next: tree.next })} m={m} interactive={interactive} onTick={requestTick} onToggleQuest={p.onToggleQuest} onRevealQuest={p.onRevealQuest} onWay={p.onWay} say={p.say} />
+        <QuestTreeList lines={tree.lines} {...(tree.next === undefined ? {} : { next: tree.next })} m={m} interactive={interactive} onTick={p.onTick} onToggleQuest={p.onToggleQuest} onRevealQuest={p.onRevealQuest} onWay={p.onWay} say={p.say} />
       ) : (
         view.groups.map((g) => (
           <div key={g.label} data-testid="quest-overlay-group" data-zone={g.zone ?? ''}>
@@ -225,7 +230,7 @@ function QuestList(p: ListProps): JSX.Element {
               </div>
             )}
             {g.rows.map((r, i) => (
-              <QuestOverlayRowLine key={r.key} row={r} index={i} m={m} sub={p.sort === 'next' ? 'zone' : 'for'} interactive={interactive} onTick={requestTick} focus={p.focus} onWay={p.onWay} say={p.say} />
+              <QuestOverlayRowLine key={r.key} row={r} index={i} m={m} sub={p.sort === 'next' ? 'zone' : 'for'} interactive={interactive} onTick={p.onTick} focus={p.focus} onWay={p.onWay} say={p.say} />
             ))}
           </div>
         ))
@@ -290,8 +295,24 @@ function useNoStaleFocus(): void {
   }, [])
 }
 
-export default function QuestOverlay(): JSX.Element {
-  const payload = useSharedStorage(QUEST_OVERLAY_KEY, parseQuestOverlay, EMPTY_QUEST_OVERLAY)
+
+function overlayVariant(epic: boolean) {
+  return epic ? {
+    key: EPIC_OVERLAY_KEY, testId: 'epic-overlay', tag: 'EPIC',
+    title: (_sort: QuestOverlaySort) => 'Epic Tracker',
+    tailTitle: 'Open objectives of your selected class epics',
+    Controls: EpicOverlayControls
+  } : {
+    key: QUEST_OVERLAY_KEY, testId: 'quest-overlay', tag: 'QUEST',
+    title: (sort: QuestOverlaySort) => sort === 'zone' ? 'Quests by zone' : 'Next quest steps',
+    tailTitle: 'Open steps of your Quests tab plan',
+    Controls: () => null
+  }
+}
+
+export default function QuestOverlay({ epic = false }: { epic?: boolean }): JSX.Element {
+  const variant = overlayVariant(epic)
+  const payload = useSharedStorage(variant.key, parseQuestOverlay, EMPTY_QUEST_OVERLAY)
   const m = useSharedStorage(QUEST_MARK_COLORS_KEY, readMarkColors, DEFAULT_COLORS)
   const { locked, bgAlpha, textScale, hovering, patch, toggleLock, capture, dragRegion, noDrag, config } = useOverlayChrome()
   const stored = config?.questOverlay
@@ -315,7 +336,7 @@ export default function QuestOverlay(): JSX.Element {
 
   return (
     <div
-      data-testid="quest-overlay"
+      data-testid={variant.testId}
       data-sort={sort}
       data-ready={ready ? 'true' : 'false'}
       data-status={k.status ? 'true' : 'false'}
@@ -338,20 +359,21 @@ export default function QuestOverlay(): JSX.Element {
       }}
     >
       <OverlayHeader
-        tag="QUEST"
-        title={sort === 'zone' ? 'Quests by zone' : 'Next quest steps'}
+        tag={variant.tag}
+        title={variant.title(sort)}
         titleColor={ACCENT}
         tail={here === undefined ? questOverlayTail(view, ready) : questHereTail(payload.rows, here)}
-        tailTitle="Open steps of your Quests tab plan"
+        tailTitle={variant.tailTitle}
         iconAccentBg={ACCENT_BG}
         chrome={{ locked, hovering, dragRegion, noDrag, toggleLock, capture }}
       />
       {!locked && <QuestTools k={k} set={set} noDrag={noDrag} zoneKnown={zone !== undefined} />}
+      <variant.Controls interactive={!locked} noDrag={noDrag} />
       {/* the main window's word that the log's ticks are still coming: one quiet line, no tooltip */}
       <FootLine text={payload.logNote} testId="quest-overlay-log-note" />
 
       <OverlayContent textScale={textScale} testId="quest-overlay-rows" locked={locked} capture={capture}>
-        <QuestList payload={payload} view={view} tree={tree} sort={sort} focus={k.focus} here={here} m={m} interactive={!locked} onToggleQuest={onToggleQuest} onRevealQuest={onRevealQuest} onWay={way.copy} say={say} />
+        <QuestList epic={epic} onTick={(row) => requestTick(row, epic, payload.character)} payload={payload} view={view} tree={tree} sort={sort} focus={k.focus} here={here} m={m} interactive={!locked} onToggleQuest={onToggleQuest} onRevealQuest={onRevealQuest} onWay={way.copy} say={say} />
       </OverlayContent>
       <CopyNotes way={way.note} say={say.note} />
       {k.status && <QuestOverlayStatus />}

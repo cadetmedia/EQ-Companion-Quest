@@ -188,6 +188,13 @@ function QuestOverlayFeedGate(): JSX.Element | null {
   )
 }
 
+const LazyEpicOverlayPublisher = lazy(() => import('../features/quests/EpicOverlayPublisher'))
+
+function EpicOverlayFeedGate(): JSX.Element | null {
+  if (!useOverlayOpen('epic')) return null
+  return <Suspense fallback={null}><LazyEpicOverlayPublisher /></Suspense>
+}
+
 const LazyQuestItemWatcher = lazy(() => import('../features/quests/QuestItemWatcher'))
 
 /** The quest item warning (owner, 2026-12-02, plan D31: tracked quests; 2026-12-04: and any epic, the
@@ -249,6 +256,7 @@ export default function AppCelebrations(): JSX.Element {
       <SkyOverlayFeedGate />
       <SpellSetOverlayFeedGate />
       <QuestOverlayFeedGate />
+      <EpicOverlayFeedGate />
       <QuestItemWatchGate />
       <UnreleasedGlobalPaste />
     </>

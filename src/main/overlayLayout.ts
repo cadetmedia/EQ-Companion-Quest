@@ -199,7 +199,7 @@ export function overlayDefaultSize(kind: OverlayKind, workArea?: Bounds): Size {
   if (fixed) return { ...fixed }
   if (kind === 'zoneLoot') return workArea ? zoneLootSize(workArea) : { ...ZONE_LOOT_SIZE }
   if (kind === 'spellSet') return workArea ? spellSetSize(workArea) : { ...SPELL_SET_SIZE }
-  if (kind === 'quests') return workArea ? questsSize(workArea) : { ...QUESTS_SIZE }
+  if (kind === 'quests' || kind === 'epic') return workArea ? questsSize(workArea) : { ...QUESTS_SIZE }
   return workArea ? meterSize(workArea) : { ...DEFAULT_SIZE }
 }
 
@@ -383,6 +383,12 @@ function questsBounds(workArea: Bounds): Bounds {
   }
 }
 
+/** Start beside Quests so both lists are reachable on their first simultaneous launch. */
+function epicBounds(workArea: Bounds): Bounds {
+  const base = questsBounds(workArea)
+  return { ...base, x: Math.max(workArea.x, base.x - base.width - MARGIN) }
+}
+
 /** The Dungeon Crawl kill tracker (owner, 2026-12-04): a count, a bar and two lines, then the zone's
  *  rares (owner, 2026-12-08), four or five rows with their spawn line. */
 const CRAWL_SIZE: Size = { width: 260, height: 300 }
@@ -467,7 +473,7 @@ export function opaqueStripRests(kind: OverlayKind, builtOpaque: boolean | undef
 // So is the stat line (statLineBounds), the Zone & loot list (zoneLootBounds), the Spell set
 // list (spellSetBounds) and the quest list (questsBounds).
 export const METER_KINDS: OverlayKind[] = OVERLAY_KINDS.filter(
-  (k) => !isStripKind(k) && k !== 'swing' && k !== 'statLine' && k !== 'zoneLoot' && k !== 'spellSet' && k !== 'quests' && k !== 'crawl'
+  (k) => !isStripKind(k) && k !== 'swing' && k !== 'statLine' && k !== 'zoneLoot' && k !== 'spellSet' && k !== 'quests' && k !== 'epic' && k !== 'crawl'
 )
 
 // ============================================================================================
@@ -639,6 +645,7 @@ export function defaultOverlayBounds(kind: OverlayKind, workArea: Bounds): Bound
   if (kind === 'zoneLoot') return zoneLootBounds(workArea)
   if (kind === 'spellSet') return spellSetBounds(workArea)
   if (kind === 'quests') return questsBounds(workArea)
+  if (kind === 'epic') return epicBounds(workArea)
   if (kind === 'crawl') return crawlBounds(workArea)
   const size = overlayDefaultSize(kind, workArea)
   // No strip holds a slot in the meter stack, so none consumes an index (METER_KINDS).
@@ -691,5 +698,6 @@ export const OVERLAY_TITLE: Partial<Record<OverlayKind, string>> = {
   zoneLoot: 'Zone and Loot Overlay',
   spellSet: 'Spell Set Overlay (beta)',
   quests: 'Quest Overlay',
+  epic: 'Epic Tracker Overlay',
   crawl: 'Dungeon Crawl Overlay'
 }

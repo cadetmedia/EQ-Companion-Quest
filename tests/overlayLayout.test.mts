@@ -444,3 +444,13 @@ test('the swing timer opens small, on-screen, and holds no meter slot', () => {
     for (const k of METER_KINDS) assert.ok(!overlaps(b, defaultOverlayBounds(k, area)), `${name}: swing overlaps ${k}`)
   }
 })
+
+test('Epic Tracker has a list window without consuming a general meter slot', () => {
+  assert.ok(!METER_KINDS.includes('epic'))
+  for (const area of Object.values(WORK_AREAS)) {
+    const bounds = defaultOverlayBounds('epic', area)
+    assert.deepEqual({ width: bounds.width, height: bounds.height }, overlayDefaultSize('epic', area))
+    assert.ok(bounds.x >= area.x && bounds.x + bounds.width <= area.x + area.width)
+    assert.ok(bounds.y >= area.y && bounds.y + bounds.height <= area.y + area.height)
+  }
+})
