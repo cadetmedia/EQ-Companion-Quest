@@ -238,7 +238,7 @@ function PlainView({
           three branches here would cost `PlainView` three points of the measured complexity
           ceiling, and this file is at its line ceiling already. */}
       <UnreleasedSpellsView view={view} viewKey={viewKey} />
-      <EpicsView view={view} key={viewKey} routing={routing} />
+      <EpicsView view={view} key={`epics:${viewKey}`} routing={routing} />
       <QuestsTab view={view} viewKey={viewKey} routing={routing} />
     </>
   )

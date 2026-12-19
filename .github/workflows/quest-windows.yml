@@ -53,7 +53,7 @@ jobs:
           key: quest-windows-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}
       - run: npm run build
       - name: Electron epic and quest overlay regression
-        run: npm run test:e2e -- --serial epic-overlay quest-overlay overlay-sync overlays-page
+        run: npm run test:e2e -- --serial epic-overlay quest-overlay overlay-sync overlays-page nav-view-replacement
       - name: Preserve Electron failure evidence
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

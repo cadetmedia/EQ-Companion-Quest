@@ -21,3 +21,4 @@ Requested by the owner on 2026-12-19 for Quest Edition 1.0.2. The release remain
 | Controlled 1.0.1 to 1.0.2 upgrade with preserved settings and progress where executable | Pending environment verification |
 | Publish only through quest-publish after exact-commit production checks and installer verification | Required release gate |
 | Live EverQuest Legends gameplay | Owner testing after publication; not performed by automation |
+| Left navigation replaces the prior page, including Loot → Epics, without retaining stale DOM (owner, 2026-12-19) | Fixed unique Epic sibling key; Electron regression pending |
