@@ -18,7 +18,7 @@ permissions:
 jobs:
   check:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -32,7 +32,7 @@ jobs:
       - name: Test quest progress, items, navigation and install identity
         run: >-
           node --import tsx --test
-          tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts
+          tests/epicOverlay.test.mts tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts
           tests/communityIdentity.test.mts tests/appUserModelId.test.mts
           tests/itemLookup.test.mts tests/itemMarks.test.mts tests/itemTradeskills.test.mts
           tests/useNotablePickups.test.mts tests/questPackPlugin.test.mts
@@ -43,3 +43,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
         if: success() || failure()
+      - name: Production dependency audit
+        run: npm audit --omit=dev
+      - name: Install Rust dependency auditor
+        run: cargo install cargo-audit --locked
+      - name: Rust dependency audit
+        run: cargo audit --file engine/Cargo.lock

@@ -18,7 +18,7 @@ concurrency:
 jobs:
   installer:
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -37,10 +37,24 @@ jobs:
           key: quest-windows-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}
       - run: npm ci
       - run: npm run deps:electron
-      - run: node --import tsx --test tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts tests/communityIdentity.test.mts tests/appUserModelId.test.mts tests/security.test.mts
+      - run: node --import tsx --test tests/epicOverlay.test.mts tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts tests/communityIdentity.test.mts tests/appUserModelId.test.mts tests/security.test.mts
       - run: npm run build:engine
+      - name: Full unit regression suite with built engine
+        run: npm test
       - run: npm run build
+      - name: Electron epic and quest overlay regression
+        run: npm run test:e2e -- --serial epic-overlay quest-overlay overlay-sync overlays-page
+      - name: Preserve Electron failure evidence
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quest-overlay-e2e-evidence
+          path: tests/e2e/artifacts/
+          if-no-files-found: ignore
       - run: npx --no-install electron-builder --win --x64 --publish never
+      - name: Upgrade public 1.0.1 through its installed updater and preserve progress
+        shell: pwsh
+        run: ./scripts/quest/check-upgrade.ps1
       - name: Verify package, install silently and launch on Windows
         shell: pwsh
         run: ./scripts/quest/check-installer.ps1

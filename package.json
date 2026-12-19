@@ -1,6 +1,6 @@
 {
   "name": "eq-companion-quest",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "(MIT AND FSL-1.1-MIT)",
   "description": "EQ Companion Quest Edition for EverQuest Legends, with Epic 1.0 tracking, quest items and real-time log analysis",
   "main": "./out/main/index.js",
