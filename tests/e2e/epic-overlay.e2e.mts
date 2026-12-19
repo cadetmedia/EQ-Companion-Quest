@@ -92,6 +92,8 @@ async function guidance(app: ElectronApplication, epic: Page): Promise<void> {
 async function manual(page: Page, epic: Page): Promise<void> {
   await epic.waitForSelector(`${DONE}:not(:disabled):not(:checked)`, { timeout: 60_000 })
   const before = await getProgress(page)
+  const beforeSummary = JSON.parse(await stored(epic, EPIC_OVERLAY_SUMMARY_KEY)) as { epics: { code: string; done: number }[] }
+  const beforeDone = beforeSummary.epics.find(e => e.code === 'PAL')!.done
   const keysBefore = Object.keys(before.ticks)
   await epic.locator(`${DONE}:not(:disabled):not(:checked)`).first().click()
   const after = await settle(() => getProgress(page), p => Object.entries(p.ticks).some(([k, v]) => v === true && !keysBefore.includes(k)), { timeoutMs: 15_000 })
@@ -99,8 +101,8 @@ async function manual(page: Page, epic: Page): Promise<void> {
   await page.click('[data-testid="nav-epics"]')
   await page.waitForSelector('[data-testid="epic-board"]', { timeout: 60_000 })
   const paladin = page.locator('[data-testid="epic-PAL"] progress')
-  const done = await settle(async () => Number(await paladin.getAttribute('value')), value => value > 0, { timeoutMs: 15_000 })
-  check('the main Epic Tracker reads the overlay completion', done > 0, String(done))
+  const done = await settle(async () => Number(await paladin.getAttribute('value')), value => value > beforeDone, { timeoutMs: 15_000 })
+  check('the main Epic Tracker reads the overlay completion', done > beforeDone, `${beforeDone} -> ${done}`)
 }
 
 async function sameCharacterRebuild(page: Page, epic: Page, path: string): Promise<void> {
@@ -157,7 +159,9 @@ async function main(): Promise<void> {
       const summary = JSON.parse(s || '{"epics":[]}') as { epics: { code: string; finished: boolean }[] }
       return summary.epics.some(e => e.code === 'PAL' && e.finished)
     }, { timeoutMs: 30_000 })
-    check('a watched inventory reward completes the epic automatically', completed.includes('"finished":true'))
+    const finalSummary = JSON.parse(completed) as { epics: { code: string; done: number; total: number; finished: boolean }[] }
+    const finalPaladin = finalSummary.epics.find(e => e.code === 'PAL')
+    check('a watched inventory reward completes the epic automatically', finalPaladin?.finished === true && finalPaladin.done === finalPaladin.total)
     check('inventory detection never adds manual checks', JSON.stringify((await getProgress(page)).ticks) === JSON.stringify(primitiveTicks))
     await toggle(page, 'quests')
     await settle(() => Promise.resolve(quests.isClosed()), b => b, { timeoutMs: 10_000 })
