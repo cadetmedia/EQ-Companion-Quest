@@ -52,6 +52,10 @@ test('inventory counts and final rewards follow epicReader without persisting in
   const monk = epics.find(e => e.code === 'MNK')!
   const p = buildEpicOverlay(epics, ['MNK'], initial, { loading: false })
   assert.ok(p.rows.some(r => r.count?.includes('1 / 2')))
+  const multi = p.rows.find(r => r.inHand)!
+  assert.ok(multi.focus!.inputs.length > 1)
+  assert.ok(multi.focus!.inputs.every(i => i.label.includes(' / ')))
+  assert.equal(multi.count, undefined, 'multiple named supplies use the shared focus card, preserving room for objective controls')
   assert.equal(monk.next!.zone, 'Chardok')
   const complete = read(data, initial, { ...empty, held: { [questCountKey('Celestial Fists +10')]: 1 } })
   const done = complete.find(e => e.code === 'MNK')!

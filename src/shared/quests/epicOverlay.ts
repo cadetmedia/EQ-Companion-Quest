@@ -35,11 +35,15 @@ function rowWay(r: EpicRow): Pick<QuestOverlayRow, 'way'> {
 }
 function rowDetails(r: EpicRow): Partial<QuestOverlayRow> {
   const n = r.node
-  const count = r.supplies.map(i => `${i.label}: ${i.have} / ${i.need}`).join(' · ')
+  const [single] = r.supplies
+  const count = r.supplies.length === 1 ? `${single.have} / ${single.need}` : ''
+  const inHand = r.supplies.length > 1 ? `${r.supplies.filter(i => i.have >= i.need).length} of ${r.supplies.length} in hand` : ''
   return {
     ...(r.zone ? { zone: r.zone } : {}),
     ...(n.npc ? { npc: n.npc + (r.loc ? ` (${r.loc})` : '') } : {}),
     ...(count ? { count } : {}),
+    ...(inHand ? { inHand } : {}),
+    focus: { inVerb: 'Quest items', inputs: r.supplies.map(i => ({ label: `${i.label}: ${i.have} / ${i.need}`, done: i.have >= i.need })) },
     ...(r.supplies.some(i => i.have < i.need) ? { short: true as const } : {}),
     ...(n.fetch ? { fetch: n.fetch } : {}), ...rowWay(r),
     ...(r.commands.length ? { says: r.commands.map(c => c.replace(/^\/say\s+/, '')), sayTo: n.npc } : {})
