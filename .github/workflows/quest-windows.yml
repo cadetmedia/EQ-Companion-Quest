@@ -29,6 +29,7 @@ jobs:
           node-version: 24
           cache: npm
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        id: engine-cache
         with:
           path: |
             ~/.cargo/registry/index
@@ -40,8 +41,16 @@ jobs:
       - run: npm run deps:electron
       - run: node --import tsx --test tests/epicOverlay.test.mts tests/epicTracker.test.mts tests/questInventory.test.mts tests/viewHistoryTabs.test.mts tests/communityIdentity.test.mts tests/appUserModelId.test.mts tests/security.test.mts
       - run: npm run build:engine
-      - name: Full unit regression suite with built engine
-        run: npm test
+      - name: Save compiled engine for subsequent candidate verification
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            engine/target
+          key: quest-windows-${{ hashFiles('engine/Cargo.lock', 'engine/rust-toolchain.toml') }}
       - run: npm run build
       - name: Electron epic and quest overlay regression
         run: npm run test:e2e -- --serial epic-overlay quest-overlay overlay-sync overlays-page
@@ -52,6 +61,8 @@ jobs:
           name: quest-overlay-e2e-evidence
           path: tests/e2e/artifacts/
           if-no-files-found: ignore
+      - name: Full unit regression suite with built engine
+        run: npm test
       - run: npx --no-install electron-builder --win --x64 --publish never
       - name: Upgrade public 1.0.1 through its installed updater and preserve progress
         shell: pwsh

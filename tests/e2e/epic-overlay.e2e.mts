@@ -38,6 +38,8 @@ async function open(page: Page, app: ElectronApplication): Promise<{ epic: Page;
   await page.waitForSelector('[data-testid="overlay-menu-epic"]')
   check('Epic Tracker is its own Overlays menu entry', (await text(page, '[data-testid="overlay-menu-epic"]')).includes('Epic Tracker'))
   await page.click('[data-testid="overlay-menu-epic"]')
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('[role="menu"]', { state: 'hidden' })
   const epic = await overlayWindow(app, 'epic')
   if (!epic) throw new Error('Epic Tracker window did not open')
   await epic.waitForSelector(ROOT, { timeout: 60_000 })
